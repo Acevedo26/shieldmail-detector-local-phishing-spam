@@ -1,0 +1,14 @@
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS model_versions(id INTEGER PRIMARY KEY AUTOINCREMENT,version TEXT NOT NULL UNIQUE,algorithm TEXT NOT NULL,accuracy REAL CHECK(accuracy BETWEEN 0 AND 1),precision REAL CHECK(precision BETWEEN 0 AND 1),recall REAL CHECK(recall BETWEEN 0 AND 1),f1_score REAL CHECK(f1_score BETWEEN 0 AND 1),trained_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,active INTEGER NOT NULL DEFAULT 0 CHECK(active IN(0,1)));
+CREATE TABLE IF NOT EXISTS emails(id INTEGER PRIMARY KEY AUTOINCREMENT,sender TEXT,subject TEXT,body TEXT NOT NULL,received_at TEXT,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS detections(id INTEGER PRIMARY KEY AUTOINCREMENT,email_id INTEGER NOT NULL,model_version_id INTEGER,classification TEXT NOT NULL CHECK(classification IN('safe','spam','phishing','suspicious')),confidence REAL NOT NULL CHECK(confidence BETWEEN 0 AND 1),risk_score INTEGER NOT NULL CHECK(risk_score BETWEEN 0 AND 100),analyzed_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(email_id) REFERENCES emails(id) ON DELETE CASCADE,FOREIGN KEY(model_version_id) REFERENCES model_versions(id) ON DELETE SET NULL);
+CREATE TABLE IF NOT EXISTS analysis_signals(id INTEGER PRIMARY KEY AUTOINCREMENT,detection_id INTEGER NOT NULL,signal_type TEXT NOT NULL,description TEXT NOT NULL,severity TEXT NOT NULL CHECK(severity IN('low','medium','high')),score INTEGER NOT NULL DEFAULT 0 CHECK(score BETWEEN 0 AND 100),FOREIGN KEY(detection_id) REFERENCES detections(id) ON DELETE CASCADE);
+CREATE TABLE IF NOT EXISTS threat_patterns(id INTEGER PRIMARY KEY AUTOINCREMENT,pattern TEXT NOT NULL UNIQUE,pattern_type TEXT NOT NULL CHECK(pattern_type IN('keyword','domain','url','phrase')),severity TEXT NOT NULL CHECK(severity IN('low','medium','high')),active INTEGER NOT NULL DEFAULT 1 CHECK(active IN(0,1)),created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS feedback(id INTEGER PRIMARY KEY AUTOINCREMENT,detection_id INTEGER NOT NULL,corrected_class TEXT NOT NULL CHECK(corrected_class IN('safe','spam','phishing','suspicious')),comments TEXT,created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(detection_id) REFERENCES detections(id) ON DELETE CASCADE);
+CREATE INDEX IF NOT EXISTS idx_emails_created ON emails(created_at);
+CREATE INDEX IF NOT EXISTS idx_detections_email ON detections(email_id);
+CREATE INDEX IF NOT EXISTS idx_detections_class ON detections(classification);
+CREATE INDEX IF NOT EXISTS idx_detections_date ON detections(analyzed_at);
+CREATE INDEX IF NOT EXISTS idx_signals_detection ON analysis_signals(detection_id);
+CREATE INDEX IF NOT EXISTS idx_patterns_type_active ON threat_patterns(pattern_type,active);
+CREATE INDEX IF NOT EXISTS idx_feedback_detection ON feedback(detection_id);

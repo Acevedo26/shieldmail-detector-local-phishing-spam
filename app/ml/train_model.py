@@ -1,0 +1,52 @@
+import csv, random
+from pathlib import Path
+from app.ml.classifier import LocalClassifier, LABELS
+
+def create_dataset(path):
+    templates={
+      'safe': [('Reunión de equipo','Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes.'),('Confirmación de cita','La cita quedó programada para el próximo martes. Gracias por confirmar.'),('Informe mensual','El informe está disponible en la carpeta compartida del equipo.'),('Documento solicitado','Te envío el documento solicitado para que puedas revisarlo con calma.')],
+      'spam': [('Oferta especial','Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado.'),('Ganaste un premio','Participa y recibe regalos gratis. Oferta para nuevos clientes.'),('Promoción de temporada','Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta.'),('Publicidad semanal','Conoce nuestras novedades y promociones de esta semana.')],
+      'phishing': [('Cuenta suspendida','Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión.'),('Verificación urgente','Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta.'),('Alerta de seguridad','Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account.'),('Último aviso','La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado.')],
+      'suspicious': [('Actividad inusual','Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento.'),('Solicitud de actualización','Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar.'),('Aviso de documento','Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces.'),('Notificación importante','Se requiere una revisión de seguridad. No compartas información sensible por correo.')]
+    }
+    rng=random.Random(2026); rows=[]
+    variants=[' Por favor, revisa el mensaje.',' Gracias por tu atención.',' Este aviso es automático.',' Contacta al equipo si tienes dudas.',' Referencia interna: caso {n}.']
+    for label,items in templates.items():
+        for i in range(160):
+            subject,body=items[i%len(items)]; suffix=variants[i%len(variants)].format(n=i)
+            rows.append({'subject':subject+('' if i%3 else ' - Notificación'),'body':body+suffix,'label':label})
+    rng.shuffle(rows); Path(path).parent.mkdir(parents=True,exist_ok=True)
+    with open(path,'w',newline='',encoding='utf8') as f:
+        w=csv.DictWriter(f,fieldnames=['subject','body','label']); w.writeheader(); w.writerows(rows)
+    return rows
+
+def train(data_path,model_path):
+    with open(data_path, newline='', encoding='utf8') as source:
+        rows=list(csv.DictReader(source))
+    rng=random.Random(2026); rng.shuffle(rows)
+    # división reproducible 80/20 estratificada
+    train_rows=[]; test_rows=[]
+    for label in LABELS:
+        group=[r for r in rows if r['label']==label]; train_rows += group[:128]; test_rows += group[128:]
+    model=LocalClassifier().fit(train_rows,epochs=180); correct=0
+    confusion={actual:{pred:0 for pred in LABELS} for actual in LABELS}
+    for r in test_rows:
+        pred,_,_=model.predict(r['subject']+' '+r['body']); correct += pred==r['label']
+        confusion[r['label']][pred] += 1
+    accuracy=correct/len(test_rows); precisions=[]; recalls=[]; f1s=[]
+    for label in LABELS:
+        tp=confusion[label][label]
+        fp=sum(confusion[a][label] for a in LABELS if a!=label)
+        fn=sum(confusion[label][p] for p in LABELS if p!=label)
+        precision=tp/(tp+fp) if tp+fp else 0.0
+        recall=tp/(tp+fn) if tp+fn else 0.0
+        f1=2*precision*recall/(precision+recall) if precision+recall else 0.0
+        precisions.append(precision); recalls.append(recall); f1s.append(f1)
+    metrics={'accuracy':accuracy,'precision_macro':sum(precisions)/4,'recall_macro':sum(recalls)/4,'f1_macro':sum(f1s)/4,'confusion':confusion,'test_count':len(test_rows),'train_count':len(train_rows)}
+    model.save(model_path)
+    import json
+    Path(model_path).with_name('metrics.json').write_text(json.dumps(metrics,indent=2),encoding='utf8')
+    return model, metrics
+if __name__=='__main__':
+    root=Path(__file__).resolve().parents[2]; data=root/'data/dataset/emails.csv'; model=root/'models/model.json'
+    create_dataset(data); m,metrics=train(data,model); print(metrics)

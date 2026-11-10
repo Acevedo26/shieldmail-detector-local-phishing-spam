@@ -1,0 +1,5 @@
+Resultados de pruebas automatizadas
+Entorno de construcción: Python 3.13.5, Linux, Tk 8.6 disponible.
+Comando: python -m unittest discover -s tests -v
+Total previsto: 14 pruebas (2 Trie, 3 Max-Heap, 3 preprocesamiento, 1 parser, 2 dataset/clasificador, 2 SQLite, 1 integración).
+La validación en Windows físico debe repetirse en el equipo de entrega.
