@@ -572,7 +572,7 @@ class MainWindow:
                 heap.insert(points, (path, email))
             results = []
             while not heap.is_empty():
-                _, (_, email) = heap.extract_max()
+                path, email = heap.extract_max()
                 results.append(self.service.analyze(email))
             return {
                 'id': len(results),
@@ -693,12 +693,8 @@ class MainWindow:
     def refresh_patterns(self):
         for item in self.pattern_tree.get_children():
             self.pattern_tree.delete(item)
-        with self.db.connect() as connection:
-            rows = connection.execute(
-                'SELECT id,pattern,pattern_type,severity FROM threat_patterns ORDER BY pattern',
-            ).fetchall()
-        for row in rows:
-            self.pattern_tree.insert('', 'end', values=tuple(row))
+        for row in self.db.patterns():
+            self.pattern_tree.insert('', 'end', values=(row['id'], row['pattern'], row['pattern_type'], row['severity']))
 
     def refresh_all(self):
         self.refresh_dashboard()

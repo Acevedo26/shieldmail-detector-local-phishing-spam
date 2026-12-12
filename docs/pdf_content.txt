@@ -1,0 +1,1732 @@
+ 
+Sistema de Detección Local de Phishing y Spam en 
+Correos Electrónicos mediante Aprendizaje Federado 
+ 
+1st Acevedo Fallas Jose Andres  
+Universidad Fidélitas 
+Costa Rica 
+jacevedo10127@ufide.ac.cr  
+ 
+  
+Abstract—Phishing and spam detection using artificial 
+intelligence has historically relied on centralized architectures 
+that collect, store, and analyze private messages on external 
+servers. While this approach has proven effective, it directly 
+conflicts with information privacy, data protection laws, and the 
+ethical principles of responsible AI. This article proposes and 
+analyzes a Local Phishing and Spam Detection System using 
+Federated Artificial Intelligence, an architecture that shifts 
+processing to the user's device and uses federated learning to 
+share only anonymous mathematical updates. The distinctive 
+contribution of this work lies in the integration of dynamic data 
+structures—prefix trees (Trie) and priority queues (Max -
+Heap)—as optimization mechanisms that make local processing 
+viable on resource -constrained devices. Through a mixed 
+approach that integrates technical foundations of programming 
+paradigms, advanced data structures, and international 
+regulatory frameworks (NIST AI RMF, UNESCO, AEPD), it is 
+argued that decentralization is not merely an engineering 
+decision, but an ethical and regulatory act that embodies values 
+of transparency, data sovereignty, and algorithmic 
+accountability. 
+Keywords—Federated Learning, Phishing, Spam, Privacy, 
+Cybersecurity, Dynamic Data Structures,  Trie Tree,  Priority 
+Queue, FedAvg, and Programming Paradigms.  
+I. INTRODUCCIÓN 
+El presente proyecto nace de una contradicción 
+fundamental en la industria de la ciberseguridad 
+contemporánea: para proteger al usuario de amenazas 
+informáticas como el phishing y el spam, los sistemas 
+tradicionales deben recopilar y almacenar precisamente  la 
+información que buscan proteger. Cada vez que una persona 
+recibe un correo sospechoso, su proveedor de servicios lo 
+analiza en servidores centrales donde el mensaje, los 
+metadatos y los enlaces quedan expuestos a terceros. Como 
+señala IBM, en la era de la inteligencia artificial la privacidad 
+se ha convertido en un problema crítico porque los modelos 
+necesitan grandes volúmenes de datos para aprender, y esos 
+datos suelen contener Información Personal Identificable (PII) 
+[4]. 
+Esta dinámica genera tres tensiones que el proyecto busca 
+resolver. La primera es una tensión ética: el usuario pierde el 
+control sobre su información sin siquiera saberlo. La segunda 
+es una tensión legal: normativas como el Reglamento General 
+de Protección de Datos (GDPR) europeo y la Ley de 
+Portabilidad y Responsabilidad de Seguros de Salud (HIPAA) 
+estadounidense exigen minimización de datos y 
+consentimiento explícito [3], [5]. La tercera es una tensión 
+técnica: los sistemas centralizados son vulnerables a fugas 
+masivas y a la concentración de poder por parte de unas pocas 
+corporaciones [2], [7]. 
+La propuesta del Sistema Detector Local de Phishing y 
+Spam mediante IA Federada responde directamente a estas 
+tensiones. En lugar de enviar la información a la nube, el 
+sistema ejecuta el análisis en el propio dispositivo del usuario 
+—computadora, móvil o servidor interno— y solo comparte 
+las actualizaciones matemáticas cifradas, no los mensajes, 
+para mejorar un modelo global compartido [1], [3]. De esta 
+forma, se logra un equilibrio entre efectividad de filtrado y 
+privacidad, aplicando el principio de Priv acidad por Diseño 
+(Privacy by Design). 
+El proyecto se justifica, además, porque el documental 
+Running With Scissors: AI and the Race for the  Future 
+advierte que las organizaciones priorizan la velocidad de 
+comercialización sobre la responsabilidad ética, lo que 
+produce sistemas opacos, sesgados y difíciles de auditar [7]. 
+Frente a esa cultura de "correr con tijeras", el aprendizaje 
+federado representa una respuesta arquitectónica que no solo 
+optimiza recursos, sino que puede materializar valores como 
+la transparencia, la rendición de cuentas y la soberanía del 
+usuario sobre sus datos [2], [7]. 
+La propuesta se plantea para una organización de tamaño 
+mediano que utiliza correo electrónico corporativo y requiere 
+fortalecer sus mecanismos de detección de phishing y spam 
+sin comprometer la privacidad de los datos de sus usuarios. 
+A. Problema de Investigación 
+1) Antecedentes del Problema 
+La amenaza del phishing y el spam no es nueva, pero su 
+evolución ha sido vertiginosa. En sus primeras décadas, los 
+filtros se basaban en listas negras y firmas exactas: si un correo 
+contenía una palabra o un remitente conocido como malicioso, 
+se bloqueaba. Sin embargo, como explican Caballero Velasco 
+et al., la rápida evolución y personalización de los ataques 
+modernos —potenciados por IA generativa — ha vuelto 
+obsoleto el análisis de firmas [6]. Hoy los atacantes utilizan ingeniería social avanzada, typosquatting (suplantación 
+tipográfica de dominios), smishing (phishing por SMS) y 
+deepfakes para evadir los filtros tradicionales. 
+La respuesta de la industria fue migrar hacia el análisis 
+heurístico y de comportamiento mediante Machine Learning. 
+Estos sistemas ya no buscan una firma exacta, sino que 
+analizan la intención del mensaje, la reputación del remitente, 
+las anomalías en el lenguaje y el contexto [6]. Investigaciones 
+recientes, como las de Chakravorty et al. y Sri Navya et al., 
+demuestran que la combinación de extracción de 
+características lingüísticas mediante TF-IDF y clasificadores 
+como Regresión Logística alcanza precisiones superiores al 
+95 % con latencias de milisegundos [8], [9]. 
+Sin embargo, este avance técnico trajo consigo un costo 
+oculto: la centralización masiva de datos personales. Para 
+entrenar esos modelos, los proveedores deben recopilar, 
+almacenar y analizar los mensajes de millones de usuarios en 
+servidores externos. Est o expone PII y textos sensibles, 
+generando un conflicto directo con la privacidad y las leyes de 
+protección de datos [3], [4]. 
+La Agencia Española de Protección de Datos (AEPD) 
+documenta que el Aprendizaje Federado surge precisamente 
+como respuesta a este dilema: permite entrenar modelos de 
+alta precisión sin centralizar datos, transfiriendo únicamente 
+parámetros matemáticos [3]. El NIST, por su parte, establece 
+en su marco AI RMF 1.0 que los riesgos de la IA deben 
+abordarse mediante un enfoque socio -técnico que evalúe no 
+solo el código, sino la interacción entre datos, contexto 
+organizacional y derechos de los usuarios [1]. La UNESCO 
+complementa esta visión al exigir que la privacidad y la 
+protección de datos se preserven durante todo el ciclo de vida 
+de los sistemas de IA [2]. 
+2) Situación Actual y Necesidades 
+En la actualidad, el cibercrimen basado en phishing y spam 
+sigue en aumento. Los atacantes utilizan modelos generativos 
+para producir correos personalizados, convincentes y difíciles 
+de detectar. Las organizaciones enfrentan una presión dual: 
+por un lado, deben proteger a sus usuarios; por otro, deben 
+cumplir con normativas cada vez más estrictas sobre 
+protección de datos. 
+El enfoque tradicional genera un dilema ético y legal. 
+Como señala Acedo Penco, el dominio sobre la información 
+representa una forma de poder; la concentración desmedida de 
+datos personales vulnera el derecho fundamental al honor y a 
+la intimidad [5]. Cuando una empresa centraliza los datos de 
+sus usuarios para entrenar un filtro de spam, está ejerciendo 
+ese poder sin un control proporcional. Además, como advierte 
+el documental Running With Scissors , la presión comercial 
+por lanzar productos de IA sin salvaguardas suficientes puede 
+llevar a que la velocidad del desarrollo supere la capacidad de 
+reflexión ética de las organizaciones [7]. 
+La situación actual exige, por tanto, una solución que 
+permita detectar amenazas con alta precisión, pero que no 
+requiera extraer los datos privados de los usuarios. El 
+aprendizaje federado emerge como una respuesta 
+arquitectónica a este dilema: en lugar d e enviar los datos al 
+modelo, el modelo viaja al dispositivo, se entrena localmente 
+y solo devuelve ajustes matemáticos cifrados [3]. Esto 
+satisface la necesidad de ciberseguridad sin sacrificar la 
+privacidad. 
+Los beneficiarios directos de esta propuesta son los 
+usuarios individuales, que mantienen el control sobre sus 
+mensajes; las organizaciones, que cumplen normativas y 
+reducen riesgos de fuga de datos; y la sociedad en general, que 
+se protege de ciberdelitos  sin renunciar a derechos digitales 
+fundamentales. 
+B. Justificación 
+La realización de este proyecto se justifica por cuatro 
+razones fundamentales: ética, legal, técnica y de impacto 
+en los beneficiarios.  
+Razón ética. El dominio sobre la información 
+representa una forma de poder; la concentración 
+desmedida de datos personales vulnera el derecho 
+fundamental al honor y a la intimidad [5]. El aprendizaje 
+federado cambia el paradigma desde la concentración de 
+datos hacia una IA colaborativa y descentralizada, donde 
+cada participante se beneficia del conocimiento agregado 
+del modelo global sin compartir directamente sus datos 
+[7]. Como señala UNESCO, la privacidad y la protección 
+de datos deben preservarse durante todo el ciclo de vida 
+de los sistemas de IA, y las organizaciones deben asumir 
+responsabilidad sobre el tratamiento de la información 
+personal [2]. 
+Los datos sobre el volumen de spam respaldan esta 
+preocupación ética. Según el informe Spam and Phishing 
+Report 2025 de Kaspersky, el 45 % del tráfico mundial 
+de correo electrónico fue spam en 2025, lo que significa 
+que casi la mitad de todos los mensajes que circulan por 
+Internet son no deseados o potencialmente maliciosos 
+[14]. Además, se registraron más de 144 millones de 
+archivos adjuntos maliciosos o no deseados en correos 
+electrónicos durante el mismo año, un aumento del 15 % 
+respecto a 2024 [1 4]. Estas cifras demuestran que el 
+problema no es marginal: afecta a una proporción 
+significativa de las comunicaciones digitales globales. Un 
+detector local de phishing y spam materializa el principio 
+de Privacy by Design al impedir que el texto de los 
+mensajes salga del dispositivo, incluso cuando el 
+volumen de amenazas es masivo. 
+Razón legal. El proyecto cumple de forma nativa con 
+el principio de minimización de datos exigido por el 
+GDPR y con las salvaguardas de la HIPAA [3], [5]. 
+Ningún texto, asunto o metadato sale del dispositivo; solo 
+se transmiten actualizaciones matemáticas anónimas [3]. 
+Al no transferir PII, la organización reduce los riesgos en 
+tratamientos de datos que requerirían consentimiento 
+explícito, evaluaciones de impacto o medidas adicionales 
+de seguridad. Esto reduce la carga administrativa y el 
+riesgo de sanciones. 
+El costo económico de las brechas de datos justifica 
+la urgencia de este enfoque. Según el Cost of a Data 
+Breach Report 2025 de IBM, el costo promedio global de 
+una filtración de datos se situó en 4,44 millones de 
+dólares, una reducción del 9 % respecto a los 4,88 millones de 2024 [1 5]. Sin embargo, los ataques de 
+phishing generaron un costo promedio de 4,8 millones de 
+dólares por brecha, una de las cifras más altas entre todas 
+las causas analizadas [1 5]. En Estados Unidos, el costo 
+promedio alcanzó los 10,22 millones de dólares, 
+impulsado en gran parte por sanciones más elevadas por 
+incumplimiento normativo [1 5]. Estos datos evidencian 
+que la centralización de datos no solo representa un riesgo 
+ético, sino también una vulnerabilidad financiera 
+significativa que las organizaciones deben mitigar. 
+Razón técnica. Investigaciones aplicadas demuestran 
+que es posible clasificar amenazas localmente con alta 
+exactitud antes de enviar resúmenes matemáticos [8], [9]. 
+El uso de modelos pequeños (SLMs) como DistilBERT, 
+DeBERTa-v3-small o MobileBERT permite ej ecutar 
+deep learning en dispositivos modestos sin saturar 
+CPU/RAM [1]. Las estructuras de datos dinámicas, como 
+el árbol Trie y el Max-Heap, optimizan el procesamiento 
+y el consumo de recursos [11]. 
+La magnitud del problema justifica la inversión 
+técnica en esta solución. Según el Cyber Security 
+Breaches Survey 2025/2026 del gobierno del Reino 
+Unido, el 38 % de las empresas reportó haber sufrido 
+ataques de phishing en los últimos 12 meses, siendo el 
+tipo de incidente más común por un amplio margen [16]. 
+Entre las grandes empresas, la cifra asciende al 63 %, y 
+entre las medianas al 60 % [16]. Estos porcentajes indican 
+que el phishing no es una amenaza residual, sino una 
+realidad cotidiana para una proporción significativa de 
+organizaciones, lo que valida la necesidad de 
+herramientas de detección robustas y, al mismo tiempo, 
+respetuosas de la privacidad. 
+Impacto en beneficiarios. Los beneficiarios directos 
+son usuarios y organizaciones que reducen su riesgo de 
+fuga de datos. Los beneficiarios indirectos son la sociedad 
+en general, que gana confianza en la tecnología digital y 
+ve protegidos sus derechos fun damentales [2], [5]. La 
+AEPD reporta que el aprendizaje federado minimiza el 
+tratamiento de datos personales al permitir que la 
+información permanezca en el dispositivo del usuario [3]. 
+El NIST advierte que un sistema confiable debe 
+garantizar transparenci a, explicabilidad, equidad y 
+gestión activa de privacidad y ciberseguridad [1]. 
+El impacto es especialmente relevante en el contexto 
+costarricense. Según datos del informe de Kaspersky 
+citado por La República, Costa Rica enfrentó más de 1,6 
+millones de ciberamenazas entre octubre de 2023 y 
+octubre de 2024, de las cuales 1,4 millones f ueron 
+intentos de phishing, equivalentes a un promedio de 3.900 
+ataques diarios [17]. Además, el 73 % de las empresas en 
+América Latina afirmó haber sido objetivo de campañas 
+de phishing durante 2025, según el informe ESET 
+Security Report [18]. Estos datos posicionan a Costa Rica 
+y a la región latinoamericana como objetivos recurrentes, 
+lo que refuerza la pertinencia de una solución que proteja 
+a los usuarios sin comprometer su privacidad ni los datos 
+de sus organizaciones. 
+C. Formulación del problema 
+A partir de lo expuesto, se formula la siguiente pregunta 
+de investigación: 
+¿De qué manera la implementación de un clasificador 
+local de IA optimizado con estructuras de datos dinámicas 
+(Árbol Trie y Cola de Prioridad) permite realizar la detección 
+de phishing y el reentrenamiento federado garantizando 
+velocidad de acceso, bajo co nsumo de recursos y 
+cumplimiento ético-legal en las organizaciones? 
+Esta interrogante no puede responderse con un simple sí o 
+no, pues implica analizar dimensiones técnicas, éticas, legales 
+y sociales. La respuesta requiere evaluar la viabilidad del 
+aprendizaje federado, la precisión de los modelos pequeños, la 
+eficiencia de las estructuras de datos dinámicas, el 
+cumplimiento normativo y el impacto organizacional. 
+D. Objetivo general 
+Proponer una arquitectura de detector local de phishing y 
+spam mediante IA federada que garantice la privacidad de la 
+información, el cumplimiento normativo y la mitigación de 
+ciberamenazas en organizaciones, utilizando estructuras de 
+datos dinámicas para optimizar el consumo de recursos y la 
+velocidad de acceso. 
+E. Objetivos específicos 
+1. Analizar los antecedentes y las limitaciones de los 
+sistemas centralizados de detección de phishing y spam, 
+identificando los riesgos de privacidad y los vacíos 
+legales que generan, así como la evolución de las 
+estructuras de datos utilizadas en el procesamiento de  
+texto. 
+2. Diseñar el módulo de procesamiento de texto e 
+indexación mediante un Árbol de Prefijos (Trie) para la 
+búsqueda rápida de patrones maliciosos en 
+tiempo 𝑂(𝐿), y una Cola de Prioridad (Max-Heap) para 
+la selección eficiente de gradientes en tiempo 𝑂(log 𝑛), 
+aplicando los principios de los paradigmas de 
+programación orientada a objetos y funcional. 
+3. Integrar la arquitectura de cliente federado para 
+sincronizar los pesos del modelo local con el servidor 
+central mediante el algoritmo FedAvg. 
+F. Hipótesis 
+La hipótesis que guía esta investigación es la siguiente: 
+La implementación de un detector local de phishing y 
+spam basado en aprendizaje federado, optimizado mediante 
+estructuras de datos dinámicas (Árbol Trie y Cola de 
+Prioridad), permitirá alcanzar niveles de precisión cercanos 
+o superiores al 95%, sin transfe rir información personal 
+identificable, reduciendo el riesgo de fuga de datos y 
+mejorando el cumplimiento ético y legal frente a enfoques 
+centralizados. 
+Esta hipótesis se sustenta en los estudios citados por la 
+AEPD y en las investigaciones de Chakravorty et al. y Sri 
+Navya et al., que demuestran que es posible clasificar 
+amenazas localmente con alta exactitud antes de enviar 
+resúmenes matemáticos [8], [9]. G. Elementos Visuales Preliminares de la Interfaz de 
+Usuario 
+La interfaz de usuario propuesta consiste en una aplicación 
+de escritorio nativa y liviana desarrollada en Python, 
+estructurada con un diseño limpio, minimalista y de alta 
+legibilidad en modo oscuro, inspirada en los estándares de los 
+paneles de control de  ciberseguridad corporativa. Su 
+arquitectura visual se integra con un motor en segundo plano 
+y se fundamenta en cuatro razones técnicas y operativas: 
+1. Integración nativa con el ecosistema de IA y estructuras de 
+datos. Dado que el proyecto utiliza Python para manejar 
+los Small Language Models con PyTorch/Transformers, 
+el framework de Aprendizaje Federado (Flower) y las 
+estructuras de datos dinámicas (Árbol Trie y Max-Heap), 
+una interfaz gráfica construida en este entorno evita 
+intermediarios complejos y asegura un rendimiento 
+óptimo. 
+2. Privacidad por Diseño. Un cliente de escritorio local 
+refuerza el pilar central del proyecto: ningún correo, texto 
+o PII (Información Personal Identificable) sale del equipo 
+del usuario. Al no depender de servidores web externos 
+expuestos, la interfaz proc esa las cabeceras, enlaces y 
+cuerpos de los mensajes en el entorno seguro del 
+Endpoint. 
+3. Manejo de concurrencia sin congelar la pantalla. El 
+reentrenamiento del modelo local o la ejecución del SLM 
+requieren procesamiento matemático intensivo. Mediante 
+el uso de hilos concurrentes o librerías asíncronas en 
+Python (como PyQt con QThread), la int erfaz ejecuta la 
+inferencia de la red y la comunicación federada en 
+segundo plano sin que la ventana de la aplicación sufra 
+bloqueos. 
+4. Excelente presentación académica y visibilidad de 
+procesos. Para la evaluación del prototipo, esta interfaz 
+permite mostrar en una sola vista estructurada: (a) el uso 
+del usuario común con tarjetas de métricas en tiempo real 
+(KPIs), gráficos de evolución de amenazas y el listado de 
+correos analizados; y (b) el funcionamiento interno del 
+sistema mediante paneles laterales dedicados a los 
+registros de actividad del motor ( live logs) y el estado 
+transparente de la cola de actualizaciones locales. 
+H. Organización de la Interfaz en Pantalla (Layout 
+Principal) 
+La interfaz se distribuye visualmente en tres zonas clave 
+de navegación y control: 
+• Barra Lateral Izquierda (Navegación Principal y Sistema): 
+Menú vertical minimalista estructurado en dos secciones 
+lógicas (Principal: Dashboard, Correos, Riesgos, Datos 
+Integrados; y Sistema: Privacidad y Configuración), 
+permitiendo un acceso fluido a las diferentes vistas del 
+nodo local. 
+• Contenido Central (Dashboard y Vista General del 
+Nodo): 
+o Tarjetas de Resumen (KPI Cards):  Visualización 
+inmediata del volumen de correos analizados, 
+amenazas de phishing bloqueadas, eficiencia global 
+de filtrado y el estado del indicador de Privacidad 
+PII al 100%. 
+o Gráfico de Evolución Temporal:  Gráfico de líneas 
+dinámico que contrasta el comportamiento histórico 
+de mensajes seguros frente a amenazas 
+interceptadas. 
+o Tabla de Correos Recientes Analizados:  Listado 
+estructurado con el desglose por remitente 
+anonimizado, asunto, nivel de riesgo (con etiquetas 
+de color diferenciadas para Phishing Crítico, 
+Sospechoso o Seguro) y hora de procesamiento. 
+o Panel de Distribución de Inspección:  Muestra 
+gráfica y numérica de la carga de trabajo procesada 
+por las capas del sistema (Filtro Léxico Trie, 
+Semántica SLM y Heurística). 
+• Barra Lateral Derecha (Monitoreo de Estado y Procesos 
+en Tiempo Real): 
+o Módulo de Notificaciones:  Alerta visual instantánea 
+sobre eventos críticos de ciberseguridad detectados 
+(como intentos de typosquatting o patrones de 
+urgencia emocional). 
+o Feed de Actividad del Motor (Live Logs):  Historial 
+cronológico transparente que detalla la ejecución de 
+los procesos internos de escaneo rápido mediante el 
+Árbol Trie 𝑂(𝐿), bloqueos automáticos e inferencias 
+semánticas. 
+o Módulo de Actualizaciones Locales (Estado de la 
+Cola Federada - Max-Heap): Listado dinámico que 
+expone visualmente el funcionamiento de la Cola de 
+Prioridad, mostrando el estado de los gradientes 
+(listos para transmisión, en espera de red estable u 
+optimizados mediante filtros de ancho de banda), 
+respaldado por el sello de Priva cidad Diferencial 
+activa. 
+ 
+Fig. 1. Propuesta de Interfaz de usuario del detector local. 
+II. MARCO TEÓRICO 
+A. Paradigmas de Programación y Arquitectura del 
+Sistema 
+Los paradigmas de programación proporcionan marcos 
+conceptuales que determinan cómo se estructuran los 
+programas, cómo se gestionan los datos y cómo se ejecutan 
+las computaciones [12]. En el contexto del Sistema Detector 
+Local de Phishing y Spam, la elecci ón de paradigmas no es 
+neutral: afecta la mantenibilidad, la eficiencia y la claridad del 
+sistema. A continuación se describen los paradigmas 
+aplicados y su justificación técnica. 
+1) Programación Orientada a Objetos (POO) 
+La Programación Orientada a Objetos se utiliza para 
+estructurar los nodos de red, las sesiones del modelo local y 
+las estructuras dinámicas. Como señalan Martín Villalba et al., 
+la POO se basa en los conceptos de encapsulamiento, herencia 
+y polimorfismo, permitiendo modelar el mundo real mediante 
+objetos que combinan datos y comportamiento [12]. En este 
+proyecto: 
+• Nodos de red: Cada cliente federado se modela como un 
+objeto que encapsula su estado (modelo local, datos de 
+entrenamiento, gradientes) y su comportamiento 
+(entrenar, predecir, comunicar). 
+• Estructuras dinámicas: El Árbol Trie y la Cola de 
+Prioridad se implementan como clases con métodos 
+específicos para inserción, búsqueda y extracción. 
+• Sesiones del modelo: La sesión de entrenamiento local se 
+encapsula en un objeto que gestiona el ciclo de vida del 
+modelo (carga, entrenamiento, inferencia, 
+sincronización). 
+La POO facilita la mantenibilidad del sistema, ya que 
+permite modificar componentes individuales sin afectar el 
+resto de la arquitectura. Además, el encapsulamiento protege 
+la integridad de los datos y reduce el riesgo de errores. 
+2) Programación Funcional 
+La Programación Funcional se utiliza para la 
+manipulación de arreglos de pesos (tensores) y las operaciones 
+matemáticas del modelo. Este paradigma se basa en la 
+composición de funciones puras, la inmutabilidad de los datos 
+y la ausencia de efectos secundar ios [12]. En el contexto del 
+aprendizaje federado: 
+• Operaciones con tensores: Las multiplicaciones 
+matriciales, las funciones de activación y el cálculo de 
+gradientes se expresan como composiciones de funciones 
+puras. 
+• Inmutabilidad: Los pesos del modelo se tratan como 
+estructuras inmutables que se transforman mediante 
+funciones, evitando efectos colaterales no deseados. 
+• Paralelismo: La ausencia de estado mutable facilita la 
+ejecución paralela de operaciones sobre diferentes 
+porciones de los datos. 
+La Programación Funcional aporta claridad y facilidad de 
+razonamiento sobre el código, además de facilitar la 
+optimización automática y la paralelización. 
+3) Programación Concurrente 
+La Programación Concurrente se utiliza para ejecutar el 
+entrenamiento local en segundo plano sin congelar la interfaz 
+de usuario. Como señalan Martín Villalba et al., la 
+concurrencia permite que múltiples tareas progresen 
+simultáneamente, mejorando el rendimiento y la capacidad de 
+respuesta del sistema [12]. En este proyecto: 
+• Hilos de ejecución: El análisis de mensajes, la inferencia 
+del modelo y la comunicación federada se ejecutan en 
+hilos separados. 
+• Sincronización: Se utilizan mecanismos de sincronización 
+(semáforos, colas thread-safe) para coordinar el acceso a 
+recursos compartidos. 
+• Asincronía: La comunicación con el servidor federado se 
+realiza de forma asíncrona, permitiendo que el dispositivo 
+continúe funcionando mientras espera la respuesta del 
+servidor.  
+La Programación Concurrente es esencial para mantener 
+la capacidad de respuesta de la interfaz y optimizar el uso de 
+recursos en dispositivos con múltiples núcleos. 
+B. Estructuras de Datos Dinámicas y Análisis de Eficiencia 
+Las estructuras de datos dinámicas son fundamentales para 
+optimizar el consumo de recursos y la velocidad de acceso a 
+la información. En el Sistema Detector Local de Phishing y 
+Spam, se utilizan dos estructuras principales: el Árbol de 
+Prefijos (Trie) y la Cola de Prioridad (Max-Heap). 
+1) Árbol de Prefijos (Trie) 
+El Árbol de Prefijos, también conocido como Trie o Árbol 
+de Búsqueda Digital, es una estructura de datos jerárquica que 
+almacena cadenas de texto de manera que las claves con 
+prefijos comunes comparten nodos [11]. Como señala R. 
+Peña, "la estructura Trie permite buscar y emparejar cadenas 
+de texto en un tiempo proporcional a la longitud de la clave 
+O(L), independientemente de la cantidad de elementos en la 
+estructura" [11]. 
+Función en el sistema: Antes de que un mensaje pase por 
+la red neuronal local, el texto debe ser analizado y 
+fragmentado (tokenizado). El Árbol Trie almacena 
+diccionarios dinámicos de palabras clave de spam (ej. 
+"urgente", "contraseña", "banco") y dominios web maliciosos. 
+Esto permite: 
+• Búsqueda ultrarrápida: La búsqueda de tokens y URLs se 
+realiza en tiempo O(L), donde L es la longitud de la 
+palabra, siendo mucho más rápido que recorrer listas o 
+arreglos de texto convencionales. 
+• Filtrado léxico: Si el Trie detecta una coincidencia directa 
+con una palabra clave maliciosa o un dominio 
+sospechoso, se puede emitir una alerta sin necesidad de 
+invocar la red neuronal, ahorrando recursos 
+computacionales. • Detección de typosquatting:  El Trie permite comparar 
+dominios sospechosos con dominios legítimos 
+almacenados, detectando suplantaciones tipográficas 
+(ej. banc0lombia.com en lugar de bancolombia.com). 
+Ventaja analítica:  La complejidad O(L) del Trie es 
+independiente del número de elementos almacenados, lo que 
+lo hace ideal para diccionarios grandes y dinámicos. Esto 
+optimiza el acceso a la información y reduce la latencia antes 
+de invocar la red neuronal.  
+2) Cola de Prioridad (Max-Heap) 
+La Cola de Prioridad, implementada mediante un 
+Montículo Binario (Binary Heap), es una estructura de datos 
+que permite insertar elementos y extraer el elemento con 
+mayor prioridad en tiempo O(log N) [11]. Como señala R. 
+Peña, "un montículo binario (Binary Heap) estructurado sobre 
+un arreglo dinámico permite implementar Colas de Prioridad 
+con garantías operativas de O(log N) para inserción y 
+extracción del elemento máximo" [11]. 
+• Función en el sistema: Durante el entrenamiento local, el 
+modelo genera múltiples actualizaciones matemáticas 
+(gradientes) a medida que lee correos. Enviar cada 
+pequeña actualización satura la red y consume 
+batería/CPU. La Cola de Prioridad ordena estos 
+gradientes basándose en su peso de impacto (qué tanto 
+mejoran el modelo). 
+• Gestión del búfer de gradientes: Los gradientes se insertan 
+en el Max-Heap con una prioridad proporcional a su peso 
+de impacto. 
+• Selección eficiente:  El Max -Heap permite extraer los 
+gradientes más significativos en O(log N), asegurando 
+que solo las actualizaciones más importantes se 
+transmitan al servidor central. 
+• Ahorro de recursos:  Al transmitir solo los gradientes de 
+alto impacto, se reduce el consumo de ancho de banda y 
+batería, optimizando el rendimiento del dispositivo. 
+• Ventaja analítica: La complejidad O(log N) del Max-Heap 
+garantiza que la selección de gradientes sea eficiente 
+incluso con miles de actualizaciones. Esto optimiza el 
+consumo de recursos al transmitir al servidor central 
+únicamente las actualizaciones más s ignificativas o 
+cuando el dispositivo está inactivo. 
+TABLE I.  COMPARACIÓN ENTRE ESTRUCTURAS DE DATOS Y SU 
+FUNCIÓN EN EL SISTEMA. 
+Estructura Función Complejidad Beneficio 
+Trie / BST Búsqueda de 
+tokens y URLs O(L) Rapidez antes de la 
+red neuronal 
+Max-Heap Priorización de 
+gradientes O(log n) Ahorro de batería y 
+ancho de banda 
+C. Arquitecturas Distribuidas y Aprendizaje Federado 
+1) Fundamentos del Aprendizaje Federado 
+El Aprendizaje Federado (Federated Learning - FL) es un 
+enfoque de aprendizaje automático que permite entrenar un 
+modelo compartido con datos de numerosos dispositivos 
+descentralizados, sin que los datos abandonen su origen [3]. 
+En lugar de enviar los datos al servidor, el servidor envía el 
+modelo al dispositivo; el entrenamiento ocurre localmente; y 
+solo los ajustes matemáticos (pesos o gradientes) se envían 
+cifrados al servidor central [1], [3]. 
+El algoritmo  Federated Averaging (FedAvg)  es el 
+mecanismo más utilizado para combinar estos ajustes. El 
+servidor recibe los gradientes de miles de clientes, los 
+promedia y actualiza un  modelo maestro  que luego 
+redistribuye a toda la red [3]. Este proceso permite que cada 
+participante se beneficie del conocimiento agregado del 
+modelo global sin compartir directamente sus datos.  
+La Privacidad Diferencial (Differential Privacy)  
+complementa este esquema. Antes de transmitir los 
+gradientes, se añade ruido estadístico controlado para 
+garantizar que no se pueda reconstruir el mensaje original a 
+partir de las actualizaciones [10]. Esto protege incluso contra 
+ataques de inferencia. 
+La AEPD señala que el aprendizaje federado minimiza el 
+tratamiento de datos personales al permitir que la información 
+permanezca en el dispositivo del usuario, transfiriendo 
+únicamente parámetros matemáticos, y que es una técnica 
+alineada con el principio de minimización de datos y 
+privacidad por defecto exigido por la normativa europea [3]. 
+2) Coordinación Cliente-Servidor mediante Flower 
+El marco de trabajo  Flower (flwr) es una librería de 
+software externa especializada en orquestar sistemas de 
+Aprendizaje Federado. Como señalan Beutel et al., "la 
+arquitectura de Flower desacopla la estrategia de agregación 
+del servidor de la implementación de los clientes mediante 
+comunicaciones gRPC de alta velocidad" [13]. Flower se 
+encarga de la infraestructura de red y comunicación cliente -
+servidor, gestiona las rondas de entrenamiento, selecciona qué 
+dispositivos participan y ejecuta algoritmos de agregación 
+como FedAvg en el servidor central. 
+En el sistema propuesto: 
+• Cliente de Aprendizaje Federado (FL Runtime / Flower 
+Client): Se conecta mediante un protocolo basado en pull 
+e intercambia versiones del modelo con el servidor. 
+• Servidor Agregador Central (Flower Server / FL 
+Hub): Recibe las actualizaciones numéricas anónimas 
+enviadas por miles de clientes locales. 
+• Algoritmo de Agregación (FedAvg):  Promedia 
+ponderadamente los gradientes y pesos numéricos para 
+actualizar la matriz global. 
+• Distribuidor de Inmunidad Colectiva:  Envía la versión 
+optimizada de l modelo maestra (SLM) a todos los 
+dispositivos clientes. 
+3) Relación entre PyTorch/TensorFlow, Flower y 
+FedAvg 
+Es importante clasificar estos componentes según su 
+naturaleza: PyTorch y TensorFlow:  Son librerías/frameworks de 
+Aprendizaje Profundo (Deep Learning) de gran escala. Se 
+usan para construir la red neuronal en sí (por ejemplo, un 
+modelo de lenguaje pequeño como DistilBERT) y realizar las 
+operaciones matemáticas locales (propagación hacia adelante, 
+cálculo de pérdida y gradientes por retropropagación) 
+utilizando los datos del cliente. 
+Flower (flwr):  Es un framework/librería de software 
+externa especializada en orquestar sistemas de Aprendizaje 
+Federado. Se encarga de la infraestructura de red y 
+comunicación cliente-servidor. 
+FedAvg: Es un algoritmo matemático/teórico (un método 
+de cálculo), no es una librería de software. Es la regla 
+matemática que toma las matrices de números 
+(pesos/gradientes) enviadas por miles de dispositivos clientes 
+y las promedia ponderadamente para generar u na nueva 
+versión mejorada del modelo global. Viene implementada 
+como una clase o función lista para usar dentro del código de 
+Flower (flwr.server.strategy.FedAvg). 
+El flujo de trabajo es el siguiente: 
+• Entrenamiento Local (PyTorch / TensorFlow ): El cliente 
+descarga el modelo en su dispositivo. PyTorch o 
+TensorFlow procesan el texto localmente y calculan las 
+actualizaciones matemáticas (pesos) tras el 
+entrenamiento en caliente. 
+• Envío y Orquestación (Flower):  Flower toma esos pesos 
+generados por PyTorch/TensorFlow, los anonimiza/cifra 
+y los transmite por la red hacia el servidor central. 
+• Agregación Global (FedAvg):  El servidor central 
+(programado con Flower) ejecuta la estrategia FedAvg  
+para promediar los números recibidos de todos los 
+clientes y actualizar el modelo maestro global. 
+D. Fundamentos de Machine Learning e Inteligencia 
+Artificial 
+1) Extracción de Características Léxicas mediante TF-
+IDF 
+La vectorización  TF-IDF (Term Frequency -Inverse 
+Document Frequency ) convierte secuencias textuales en 
+matrices numéricas dispersas que capturan la importancia 
+léxica de los términos de phishing [8]. Como señalan 
+Chakravorty et al., "la combinación de extracción de 
+características lingüísticas mediante TF-IDF y clasificadores 
+como Regresión Logística alcanza métricas de precisión 
+superiores al 95% con latencias de respuesta en milisegundos" 
+[8]. 
+La fórmula TF-IDF se expresa como: 
+TF-IDF(𝑡, 𝑑, 𝐷) = TF(𝑡, 𝑑) × IDF(𝑡, 𝐷) 
+Donde: 
+• TF(𝑡, 𝑑)  es la frecuencia del término  𝑡  en el 
+documento 𝑑. 
+• IDF(𝑡, 𝐷) = log
+∣𝐷∣
+∣{𝑑∈𝐷:𝑡∈𝑑}∣ es la frecuencia inversa 
+del término en el corpus 𝐷. 
+Esta representación permite que los clasificadores 
+identifiquen patrones léxicos asociados con phishing y spam, 
+como palabras de urgencia ("urgente", "inmediato"), 
+solicitudes de credenciales ("contraseña", "usuario") o 
+amenazas ("bloqueo", "suspensión"). 
+2) Clasificación Supervisada Ligera con Regresión 
+Logística Local 
+La Regresión Logística  es un modelo de clasificación 
+supervisada que estima la probabilidad de que una instancia 
+pertenezca a una clase determinada. Como señalan Sri Navya 
+et al., "el modelo de Regresión Logística ofrece tiempos de 
+inferencia en milisegund os y un uso mínimo de RAM, 
+alcanzando métricas de precisión superiores al 95%" [9]. 
+La función de activación sigmoide se define como: 
+𝜎(𝑧) = 1
+1 + 𝑒−𝑧 
+Donde 𝑧 = 𝑤𝑇𝑥 + 𝑏  es la combinación lineal de los 
+pesos 𝑤  y las características  𝑥 , más el sesgo  𝑏 . La 
+salida 𝜎(𝑧) representa la probabilidad de que el mensaje sea 
+phishing (clase 1) o seguro (clase 0). 
+Métricas de evaluación: 
+• Precisión (Precision): 
+𝑇𝑃
+𝑇𝑃+𝐹𝑃 
+• Exhaustividad (Recall): 
+𝑇𝑃
+𝑇𝑃+𝐹𝑁 
+• Puntuación (F1-Score): 2 ×
+Precisio
+ˊ
+n×Exhaustividad
+Precisio
+ˊ
+n+Exhaustividad
+ 
+Estas métricas permiten evaluar el rendimiento del 
+clasificador local y validar la hipótesis de que es posible 
+detectar amenazas con alta exactitud antes de enviar 
+resúmenes matemáticos al servidor central. 
+3) Small Language Models (SLMs) para Deep Learning 
+Local 
+Para el análisis semántico profundo, el sistema utiliza  
+Small Language Models (SLMs)  como DistilBERT, 
+DeBERTa-v3-small o MobileBERT, de entre 20 y 300 
+millones de parámetros [10]. Estos modelos compactos 
+pueden ejecutarse en CPU/NPU locales sin alto consumo de 
+recursos. 
+Función en el sistema: 
+• Análisis de urgencia emocional y contexto:  La IA 
+local busca patrones de ingeniería social (peticiones 
+de acción inmediata, amenazas de bloqueos de cuenta, 
+lenguaje corporativo genérico como "Estimado 
+cliente") y comportamiento patrones y estructuras 
+utilizadas por los delincuentes. 
+• Cabeza de Clasificación (Classification Head):  
+Módulo final del SLM que entrega la probabilidad de 
+amenaza (0 = Seguro, 1 = Phishing). 
+Ventaja: Los SLMs permiten ejecutar deep learning  en 
+dispositivos modestos sin saturar CPU/RAM, manteniendo la 
+privacidad al no enviar el texto a servidores externos. E. Ciberseguridad y detección de phishing y spam 
+La ciberseguridad moderna requiere la integración de 
+capas defensivas que prevengan la interceptación no 
+autorizada de las comunicaciones [6]. En el caso del phishing 
+y el spam, la detección ya no puede basarse únicamente en 
+firmas, porque los ataques gene rativos son capaces de 
+producir mensajes únicos e irrepetibles. 
+El sistema propuesto integra tres capas de análisis en 
+paralelo: 
+1. Capa Heurística y de Metadatos: Inspecciona cabeceras 
+del correo verificando la autenticación de registros SPF, 
+DKIM y DMARC, y detecta anomalías como el uso 
+masivo de campos CCO (BCC) [6]. 
+2. Capa de Machine Learning Rápido y Análisis de URLs: 
+Expande enlaces acortados y emplea clasificadores 
+livianos para detectar dominios fraudulentos y 
+suplantaciones tipográficas (typosquatting) [6], [8]. 
+3. Capa de Deep Learning con Modelos Pequeños (SLMs ): 
+Ejecuta modelos como DistilBERT, DeBERTa-v3-small 
+o MobileBERT, de entre 20 y 300 millones de 
+parámetros, para evaluar semánticamente el mensaje e 
+identificar patrones de urgencia emocional, suplantación 
+corporativa y extorsión sin saturar la CPU o la RAM local 
+[10]. 
+Esta arquitectura de tres capas permite detectar tanto 
+amenazas técnicas (URLs maliciosas, dominios falsos) como 
+amenazas de ingeniería social (urgencia, miedo, 
+suplantación), que son las más difíciles de identificar con 
+métodos tradicionales. 
+F. Ética y gobernanza de IA 
+La ética de la IA no es un añadido decorativo, sino una 
+condición de viabilidad. El NIST AI Risk Management 
+Framework 1.0 establece que los riesgos de la IA deben 
+abordarse mediante un enfoque socio -técnico que evalúe no 
+solo el código, sino la interacción  entre datos, contexto 
+organizacional y derechos de los usuarios [1]. Un sistema que 
+pueda transmitir confianza debe garantizar transparencia, 
+explicabilidad, equidad y gestión activa de privacidad en 
+conjunto con prácticas de vanguardia de ciberseguridad. 
+La UNESCO complementa este marco al señalar que los 
+sistemas de IA no deben desplazar la responsabilidad humana 
+final ni la capacidad de supervisión y determinación de las 
+personas [2]. Esto implica que, aunque el detector local 
+automatice la clasificación , siempre debe existir un 
+mecanismo para que el usuario revise, corrija o impugne una 
+decisión. 
+El documental Running With Scissors  aporta una 
+perspectiva crítica al mostrar que la carrera por lanzar modelos 
+de IA puede llevar a que la velocidad del desarrollo supere la 
+capacidad de reflexión y gobernanza de las organizaciones [7]. 
+La opacidad algorítmica (caja negra) y la reducción de equipos 
+de ética crean fallas en la rendición de cuentas ante daños a 
+los usuarios [7]. La propuesta federada responde a esta crítica 
+al descentralizar el control y mantener la supervisión humana 
+en el dispositivo. 
+G. Marco legal y delitos informáticos  
+El phishing es un delito informático que puede acarrear 
+sanciones penales y civiles. La legislación sobre protección de 
+datos, como el GDPR en Europa, exige que las organizaciones 
+implementen medidas técnicas y organizativas apropiadas 
+para garantizar un nivel de seguridad adecuado al riesgo  [5], 
+[6]. La centralización de mensajes privados en servidores 
+externos incrementa ese riesgo y puede constituir un 
+tratamiento de datos que requiere base legal explícita. 
+La propuesta federada evita este problema al no transferir 
+PII. Como señala la AEPD, el aprendizaje federado es una 
+técnica alineada con el principio de minimización de datos y 
+privacidad por defecto [3]. Esto no solo facilita el 
+cumplimiento normativo, si no que reduce la exposición a 
+sanciones y mejora la reputación organizacional. 
+Además, la trazabilidad y la auditoría son fundamentales. 
+El sistema debe documentar las decisiones automatizadas, 
+permitir la revisión humana y garantizar que los usuarios 
+puedan ejercer sus derechos de acceso, rectificación y 
+supresión. 
+La propuesta plantea el cumplimiento normativo  de la 
+siguiente entidad: 
+• GDPR (Europa): minimización de datos y 
+privacidad por defecto [3]. 
+• HIPAA (EE. UU.): protección de información de 
+salud [4]. 
+• Principios UNESCO: privacidad, dignidad y 
+supervisión humanas [2]. 
+• NIST AI RMF: gobernanza, transparencia y gestión 
+de riesgos [1]. 
+H. Tecnologías disruptivas y descentralización 
+El aprendizaje federado representa un cambio de 
+paradigma desde  la concentración de datos —donde pocas 
+corporaciones poseen toda la información — hacia una IA 
+colaborativa y descentralizada [2], [7]. No se trata solo de una 
+optimización técnica, sino de una respuesta arquitectónica a 
+los dilemas de privacidad y control de datos.  
+Como señala el análisis del documental Running With 
+Scissors, "la tecnología nunca es un lienzo en blanco ni una 
+herramienta neutral; es una materialización de valores, poder 
+y decisiones políticas" [7].  Elegir una arquitectura federada 
+sobre una centralizada no es simplemente un debate de 
+optimización de rendimiento o costos, sino un acto regulatorio 
+y ético que protege derechos humanos, ciberseguridad y 
+gobernanza. 
+La propuesta se alinea con la idea de una  inteligencia 
+artificial preservadora de privacidad , donde la inmunidad 
+colectiva se construye entre pares sin entregar el control de los 
+datos personales. 
+I. Descripción Paso a Paso del Flujo Interno 
+A continuación se describe el flujo interno del sistema, 
+desde la captura del mensaje hasta la sincronización federada: 1. Captura del Mensaje (Interfaz de Usuario):  El usuario 
+pega un correo/SMS o la aplicación escucha en segundo 
+plano el protocolo de correo (IMAP). 
+2. Preprocesamiento con Árbol Trie (O(L)):  El texto pasa 
+primero por la estructura dinámica del Árbol de Prefijos 
+(Trie). Busca palabras clave de spam y dominios 
+maliciosos (typosquatting) en tiempo lineal O(L), 
+evitando llamar a la red neuronal si ya existe una 
+coincidencia directa. 
+3. Inferencia Local con SLM ( como DistilBERT): Si 
+requiere análisis de intención, el modelo compacto (Small 
+Language Model) procesa la semántica y evalúa el nivel 
+de urgencia emocional o suplantación. 
+4. Respuesta Inmediata al Usuario:  La interfaz gráfica 
+muestra el nivel de amenaza y el desglose de alertas sin 
+latencia de red. 
+5. Generación y Filtrado de Gradientes (Max-Heap): Tras la 
+corrección o retroalimentación del usuario, el modelo 
+local ajusta sus pesos. Las actualizaciones numéricas se 
+insertan en la Cola de Prioridad Dinámica (Max -Heap), 
+la cual selecciona solo los gradientes con mayor impacto 
+de aprendizaje para ahorrar recursos de red y batería. 
+6. Sincronización Federada (Servidor Central Flower / 
+FedAvg): El cliente local aplica Privacidad Diferencial 
+sobre las matrices matemáticas y las transmite al servidor 
+central. El servidor agrupa las actualizaciones de miles de 
+clientes mediante Federated Averaging (FedAvg) y envía 
+de vuelta  el modelo mejorado  para mantener la 
+inmunidad colectiva. 
+J. Arquitectura del Sistema: Local + Federado 
+El modelo opera bajo el principio de  Privacidad por 
+Diseño (Privacy by Design)  dividiendo el procesamiento en 
+dos capas: 
+• Nodo Local (Endpoint): Se ejecuta de forma local (en la 
+computadora, servidor de correo interno o smartphone del 
+usuario). Descarga el modelo base, analiza el 
+texto/metadatos de los mensajes entrantes en tiempo real 
+y emite predicciones. 
+• Servidor Central (Agregador): No recibe correos, nombres 
+ni direcciones IP. Únicamente recolecta las 
+actualizaciones matemáticas (pesos/gradientes) enviadas 
+de forma anónima por miles de nodos locales para 
+mejorar los algoritmos globales a través de metodologías 
+como Federated Averaging (FedAvg). 
+K. Componentes del Sistema 
+1) Capa de Entrada e Interfaz de Usuario (Flujo Inicial 
+- Endpoint) 
+• Módulo de Entrada de Mensajes (GUI / Agente Local):  
+Captura el texto de correos electrónicos (vía IMAP/POP3 
+local), SMS o mensajes de chat desde la aplicación de 
+escritorio o plugin. 
+• Gestor de Concurrencia e Hilos ( como App Thread 
+Manager): Ejecuta el procesamiento y reentrenamiento en 
+segundo plano para evitar que la interfaz gráfica se 
+bloquee durante los cálculos. 
+2) Capa Pre -analítica y Estructuras de Datos 
+Dinámicas (Filtrado Léxico) 
+• Árbol de Prefijos (Trie) / BST Dinámico:  Almacena 
+diccionarios dinámicos de tokens, palabras clave de spam 
+y dominios sospechosos (typosquatting). Permite la 
+búsqueda y filtrado en tiempo O(L) antes de llamar a la 
+red neuronal. 
+• Módulo Heurístico y de Metadatos:  Inspecciona las 
+cabeceras del correo verificando firmas de autenticación 
+(SPF, DKIM, DMARC) y uso masivo de campos CCO 
+(BCC). 
+• Desofuscador de URLs y Enlaces:  Expande y analiza 
+enlaces acortados o redirecciones sospechosas antes de 
+que el usuario haga clic. 
+3) Capa de Inferencia Semántica Local (Motor de IA) 
+• Small Language Models (SLMs): Modelos compactos de 
+entre 20 y 300 millones de parámetros (como 
+DistilBERT, DeBERTa -v3-small o MobileBERT). 
+Evalúan la intención del mensaje, buscando ingeniería 
+social y urgencia emocional sin enviar texto fuera del 
+dispositivo. 
+• Cabeza de Clasificación (Classification Head):  Módulo 
+final del SLM que entrega la probabilidad de amenaza (0 
+= Seguro, 1 = Phishing). 
+• Visor de Alertas y Feedback:  Muestra el resultado 
+inmediato en pantalla y recolecta la corrección manual 
+del usuario cuando marca correos no detectados. 
+4) Capa de Reentrenamiento y Optimización Local 
+• Entrenador Local en Caliente (On -Device Trainer):  
+Reentrena el SLM localmente dentro del dispositivo 
+cuando se confirma una nueva amenaza. 
+• Cola de Prioridad Dinámica (Max -Heap): Gestiona el 
+búfer de gradientes matemáticos locales ordenándolos 
+según su peso de impacto (métrica de pérdida / loss). 
+Selecciona únicamente las actualizaciones más 
+significativas para optimizar red y batería. 
+• Módulo de Privacidad Diferencial (Differential Privacy):  
+Cifra y añade ruido estocástico a las matrices numéricas 
+antes de la transmisión, garantizando que el mensaje 
+original no pueda ser reconstruido. 
+5) Capa de Comunicación Federada y Agregación Global 
+(Flujo Final - Servidor Central) 
+• Cliente de Aprendizaje Federado (FL Runtime / Flower 
+Client): Se conecta mediante un protocolo basado en pull 
+e intercambia versiones del modelo con el servidor. 
+• Servidor Agregador Central (Flower Server / FL 
+Hub): Recibe las actualizaciones numéricas anónimas 
+enviadas por miles de clientes locales. • Algoritmo de Agregación (Federated Averaging - 
+FedAvg): Promedia ponderadamente los gradientes y 
+pesos numéricos para actualizar la matriz global. 
+• Distribuidor de Inmunidad Colectiva:  Envía la versión 
+optimizada del modelo maestra (SLM) a todos los 
+dispositivos clientes, logrando que el sistema completo 
+evolucione sin centralizar información personal (PII). 
+III. IMPLEMENTACIÓN Y VALIDACIÓN DEL 
+PROTOTIPO 
+A. Continuidad con el primer avance y alcance 
+El primer avance formuló una propuesta de detección local 
+de phishing y spam mediante inteligencia artificial, con una 
+futura extensión de aprendizaje federado, y estableció el uso 
+de estructuras de datos dinámicas y de los paradigmas 
+orientado a objetos, funcional y concurrente. Este segundo 
+avance concreta una parte funcional de esa propuesta: un 
+prototipo de escritorio que analiza el correo en el equipo del 
+usuario. Se documentan la evidencia de funcionamiento 
+(Sección X), los temas del curso aplicados c on ejemplos 
+(Sección VIII), la matriz de requerimientos con el 
+cumplimiento alcanzado (Sección IX), el diseño técnico y la 
+justificación de la base de datos (Sección VII) y el enlace al 
+repositorio (Sección X-C). 
+La implementación se concentra en la operación de un 
+nodo local: captura o importa el mensaje, extrae sus 
+elementos, evalúa patrones y características textuales, produce 
+una clasificación, registra las señales que la sustentan y 
+permite la revisión humana.  La colaboración federada 
+permanece como extensión arquitectónica futura; el prototipo 
+no transmite mensajes, parámetros del modelo ni gradientes a 
+un servidor. Procesar localmente reduce la transferencia del 
+contenido a servicios externos, pero no equival e a 
+anonimización, cifrado en reposo ni garantía absoluta de 
+privacidad: la base SQLite de esta versión almacena la 
+información sin cifrar [1]–[3]. 
+Quedan fuera de esta versión la integración con 
+proveedores de correo o protocolos IMAP/POP3, la 
+inspección de adjuntos, la expansión de enlaces por Internet, 
+las consultas DNS, la verificación criptográfica de SPF, 
+DKIM o DMARC, la reputación externa de d ominios, los 
+modelos SLM como DistilBERT o MobileBERT, los clientes 
+y el servidor federados, Flower, FedAvg y la privacidad 
+diferencial. Estas capacidades se conservan como 
+ampliaciones de la propuesta general (Fig. 3). 
+B. Correcciones respecto al primer avance 
+Para atender las correcciones del primer avance se 
+delimitó lo implementado frente a lo propuesto. La Tabla II 
+resume los ajustes entre ambos documentos. 
+TABLE II.  AJUSTES ENTRE EL PRIMER Y EL SEGUNDO AVANCE 
+Elemento Primer avance (propuesta) Segundo avance (implementado) 
+Alcance 
+Detector local con 
+aprendizaje federado, SLM y 
+servidor agregador. 
+Prototipo de un nodo local con 
+clasificador clásico; la capa 
+federada queda como trabajo 
+futuro (Fig. 3). 
+Clasificación Binaria (seguro/phishing) con 
+función sigmoide. 
+Multiclase (seguro, spam, 
+phishing, sospechoso) con 
+softmax, ec. (3). 
+Elemento Primer avance (propuesta) Segundo avance (implementado) 
+Modelo 
+Small Language Models 
+(DistilBERT, DeBERTa-v3-
+small, MobileBERT). 
+TF-IDF y regresión logística con 
+descenso de gradiente estocástico 
+y regularización L2; sin SLM. 
+Max-Heap Selección de gradientes para 
+transmitir al servidor. 
+Priorización de correos en el 
+análisis por lotes; no administra 
+gradientes. 
+Trie Palabras clave, dominios y 
+detección de typosquatting. 
+Patrones léxicos y dominios 
+cargados desde la tabla 
+threat_patterns; el typosquatting no 
+se implementó. 
+Interfaz 
+Python con PyQt/QThread; 
+paneles de logs en vivo y cola 
+federada. 
+Tkinter (biblioteca estándar), tema 
+oscuro; vistas Resumen, Análisis, 
+Historial y Patrones; hilos y cola 
+de eventos. 
+Entrada de 
+datos 
+Correo por IMAP/POP3, 
+SMS y chat. Ingreso manual y archivos .eml. 
+Privacidad 
+Actualizaciones anónimas y 
+cifradas con privacidad 
+diferencial. 
+Procesamiento local sin envío de 
+contenido; SQLite sin cifrado; 
+anonimización no garantizada. 
+Hipótesis (≥ 
+95 %) 
+Precisión cercana o superior 
+al 95 % sin transferir PII. 
+1,00 en una partición sintética: 
+valida el flujo, no la hipótesis; se 
+requieren corpus reales. 
+Persistencia No definida. SQLite con seis tablas, claves 
+foráneas, restricciones e índices. 
+IV. ARQUITECTURA TÉCNICA IMPLEMENTADA 
+La solución está escrita en Python 3.11 o superior y 
+organizada por responsabilidades. La interfaz usa Tkinter, 
+incluida en la instalación estándar de Python, lo que mantiene 
+el prototipo sin dependencias externas [20], y presenta un 
+tema oscuro con vistas de resumen, análisis de correo, historial 
+y administración de patrones. La interfaz delega la lógica en 
+servicios especializados (detección, correo, retroalimentación, 
+métricas y lotes). El motor de análisis integra el parser de 
+archivos .eml, la normaliz ación del texto, la extracción de 
+tokens y enlaces, el análisis heurístico, la búsqueda de 
+patrones con Trie y la predicción del clasificador. El servicio 
+de detección combina el modelo y las señales heurísticas para 
+asignar la categoría final, la confianza y un puntaje interno de 
+riesgo, y registra todo en SQLite (Fig. 2). 
+Las tareas largas se ejecutan en hilos de trabajo y sus 
+resultados regresan al hilo de la interfaz mediante una cola de 
+eventos, de modo que los controles gráficos nunca se 
+actualizan desde el hilo secundario. En el análisis por lotes, el 
+Max-Heap ordena los mensajes según una prioridad heurística 
+preliminar antes de procesarlos. 
+ 
+Fig. 2. Arquitectura modular implementada y separación de la etapa 
+federada futura. 
+ 
+Fig. 3. Alcance del proyecto: fase I implementada y verificada (Avance II) 
+y fase II propuesta (trabajo futuro). 
+El flujo funcional (Fig. 4) inicia con el ingreso manual o 
+la importación de un .eml. El parser extrae los encabezados 
+disponibles y el cuerpo; si es HTML, lo convierte a texto. Los 
+adjuntos no se abren ni se inspeccionan. Después el sistema 
+normaliza el c ontenido, extrae tokens y URL y ejecuta las 
+capas de análisis: reglas heurísticas, búsqueda de patrones con 
+Trie y clasificador TF -IDF. El servicio combina las señales 
+con la probabilidad asignada a la clase segura y produce 
+categoría, confianza y puntaje de riesgo, que se guardan en 
+SQLite junto con las señales explicativas. Finalmente el 
+usuario consulta el resultado y puede registrar una 
+clasificación corregida sin sobrescribir la original. 
+ 
+Fig. 4. Secuencia funcional del análisis local, desde la entrada hasta la 
+retroalimentación. 
+El puntaje de riesgo es una escala interna de apoyo a la 
+revisión, no una probabilidad calibrada de ataque; debe 
+interpretarse junto con las señales explicativas y no como una 
+decisión automática definitiva. 
+V. ESTRUCTURAS DE DATOS DINÁMICAS 
+IMPLEMENTADAS 
+A. Árbol de prefijos Trie 
+Los patrones activos se recuperan de la tabla 
+threat_patterns y se insertan en el Trie antes de analizar el 
+mensaje. Localizar una cadena de longitud L requiere recorrer 
+sus caracteres, por lo que el costo promedio es O( L), bajo el 
+supuesto de acceso promedio constante a los hijos de cada 
+nodo; así se evita recorrer secuencialmente todo el diccionario 
+por cada término [11]. Cada coincidencia con una palabra, 
+frase o dominio del diccionario se convierte en una señal que 
+acompaña la clasificación y explica al usuario por qué el 
+mensaje recibió ese nivel de riesgo. 
+B. Cola de prioridad Max-Heap 
+El Max-Heap, un árbol binario almacenado en un arreglo 
+que mantiene el elemento de mayor prioridad en la raíz,  
+ordena los archivos de correo cuando el usuario solicita el 
+análisis por lotes. Cada mensaje recibe una prioridad 
+preliminar calculada con señales como la presencia de enlaces, 
+expresiones asociadas con credenciales, lenguaje de urgencia 
+y términos promoc ionales. La inserción y la extracción del 
+máximo cuestan O(log n) y la consulta del máximo, O(1). La 
+cola conserva el orden de llegada cuando dos tareas tienen la 
+misma prioridad. En esta versión el Max-Heap no administra 
+gradientes ni actualizaciones federadas; solo prioriza tareas de 
+análisis. 
+ 
+Fig. 5. Representación conceptual de las estructuras Trie y Max -Heap 
+utilizadas en el prototipo. 
+La Tabla III compara el costo de las operaciones. Con P 
+patrones, una comparación secuencial cuesta O( P·L) por 
+término, mientras que el Trie mantiene O(L). 
+TABLE III.  COMPLEJIDAD DE LAS OPERACIONES 
+Estructura Operación Costo Uso en el sistema 
+Trie Insertar patrón O(L) Carga de patrones 
+activos 
+Trie Buscar cadena O(L) Señales léxicas 
+Max-Heap Insertar O(log n) Encolar correo del lote 
+Max-Heap Extraer máximo O(log n) Siguiente correo a 
+analizar 
+Max-Heap Consultar 
+máximo O(1) Inspección de la cola 
+Lista 
+secuencial 
+Buscar entre P 
+patrones O(P·L) Referencia de 
+comparación 
+Los Listados 1 y 2 ilustran la lógica de ambas estructuras. 
+Son versiones simplificadas con fines explicativos y no 
+reproducen literalmente el código del repositorio. 
+class Trie: 
+    def __init__(self): 
+        self.root = {} 
+    def insert(self, word): 
+        node = self.root 
+        for ch in word: 
+            node = node.setdefault(ch, {}) 
+        node["$"] = True      # fin de patron 
+    def contains(self, word): # O(L) 
+        node = self.root 
+        for ch in word: 
+            if ch not in node: 
+                return False 
+            node = node[ch] 
+        return "$" in node 
+Listado 1. Trie simplificado (inserción y búsqueda). 
+import heapq, itertools 
+class MaxHeap: 
+    def __init__(self): 
+        self._h = [] 
+        self._n = itertools.count() 
+    def push(self, prio, item):  # O(log n) 
+        heapq.heappush(self._h, 
+            (-prio, next(self._n), item)) 
+    def pop(self):               # O(log n) 
+        return heapq.heappop(self._h)[2] 
+Listado 2. Cola de prioridad estable (el contador conserva el orden de 
+llegada). 
+VI. CLASIFICADOR DE APRENDIZAJE 
+AUTOMÁTICO Y EVALUACIÓN 
+A. Representación TF-IDF 
+El asunto y el cuerpo del mensaje se convierten en tokens 
+y en pares consecutivos de tokens. La frecuencia se transforma 
+con una ponderación logarítmica y se multiplica por el factor 
+IDF; luego el vector se normaliza antes de predecir [8], [9]: 
+ TF-IDF(t,d) = (1 + ln tf(t,d)) × IDF(t)  
+ IDF(t) = ln((N + 1)/(df(t) + 1)) + 1  
+donde tf(t,d) es la frecuencia del término t en el documento d, 
+df(t) el número de documentos de entrenamiento que 
+contienen el término y N el total de documentos utilizados 
+para entrenar el modelo. 
+B. Regresión logística multiclase y motor de decisión 
+El clasificador calcula puntuaciones lineales por categoría 
+zc y las convierte en una distribución de probabilidades con la 
+función softmax, sobre cuatro clases: seguro, spam, phishing 
+y sospechoso (K = 4): 
+ P(y=c|x) = exp(zc) / Σj=1..K exp(zj)  
+Los pesos se ajustan con descenso de gradiente estocástico 
+y regularización L2, y el modelo se serializa en un archivo 
+JSON local para reutilizarlo en la inferencia. La categoría 
+seleccionada es la de mayor probabilidad. El servicio de 
+detección la complementa con reglas explícitas: por ejemplo, 
+una coincidencia de severidad alta relacionada con 
+credenciales puede elevar un mensaje clasificado como seguro 
+a sospechoso o phishing. La confianza mostrada es la 
+probabilidad de la clase elegida y no una garantía de certeza. 
+C. Conjunto de datos y partición experimental 
+El archivo emails.csv contiene 640 mensajes sintéticos 
+generados con plantillas deterministas y balanceados entre 
+cuatro categorías (160 por clase). No se incorporaron correos 
+personales ni mensajes de terceros. La partición estratificada 
+asignó 512 registros al entrenamiento (80 %) y 128 a la prueba 
+(20 %), con 32 ejemplos de cada clase en el subconjunto de 
+prueba. 
+D. Resultados de evaluación 
+TABLE IV.  RESULTADOS DE EVALUACIÓN 
+Métrica Resultado observado 
+Exactitud (Accuracy) 1,00 (100 %) 
+Precisión macro 1,00 (100 %) 
+Exhaustividad macro (Recall) 1,00 (100 %) 
+F1 macro 1,00 (100 %) 
+Conjunto de datos 640 mensajes, 160 por clase 
+Partición 512 entrenamiento / 128 prueba 
+Aciertos en la prueba 32 por clase; 0 errores 
+ 
+Fig. 6. Matriz de confusión sobre los 128 registros de prueba (32 por clase). 
+La evaluación obtuvo 32 predicciones correctas para cada 
+clase y ninguna confusión (Fig. 6). Este resultado se limita al 
+conjunto sintético: los mensajes se generaron con un número 
+acotado de plantillas y comparten vocabulario y estructuras 
+entre las parti ciones, por lo que las métricas no constituyen 
+una estimación del rendimiento en correos reales ni prueban 
+resistencia frente a campañas nuevas o técnicas adversariales. 
+Para evaluar la generalización se requiere una validación 
+externa con corpus públicos reales, deduplicados y separados 
+por origen o plantilla. 
+VII. DISEÑO TÉCNICO DE LA BASE DE DATOS 
+La persistencia utiliza SQLite en un archivo local [19] y se 
+organiza en seis tablas (Tabla V, Fig. 7). La separación entre 
+los mensajes, las ejecuciones de detección y las señales 
+permite que un mismo correo tenga múltiples análisis y que 
+cada resultado conserve sus razones. La retroalimentación se 
+almacena como un evento relacionado con la detección, sin 
+sustituir la clasificación histórica. La definición de las tablas 
+se encuentra en app/database/schema.sql. 
+TABLE V.  ENTIDADES DE LA BASE DE DATOS 
+Entidad Atributos principales Responsabilidad 
+emails id (PK), sender, subject, body, 
+received_at, created_at 
+Conservar el contenido del 
+mensaje y sus datos de 
+origen. 
+detections 
+id (PK), email_id (FK), 
+model_version_id (FK), 
+classification, confidence, 
+risk_score, analyzed_at 
+Registrar cada ejecución del 
+análisis y su resultado. 
+analysis_signals 
+id (PK), detection_id (FK), 
+signal_type, description, 
+severity, score 
+Persistir las señales que 
+explican la evaluación. 
+threat_patterns id (PK), pattern, pattern_type, 
+severity, active, created_at 
+Administrar el diccionario 
+de patrones que alimenta el 
+Trie. 
+feedback 
+id (PK), detection_id (FK), 
+corrected_class, comments, 
+created_at 
+Registrar la revisión y la 
+corrección humana. 
+model_versions 
+id (PK), version, algorithm, 
+accuracy, precision, recall, 
+f1_score, trained_at, active 
+Mantener la trazabilidad de 
+la versión y las métricas del 
+clasificador. 
+ 
+Fig. 7. Modelo entidad-relación de la base SQLite y relaciones principales. 
+TABLE VI.  DECISIONES DE DISEÑO Y JUSTIFICACIÓN 
+Criterio Decisión Justificación 
+Motor SQLite embebido en un 
+archivo local. 
+No requiere servidor ni 
+configuración y es coherente con 
+el análisis local y la portabilidad 
+del prototipo [19]. 
+Separación de 
+entidades 
+emails, detections y 
+analysis_signals en tablas 
+distintas. 
+Evita repetir el contenido del 
+correo en cada análisis y los datos 
+del modelo en cada detección; un 
+correo admite múltiples análisis. 
+Claves 
+Claves primarias 
+autoincrementales y claves 
+foráneas con integridad 
+referencial activada 
+explícitamente. 
+En SQLite la verificación de 
+claves foráneas debe habilitarse 
+en cada conexión; hacerlo evita 
+registros huérfanos. 
+Restricciones 
+CHECK para categorías, 
+severidades, booleanos y 
+rangos numéricos; UNIQUE 
+para versiones del modelo y 
+patrones. 
+La capa de datos rechaza valores 
+inválidos y duplicados aunque 
+falle la validación de la 
+aplicación. 
+Índices 
+Sobre fechas, clases, 
+relación correo–detección, 
+señales, patrones y 
+retroalimentación. 
+Aceleran el historial, los filtros 
+por clase, las estadísticas del 
+resumen y las uniones entre 
+tablas. 
+Consultas Ejecución mediante 
+parámetros. 
+Previene la inyección SQL al 
+separar las instrucciones de los 
+datos. 
+Trazabilidad 
+model_versions con 
+métricas; feedback como 
+evento separado. 
+Permite saber qué versión produjo 
+cada resultado y conservar la 
+clasificación original junto con su 
+corrección. 
+Seguridad Contenido sin cifrar en 
+reposo. 
+Limitación declarada: exige 
+proteger el acceso al dispositivo y 
+considerar cifrado, políticas de 
+retención y eliminación segura. 
+VIII. TEMAS DEL CURSO APLICADOS CON 
+EJEMPLOS 
+La Tabla VII relaciona cada tema con su aplicación verificable 
+en el sistema; el Listado 3 muestra un ejemplo de código 
+simplificado de los paradigmas funcional y concurrente. 
+TABLE VII.  TEMAS DEL CURSO APLICADOS EN LA SOLUCIÓN 
+Tema Aplicación en el sistema Ejemplo 
+Programación 
+orientada a 
+objetos 
+Clases y servicios con 
+responsabilidades delimitadas: 
+análisis, acceso a datos, Trie, 
+Max-Heap y clasificador. 
+Clase Trie con insertar, 
+buscar, prefijos y eliminar 
+(Listado 1). 
+Programación 
+funcional 
+Funciones puras para normalizar 
+texto, tokenizar, vectorizar, 
+calcular softmax y evaluar 
+métricas, separadas de las 
+operaciones con efectos 
+secundarios. 
+Función softmax sin estado 
+(Listado 3). 
+Programación 
+concurrente 
+Hilos de trabajo para los análisis 
+largos; cola de eventos que 
+comunica los resultados al hilo 
+de Tkinter. 
+Hilo secundario y sondeo de 
+la cola (Listado 3). 
+Estructuras de 
+datos dinámicas 
+Trie para buscar patrones y 
+Max-Heap para priorizar tareas 
+por lotes. 
+Análisis por lotes de archivos 
+.eml ordenados por prioridad. 
+Análisis de 
+eficiencia 
+Comparación de costos O(L), 
+O(log n) y O(1) frente a la 
+búsqueda secuencial. 
+Tabla III. 
+Persistencia 
+relacional 
+SQLite con relaciones uno a 
+muchos, restricciones, claves 
+foráneas e índices. 
+Tablas V y VI, Fig. 7. 
+Interfaces 
+orientadas a 
+eventos 
+Interfaz Tkinter con vistas 
+Resumen, Análisis, Historial y 
+Patrones. 
+Importar un .eml y ver la 
+clasificación. 
+Pruebas de 
+software 
+Suite de 14 pruebas unitarias e 
+integrales con unittest. Tabla IX. 
+Ciberseguridad 
+y privacidad 
+Análisis local, señales 
+explicativas, trazabilidad y 
+revisión humana; las medidas 
+federadas y criptográficas 
+avanzadas quedan pendientes. 
+Registro de feedback sin 
+sobrescribir la detección. 
+La lista corresponde a los temas que pueden relacionarse 
+directamente con la implementación y con los fundamentos 
+del primer avance; su correspondencia con la totalidad de los 
+contenidos de la asignatura debe contrastarse con el programa 
+oficial del curso. 
+def softmax(z):              # funcion pura 
+    m = max(z) 
+    e = [math.exp(v - m) for v in z] 
+    s = sum(e) 
+    return [v / s for v in e] 
+  
+def worker(q, texto):        # hilo secundario 
+    q.put(analizar(texto)) 
+  
+def sondear(root, q):        # hilo de la interfaz 
+    while not q.empty(): 
+        mostrar(q.get()) 
+    root.after(100, sondear, root, q) 
+Listado 3. Programación funcional y concurrente (simplificado). 
+IX. MATRIZ DE REQUERIMIENTOS Y 
+CUMPLIMIENTO 
+La Tabla VIII reúne los requerimientos funcionales del 
+prototipo (RF) y los elementos planteados en el primer avance 
+(RP) con su estado. «Implementado» y «Adaptado» indican 
+que la función existe en esta versión; «Parcial» y «Diferido», 
+que total o parcialmente pasa al trabajo futuro. 
+TABLE VIII.  MATRIZ DE REQUERIMIENTOS 
+ID Requerimiento Origen Estado Evidencia 
+RF-01 Ingreso manual de 
+correo Avance II Implementado Vista de análisis 
+RF-02 Importación de 
+archivos .eml Avance II Implementado Parser y mensajes de 
+prueba 
+RF-03 
+Análisis local sin 
+llamadas a servicios 
+externos 
+Avances I 
+y II Implementado Servicios locales; 
+sin consultas de red 
+RF-04 
+Búsqueda de 
+patrones mediante 
+Trie 
+Avances I 
+y II Implementado Estructura Trie y 
+pruebas unitarias 
+RF-05 Clasificación en 
+cuatro categorías Avance II Implementado Clasificador y motor 
+de decisión 
+RF-06 Puntaje de riesgo y 
+señales explicativas Avance II Implementado Motor heurístico y 
+registros de señales 
+RF-07 
+Persistencia de 
+mensajes y 
+detecciones 
+Avance II Implementado SQLite y pruebas de 
+persistencia 
+RF-08 Consulta del historial Avance II Implementado Vista Historial 
+RF-09 Retroalimentación 
+humana 
+Avances I 
+y II Implementado Entidad feedback 
+RF-10 Administración de 
+patrones de amenaza Avance II Implementado Vista Patrones y 
+repositorio 
+RF-11 
+Priorización de 
+correos con Max-
+Heap 
+Avances I 
+y II Adaptado 
+Análisis por lotes 
+(en el Avance I 
+priorizaba 
+gradientes) 
+RF-12 Resumen de 
+actividad 
+Avances I 
+y II Implementado 
+Consultas de 
+estadísticas en 
+SQLite 
+RF-13 Registro de versión y 
+métricas del modelo Avance II Implementado Entidad 
+model_versions 
+RP-14 
+Panel de monitoreo: 
+logs en vivo y 
+notificaciones 
+Avance I Parcial 
+Resumen 
+implementado; logs 
+y cola federada 
+pendientes 
+RP-15 Análisis semántico 
+con SLM Avance I Diferido Fuera del alcance 
+(Sección XI) 
+RP-16 
+SPF, DKIM, 
+DMARC y detección 
+de CCO 
+Avance I Diferido Fuera del alcance 
+RP-17 
+Expansión de 
+enlaces y 
+typosquatting 
+Avance I Diferido Solo se extraen las 
+URL 
+RP-18 Captura de correo 
+por IMAP/POP3 Avance I Diferido Fuera del alcance 
+RP-19 Cliente federado con 
+Flower y FedAvg Avance I Diferido Fase II 
+RP-20 
+Privacidad 
+diferencial y cifrado 
+de actualizaciones 
+Avance I Diferido Fase II 
+De los 20 elementos, 12 están implementados, 1 fue 
+adaptado, 1 es parcial y 6 se difieren (Fig. 8). Es decir, 13 de 
+20 (65 %) están cubiertos en esta versión, incluidos todos los 
+que sustentan el flujo local de análisis; los diferidos 
+corresponden a la eta pa federada y a capacidades que 
+requieren servicios externos o modelos de lenguaje. 
+ 
+Fig. 8. Distribución de los requerimientos según su estado de 
+cumplimiento. 
+X. EVIDENCIA DE FUNCIONAMIENTO Y 
+PRUEBAS 
+A. Pruebas automatizadas 
+Se ejecutaron 14 pruebas con unittest [20]. La suite cubre 
+las operaciones de las estructuras de datos, la normalización y 
+la extracción de características, la importación de mensajes, el 
+entrenamiento y la predicción del clasificador, la persistencia, 
+la retroalimentación y la detección integral. Todas finalizaron 
+satisfactoriamente (Tabla IX). 
+TABLE IX.  RESULTADOS DE LAS PRUEBAS AUTOMATIZADAS 
+Componente evaluado Casos Resultado 
+Trie: inserción, búsqueda, prefijos y 
+eliminación 2 2 aprobados 
+Max-Heap: prioridad, estabilidad y 
+estructura vacía 3 3 aprobados 
+Preprocesamiento: normalización, tokens 
+y URL 3 3 aprobados 
+Parser de archivos .eml 1 1 aprobado 
+Dataset y clasificador: carga, 
+entrenamiento y predicción 2 2 aprobados 
+SQLite: patrones, persistencia y 
+retroalimentación 2 2 aprobados 
+Detección integral de un mensaje 1 1 aprobado 
+Total 14 14 aprobados 
+La verificación automatizada se realizó en un entorno 
+Linux con Python 3.13 y Tkinter disponible, y la interfaz se 
+comprobó mediante inicialización controlada. La validación 
+final en un equipo físico con Windows debe repetirse antes de 
+considerar concluida la comprobación de compatibilidad de 
+plataforma. 
+B. Evidencia visual 
+Se reúne las capturas de pantalla y el registro de pruebas 
+que respaldan el funcionamiento de la solución. 
+ 
+Fig. 9. Análisis individual de un correo electrónico mediante ShieldMail. 
+El sistema clasificó el mensaje como phishing, con una confianza 
+aproximada del 98.8 %. 
+ 
+Fig. 10. Historial de análisis muestra el registro de los correos analizados.  
+ 
+Fig. 11. Patrones registrados permite visualizar y gestionar palabras clave, 
+frases y dominios utilizados como indicadores en el análisis heurístico. 
+ 
+Fig. 12. Dashboard principal de ShieldMail – Panel de resumen de actividad. 
+ 
+Fig. 13. Ejecución de las pruebas unitarias automatizadas del prototipo 
+ShieldMail. Se ejecutaron 14 pruebas. 
+C. Disponibilidad y repositorio 
+La solución está disponible para pruebas como aplicación 
+de escritorio en Python 3.11 o superior, sin dependencias 
+externas. Repositorio del código: shieldmail-detector-local-
+phishing-spam. 
+XI. PRIVACIDAD, LIMITACIONES Y TRABAJO 
+FUTURO 
+El prototipo procesa los mensajes localmente y no envía 
+su contenido a servicios externos. No obstante, la base SQLite 
+conserva el texto en el equipo sin cifrado en reposo. La 
+retención del historial, el control de acceso al dispositivo y la 
+eliminación de  datos deben considerarse en cualquier 
+despliegue real. Además, la clasificación puede producir 
+falsos positivos y falsos negativos; por ello, las señales y el 
+puntaje de riesgo deben apoyar la revisión humana, no 
+reemplazarla. 
+La versión actual no inspecciona adjuntos, no consulta 
+reputación externa, no sigue redirecciones de URL, no realiza 
+consultas DNS ni valida criptográficamente SPF, DKIM o 
+DMARC. Tampoco integra modelos de lenguaje pequeños ni 
+infraestructura de entrenamie nto distribuido. En 
+consecuencia, las referencias conceptuales del primer avance 
+a Flower, FedAvg, privacidad diferencial y actualización 
+federada no deben interpretarse como capacidades presentes 
+en el prototipo. 
+Las líneas de continuidad prioritarias son: (1) evaluar el 
+clasificador con corpus públicos reales, balanceados y 
+separados por origen o plantilla; (2) medir falsos positivos y 
+falsos negativos por categoría; (3) fortalecer la protección del 
+almacenamiento local mediante cifrado, control de acceso y 
+retención; (4) incorporar verificación de autenticación de 
+correo y análisis seguro de URL; y (5) implementar, en una 
+fase posterior, clientes federados, un servidor agregador y 
+FedAvg, junto con controles de seguridad para las 
+actualizaciones y una defini ción formal de privacidad 
+diferencial [3], [9], [13]. 
+XII. CONCLUSIONES DEL AVANCE II 
+El segundo avance materializa una primera versión 
+funcional del detector local propuesto. El prototipo admite 
+correos manuales y archivos .eml, ejecuta análisis heurístico y 
+clasificación en cuatro categorías, consulta patrones mediante 
+Trie, prioriza lote s con Max -Heap y conserva resultados y 
+retroalimentación en SQLite. Su organización integra 
+programación orientada a objetos, funciones especializadas y 
+concurrencia para mantener la capacidad de respuesta de la 
+interfaz. 
+Las 14 pruebas automatizadas finalizaron 
+satisfactoriamente; no obstante, el 100 % de exactitud 
+observado procede de una partición sintética y no demuestra 
+eficacia sobre correos reales. De los 20 elementos de la matriz 
+de requerimientos, 13 están cubierto s y los pendientes 
+corresponden a la etapa federada y a capacidades que 
+dependen de servicios externos o de modelos de lenguaje. 
+El procesamiento local reduce la transferencia de 
+información, pero no sustituye el cifrado ni las políticas de 
+retención. La validación con corpus externos y la 
+incorporación futura del aprendizaje federado requerirán 
+controles de seguridad y privacidad e specíficos, sin 
+presuponer el anonimato automático de las actualizaciones. 
+ 
+REFERENCES 
+[1] National Institute of Standards and Technology, “Artificial intelligence 
+risk management framework (AI RMF 1.0),” NIST AI 100 -1, 2023. 
+[Online]. Available: https://doi.org/10.6028/NIST.AI.100-1  
+[2] UNESCO, “Recommendation on the ethics of artificial intelligence,” 
+2021. [Online]. Available: https://www.unesco.org/en/artificial-
+intelligence/recommendation-ethics 
+[3] Agencia Española de Protección de Datos, “Tech Dispatch: 
+Aprendizaje Federado,” [Online]. Available: 
+https://www.aepd.es/guias/tech-dispatch-aprendizaje-federado.pdf. 
+[4] IBM, “Explorar los problemas de privacidad en la era de la IA,” IBM 
+Think Insights, 30 -Sep-2024. [Online]. Available: 
+https://www.ibm.com/mx-es/think/insights/ai-privacy.  
+[5] Á. Acedo Penco, La privacidad en el metaverso, la inteligencia 
+artificial y el big data: protección de datos y derecho al honor, 1st ed. 
+Dykinson, 2023. [Online]. Available: 
+https://elibro.net/es/lc/ufidelitas/titulos/229958  
+[6] M. Á. Caballero Velasco, L. Baus Lerma, and D. Cilleros Serrano, 
+Ciberseguridad Paso a Paso, 1st ed. Madrid, España: Anaya, 2023.  
+[Online]. Available:  https://www.ebooks7-
+24.com/visorEpub.aspx?i=46485&t=283CA689-8CA9-4E7D-91BA-
+FA96DA5B0645  
+[7] McCombs School of Business, “Running With Scissors: AI and the 
+Race for the Future,” YouTube, May 5, 2026. [Online]. Available: 
+https://www.youtube.com/watch?v=2gHhBiK-Cq0  
+[8] A. Chakravorty, M. Price, N. Elsayed, y Z. ElSayed, "Context -Aware 
+Phishing Email Detection Using Machine Learning and NLP," School 
+of Information Technology, University of Cincinnati, Cincinnati, OH, 
+USA. [Online]. Available: https://arxiv.org/pdf/2603.27326  
+[9] Y. Sri Navya, K. Pranathi, G. Srija, y S. H. Naaz, "Detección de spam 
+mediante aprendizaje automático: un enfoque de regresión logística," 
+Zenodo, versión v1, 27 -mar-2025. [Online]. Available: 
+https://zenodo.org/records/15093547?preview_file=Spam+Detection+
+Using+Machine+Learning+-Formatted+Paper.pdf  
+[10] H. B. McMahan, E. Moore, D. Ramage, S. Hampson, y B. A. y Arcas, 
+"Communication-efficient learning of deep  networks from 
+decentralized data," en Proceedings of the 20th International 
+Conference on Artificial  Intelligence and Statistics (AISTATS), Fort 
+Lauderdale, FL, USA, 2017, pp. 1273 –1282. [Online].  Available: 
+https://arxiv.org/abs/1602.05629   
+[11] R. Peña, Algoritmos y estructuras de datos, Alpha Editorial, oct. 2023. 
+[Online]. Available: 
+https://www.alphaeditorialcloud.com/reader/algoritmos-y-estructuras-
+de-datos?location=1  
+[12] C. Martín Villalba, A. Urquía Moraleda, and M. Á. Rubio González, 
+Lenguajes de programación, UNED - Universidad Nacional de 
+Educación a Distancia, 2021. [Online]. Available: 
+https://elibro.net/es/lc/ufidelitas/titulos/184827  
+[13] D. J. Beutel, T. Topal, A. Mathur, X. Qiu, J. Fernandez -Marques, Y. 
+Gao, L. Sani, K. H. Li, T. Parcollet, P. P. Buarque de Gusmão, and N. 
+D. Lane, "Flower: A Friendly Federated Learning Research 
+Framework," arXiv preprint arXiv:2007.14390, 2022. [Online]. 
+Available: https://arxiv.org/abs/2007.14390 .  
+[14] Kaspersky, “Kaspersky -Report: Fast jede zweite E -Mail 2025 war 
+Spam,” 11 -Feb-2026. [Online]. Available: 
+https://www.kaspersky.de/about/press-releases/kaspersky-report-fast-
+jede-zweite-e-mail-2025-war-spam  
+[15] IBM, “Cost of a Data Breach Report 2025,” IBM Security, 2025. 
+[Online]. Available: https://www-
+api.ibm.com/adobe/assets/urn:aaid:aem:607b9590-38e0-4c91-b433-
+aa8a17f5b5e8/original/as/cost-of-a-data-breach-2025-full-report.pdf  
+[16] Department for Science, Innovation and Technology, “Cyber Security 
+Breaches Survey 2025/2026,” GOV.UK, 2026. [Online]. Available: 
+https://www.gov.uk/government/statistics/cyber-security-breaches-
+survey-20252026/cyber-security-breaches-survey-20252026  
+[17] La República, “Costa Rica en la mira: Más de 1,6 millones de 
+ciberamenazas detectadas en un año,” 21 -Dic-2024. [Online]. 
+Available: https://origin.larepublica.net/noticia/costa-rica-en-la-mira-
+mas-de-16-millones-de-ciberamenazas-detectadas-en-un-ano  
+[18] ESET, “ESET Security Report 2025,” citado en Mundo en Línea, 5 -
+Ago-2026. [Online]. Available: https://web-
+assets.esetstatic.com/wls/es/articulos/reportes/eset-security-report-
+2025-es.pdf 
+[19] SQLite Consortium, “SQLite documentation.” [Online]. Available: 
+https://www.sqlite.org/docs.html 
+[20] Python Software Foundation, “The Python standard library (tkinter, 
+threading, unittest).” [Online]. Available: 
+https://docs.python.org/3/library/ 

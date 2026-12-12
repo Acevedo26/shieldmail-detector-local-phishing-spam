@@ -1,5 +1,46 @@
 Resultados de pruebas automatizadas
 Entorno de construcción: Python 3.13.5, Linux, Tk 8.6 disponible.
-Comando: python -m unittest discover -s tests -v
-Total previsto: 14 pruebas (2 Trie, 3 Max-Heap, 3 preprocesamiento, 1 parser, 2 dataset/clasificador, 2 SQLite, 1 integración).
-La validación en Windows físico debe repetirse en el equipo de entrega.
+Comando: py -3 -m unittest discover -s tests -v
+Total: 32 pruebas (16 núcleo + 16 federado)
+
+Desglose núcleo (test_prototype.py):
+  test_01_trie_insert_search
+  test_02_trie_prefix_delete
+  test_03_heap_priority
+  test_04_heap_stability
+  test_05_heap_empty
+  test_06_normalize
+  test_07_tokens
+  test_08_urls
+  test_09_parse_eml
+  test_10_dataset_count
+  test_11_classifier_train_predict
+  test_12_database_patterns
+  test_12b_database_patterns_soft_delete
+  test_13_database_persistence_feedback
+  test_14_detection_end_to_end
+  test_15_heap_extract_max_returns_item_tuple
+
+Desglose federado (test_federated.py):
+  FedAvgMathTests:
+    test_zeros_like
+    test_add_weights
+    test_scale_weights
+    test_weighted_average_scalar
+    test_weighted_average_vector
+    test_weighted_average_raises_on_empty
+    test_weighted_average_raises_on_shape_mismatch
+    test_compute_model_delta
+    test_compute_model_delta_raises_on_vocab_mismatch
+  MessageTests:
+    test_build_global_vocab
+    test_map_weights_to_global
+    test_map_global_to_local
+    test_round_trip_vocab_alignment
+    test_model_serialization_roundtrip
+    test_update_serialization
+  FederatedIntegrationTests:
+    test_aggregate_updates_end_to_end
+
+Estado: TODAS PASAN (32/32)
+Validación en Windows físico: repetir `py -3 -m unittest discover -s tests -v` en el equipo de entrega.

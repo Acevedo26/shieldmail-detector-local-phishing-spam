@@ -34,10 +34,41 @@ class PrototypeTests(unittest.TestCase):
  def test_12_database_patterns(self):
   with tempfile.TemporaryDirectory() as d:
    db=Database(Path(d)/'x.db');db.add_pattern('custom-test');self.assertTrue(any(x['pattern']=='custom-test' for x in db.patterns()))
+
+ def test_12b_database_patterns_soft_delete(self):
+  """delete_pattern debe desactivar (active=0) no borrar fisicamente; reactivate_pattern restaura."""
+  with tempfile.TemporaryDirectory() as d:
+   db = Database(Path(d)/'x.db')
+   db.add_pattern('test-pattern')
+   patterns = db.patterns()
+   self.assertEqual(len(patterns), 7)
+   pid = next(p['id'] for p in patterns if p['pattern'] == 'test-pattern')
+   db.delete_pattern(pid)
+   self.assertEqual(len(db.patterns()), 6)
+   all_patterns = db.all_patterns()
+   self.assertEqual(len(all_patterns), 7)
+   inactive = next(p for p in all_patterns if p['id'] == pid)
+   self.assertEqual(inactive['active'], 0)
+   db.reactivate_pattern(pid)
+   self.assertEqual(len(db.patterns()), 7)
+
  def test_13_database_persistence_feedback(self):
   with tempfile.TemporaryDirectory() as d:
    db=Database(Path(d)/'x.db');did=db.save_analysis({'body':'hello'},'safe',.8,5,[]);db.feedback(did,'spam');self.assertEqual(len(db.history()),1)
  def test_14_detection_end_to_end(self):
   with tempfile.TemporaryDirectory() as d:
    p=Path(d)/'x.csv';m=Path(d)/'m.json';create_dataset(p);model,_=train(p,m);db=Database(Path(d)/'x.db');r=DetectionService(db,model).analyze({'subject':'Cuenta suspendida','body':'Verifica tu contraseña inmediatamente http://bit.ly/login'});self.assertIn(r['classification'],('phishing','suspicious'));self.assertEqual(len(db.history()),1)
+
+ def test_15_heap_extract_max_returns_item_tuple(self):
+  """MaxHeap.extract_max() debe retornar el item insertado directamente (no tupla anidada)."""
+  h = MaxHeap()
+  item = ('/path/to/file.eml', {'subject': 'Test', 'body': 'Contenido'})
+  h.insert(50, item)
+  extracted = h.extract_max()
+  self.assertEqual(extracted, item)
+  self.assertIsInstance(extracted, tuple)
+  self.assertEqual(len(extracted), 2)
+  self.assertEqual(extracted[0], '/path/to/file.eml')
+  self.assertIsInstance(extracted[1], dict)
+
 if __name__=='__main__':unittest.main(verbosity=2)
