@@ -116,8 +116,8 @@ class FLClient:
         before_bias = copy.deepcopy(self.local_model.bias)
 
         # Continue training (fine-tune) on local data
-        # We reuse the existing vocab and idf, just update weights
-        self.local_model.fit(rows, epochs=self.local_epochs, lr=self.lr)
+        # warm_start=True preserves vocab, idf, weights, bias from global model
+        self.local_model.fit(rows, epochs=self.local_epochs, lr=self.lr, warm_start=True)
 
         # Compute metrics on local data
         correct = 0

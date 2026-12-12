@@ -40,7 +40,8 @@ class LocalClassifier:
         self.bias: List[float] = [0.0] * 4
         self.trained: bool = False
 
-    def fit(self, rows: List[Dict[str, str]], epochs: int = 180, lr: float = 0.18) -> LocalClassifier:
+    def fit(self, rows: List[Dict[str, str]], epochs: int = 180, lr: float = 0.18,
+            warm_start: bool = False) -> LocalClassifier:
         """
         Entrena el clasificador.
 
@@ -48,15 +49,19 @@ class LocalClassifier:
             rows: Lista de dicts con claves 'subject', 'body', 'label'.
             epochs: Número de épocas de SGD.
             lr: Learning rate inicial.
+            warm_start: Si True, continúa entrenando desde pesos/vocab/IDF existentes.
+                        Si False (default), reinicializa todo desde cero.
 
         Returns:
             self (para encadenamiento).
         """
         docs = [tokenize(r['subject'] + ' ' + r['body']) for r in rows]
         df = Counter(t for d in docs for t in set(d))
-        self.vocab = {t: i for i, (t, n) in enumerate(df.items()) if n >= 1}
         n = len(docs)
-        self.idf = {t: math.log((1 + n) / (1 + df[t])) + 1 for t in self.vocab}
+
+        if not warm_start:
+            self.vocab = {t: i for i, (t, k) in enumerate(df.items()) if k >= 1}
+            self.idf = {t: math.log((1 + n) / (1 + df[t])) + 1 for t in self.vocab}
 
         # TF-IDF sparse vectors con normalización L2
         xs: List[Dict[int, float]] = []
@@ -66,8 +71,9 @@ class LocalClassifier:
             norm = math.sqrt(sum(v * v for v in x.values())) or 1
             xs.append({k: v / norm for k, v in x.items()})
 
-        self.weights = [[0.0] * len(self.vocab) for _ in LABELS]
-        self.bias = [0.0] * 4
+        if not warm_start:
+            self.weights = [[0.0] * len(self.vocab) for _ in LABELS]
+            self.bias = [0.0] * 4
         rng = random.Random(17)
 
         for epoch in range(epochs):

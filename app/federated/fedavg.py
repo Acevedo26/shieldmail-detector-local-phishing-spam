@@ -155,7 +155,12 @@ def aggregate_updates(
     """
     vocab_size = len(global_model.vocab)
     agg_weights, agg_bias = compute_weighted_average(updates, vocab_size)
-    return apply_updates_to_model(global_model, agg_weights, agg_bias)
+    # FedAvg with deltas: new_global = global + avg_delta (additive update)
+    return apply_updates_to_model(
+        global_model,
+        _add_weights(global_model.weights, agg_weights),
+        _add_bias(global_model.bias, agg_bias),
+    )
 
 
 def compute_model_delta(
