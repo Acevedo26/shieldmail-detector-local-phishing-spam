@@ -9,9 +9,11 @@ URGENT = {
     'urgente', 'inmediatamente', 'suspendida', 'bloqueada',
     'hoy', 'ahora', '24 horas', 'último aviso',
 }
+# "confirmar" removido: palabra legítima común ("gracias por confirmar", "confirmar cita")
+# "verificar" mantenido pero con word-boundary en analyze_heuristics
 CREDENTIALS = {
     'contraseña', 'contrasena', 'credenciales', 'verificar',
-    'confirmar', 'iniciar sesión', 'inicio de sesión', 'datos bancarios',
+    'iniciar sesión', 'inicio de sesión', 'datos bancarios',
 }
 PROMO = {
     'descuento', 'oferta', 'gratis', 'ganaste', 'premio',
@@ -21,6 +23,16 @@ SHORTENERS = ('bit.ly', 'tinyurl.com', 't.co', 'is.gd', 'cutt.ly')
 
 
 Signal = dict  # {'type', 'description', 'score', 'severity'}
+
+
+import re
+
+
+def _word_match(text: str, word: str) -> bool:
+    """Verifica si word aparece como palabra completa en text (case-insensitive)."""
+    # Word boundary regex: \b al inicio y final, escapando caracteres especiales
+    pattern = r'\b' + re.escape(word) + r'\b'
+    return re.search(pattern, text, re.IGNORECASE) is not None
 
 
 def analyze_heuristics(subject: str, body: str, trie: Trie) -> Tuple[int, List[Signal], List[str], List[str]]:
@@ -40,9 +52,11 @@ def analyze_heuristics(subject: str, body: str, trie: Trie) -> Tuple[int, List[S
     signals: List[Signal] = []
     points = 0
 
+    # URGENT y PROMO: substring match (frases cortas como "24 horas")
+    # CREDENTIALS: word-boundary match para evitar falsos positivos ("confirmar" en "revisaremos")
     checks = [
         (any(x in low for x in URGENT), 'urgency', 'Lenguaje de urgencia', 20, 'high'),
-        (any(x in low for x in CREDENTIALS), 'credentials', 'Solicitud o referencia a credenciales', 25, 'high'),
+        (any(_word_match(text, x) for x in CREDENTIALS), 'credentials', 'Solicitud o referencia a credenciales', 25, 'high'),
         (any(x in low for x in PROMO), 'promotion', 'Lenguaje promocional', 10, 'low'),
         (any(s in low for s in SHORTENERS), 'short_url', 'Presencia de un acortador de URL', 20, 'medium'),
     ]

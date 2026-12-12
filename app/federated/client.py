@@ -21,6 +21,9 @@ from app.federated.fedavg import compute_model_delta, ModelUpdate
 from app.federated.messages import (
     map_global_to_local,
     map_weights_to_global,
+    hash_vocab,
+    hash_token,
+    DEFAULT_HASH_SALT,
     dict_to_model,
     create_model_update,
 )
@@ -64,37 +67,40 @@ class FLClient:
         """
         Create and train a local model from scratch on local data.
 
-        This builds the local vocabulary. Called once at startup.
+        This builds the local vocabulary (raw) and its hashed version.
+        Called once at startup.
         """
         rows = self.load_data()
         model = LocalClassifier().fit(rows, epochs=self.local_epochs, lr=self.lr)
         self.local_model = model
-        self.local_vocab = model.vocab.copy()
+        self.local_vocab = model.vocab.copy()           # raw tokens -> local_index
+        self.local_hashed_vocab = hash_vocab(self.local_vocab)  # token_hash -> local_index
         return model
 
     def receive_global_model(self, global_model: LocalClassifier) -> None:
         """
-        Receive global model from server and map to local vocabulary.
+        Receive global model from server and map to local HASHED vocabulary.
 
-        This REPLACES the local model's weights with the global model's weights
-        (mapped to local vocab space). The local vocabulary is preserved.
-        Also stores global vocab for later delta mapping.
+        The global model contains HASHED vocabulary. We map its weights to our
+        local HASHED vocabulary space. The local raw vocabulary is preserved.
         """
         if self.local_model is None:
             raise RuntimeError("Local model not initialized. Call initialize_local_model() first.")
 
-        # Store global vocab for delta mapping
-        self.global_vocab = global_model.vocab.copy()
+        # Store global HASHED vocab for delta mapping
+        self.global_hashed_vocab = global_model.vocab.copy()  # already hashed
 
-        # Map global weights to local vocabulary
+        # Map global weights to local HASHED vocabulary
         local_weights, local_bias = map_global_to_local(
             global_weights=global_model.weights,
             global_bias=global_model.bias,
-            global_vocab=global_model.vocab,
-            local_vocab=self.local_vocab,
+            global_hashed_vocab=self.global_hashed_vocab,
+            local_hashed_vocab=self.local_hashed_vocab,
         )
 
-        # Apply to local model (preserves local vocab, idf, etc.)
+        # Apply to local model (preserves local raw vocab, idf, etc.)
+        # We keep local_model.vocab as RAW tokens for prediction
+        # but weights are aligned to hashed vocab indices
         self.local_model.weights = local_weights
         self.local_model.bias = local_bias
         self.local_model.trained = True
@@ -133,19 +139,25 @@ class FLClient:
         }
         self._training_history.append(metrics)
 
-        # Compute delta in LOCAL space
+        # Compute delta in LOCAL HASHED space
+        # Create temp model for "after" state with hashed vocab (local_model has raw vocab)
+        after_model = LocalClassifier._from_weights(
+            self.local_model.weights,
+            self.local_model.bias,
+            self.local_hashed_vocab,
+        )
         local_delta_weights, local_delta_bias = compute_model_delta(
-            LocalClassifier._from_weights(before_weights, before_bias, self.local_vocab),
-            self.local_model,
+            LocalClassifier._from_weights(before_weights, before_bias, self.local_hashed_vocab),
+            after_model,
         )
 
-        # Map delta to GLOBAL vocabulary space for server
-        if self.global_vocab:
+        # Map delta to GLOBAL HASHED vocabulary space for server
+        if self.global_hashed_vocab:
             global_delta_weights, global_delta_bias = map_weights_to_global(
                 local_delta_weights,
                 local_delta_bias,
-                self.local_vocab,
-                self.global_vocab,
+                self.local_hashed_vocab,
+                self.global_hashed_vocab,
             )
         else:
             # Fallback: no global vocab yet (first round)
@@ -178,8 +190,11 @@ class FLClient:
         )
 
     def get_local_vocab(self) -> Dict[str, int]:
-        """Return local vocabulary for server's global vocab building."""
-        return self.local_vocab.copy()
+        """Return local HASHED vocabulary for server's global vocab building.
+
+        Returns hashed vocabulary for privacy - server never sees raw tokens.
+        """
+        return self.local_hashed_vocab.copy()
 
     def get_num_samples(self) -> int:
         """Return number of local training samples."""

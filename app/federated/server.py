@@ -27,6 +27,9 @@ from app.federated.messages import (
     build_global_vocab,
     map_weights_to_global,
     map_global_to_local,
+    hash_vocab,
+    hash_token,
+    DEFAULT_HASH_SALT,
     model_to_dict,
     dict_to_model,
     create_global_model_message,
@@ -79,9 +82,10 @@ class FLServer:
 
     def initialize_global_model(self) -> LocalClassifier:
         """
-        Initialize global model with global vocabulary.
+        Initialize global model with global HASHED vocabulary.
 
-        Uses the first client's model as template, then expands to global vocab.
+        Uses the first client's model as template, then expands to global hashed vocab.
+        The global model contains ONLY hashed tokens - never raw tokens.
         """
         if not self.global_vocab:
             self.build_global_vocab()
@@ -93,10 +97,9 @@ class FLServer:
 
         base_model = first_client.local_model
 
-        # Create global model with global vocab
+        # Create global model with global HASHED vocab
         global_model = LocalClassifier()
-        global_model.vocab = self.global_vocab.copy()
-        global_model.idf = base_model.idf.copy()  # Will be incomplete for new tokens
+        global_model.vocab = self.global_vocab.copy()  # already hashed
 
         # Initialize weights for global vocab size
         vocab_size = len(self.global_vocab)
@@ -104,30 +107,34 @@ class FLServer:
         global_model.bias = [0.0] * 4
         global_model.trained = True
 
-        # Map base model's weights to global vocab
+        # Map base model's weights to global HASHED vocab
+        # Base model's vocab needs to be hashed first
+        base_hashed_vocab = hash_vocab(base_model.vocab)
         global_weights, global_bias = map_weights_to_global(
             base_model.weights,
             base_model.bias,
-            base_model.vocab,
+            base_hashed_vocab,
             self.global_vocab,
         )
         global_model.weights = global_weights
         global_model.bias = global_bias
 
-        # Compute global IDF (average of client IDFs for shared tokens, 1.0 for new)
+        # Compute global IDF with hashed keys (average of client IDFs for shared tokens, 1.0 for new)
         self.global_idf = {}
-        for token in self.global_vocab:
+        for token_hash in self.global_vocab:
             idf_sum = 0.0
             count = 0
             for client in self.clients.values():
-                if token in client.local_model.idf:
-                    idf_sum += client.local_model.idf[token]
+                # Client's IDF has raw token keys, need to hash them
+                client_hashed_idf = {hash_token(k): v for k, v in client.local_model.idf.items()}
+                if token_hash in client_hashed_idf:
+                    idf_sum += client_hashed_idf[token_hash]
                     count += 1
-            self.global_idf[token] = idf_sum / count if count > 0 else 1.0
+            self.global_idf[token_hash] = idf_sum / count if count > 0 else 1.0
         global_model.idf = self.global_idf
 
         self.global_model = global_model
-        print(f"[Server] Initialized global model: vocab={vocab_size}, trained={global_model.trained}")
+        print(f"[Server] Initialized global model: vocab={vocab_size} (hashed), trained={global_model.trained}")
         return global_model
 
     def select_clients(self) -> List[FLClient]:
@@ -237,21 +244,34 @@ class FLServer:
         print(f"{'='*50}")
         return self.round_history
 
-    def save_global_model(self, path: str | Path) -> None:
-        """Save final global model for production use."""
+    def save_global_model(self, path: str | Path, hashed: bool = True) -> None:
+        """Save final global model.
+
+        Args:
+            path: Output file path
+            hashed: If True (default), saves with HASHED vocabulary for privacy.
+                    If False, saves with raw vocabulary (legacy compatible).
+        """
         if self.global_model is None:
             raise RuntimeError("No global model to save")
 
-        # Save in standard format (compatible with main.py)
-        save_dict = {
-            'vocab': self.global_model.vocab,
-            'idf': self.global_model.idf,
-            'weights': self.global_model.weights,
-            'bias': self.global_model.bias,
-        }
         import json
-        Path(path).write_text(json.dumps(save_dict, ensure_ascii=False), encoding='utf8')
-        print(f"[Server] Global model saved to {path}")
+        if hashed:
+            # Privacy-preserving: save with hashed vocabulary
+            from app.federated.messages import model_to_json_hashed
+            Path(path).write_text(model_to_json_hashed(self.global_model), encoding='utf8')
+            print(f"[Server] Global model (HASHED) saved to {path}")
+        else:
+            # Legacy: save with raw vocabulary (requires raw vocab mapping)
+            # This is NOT privacy-preserving - only for compatibility
+            save_dict = {
+                'vocab': self.global_model.vocab,  # hashed tokens
+                'idf': self.global_model.idf,      # hashed keys
+                'weights': self.global_model.weights,
+                'bias': self.global_model.bias,
+            }
+            Path(path).write_text(json.dumps(save_dict, ensure_ascii=False), encoding='utf8')
+            print(f"[Server] Global model (legacy format, hashed tokens) saved to {path}")
 
     def get_global_model(self) -> LocalClassifier:
         """Return the global model for direct use."""

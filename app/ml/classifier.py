@@ -56,7 +56,13 @@ class LocalClassifier:
             self (para encadenamiento).
         """
         docs = [tokenize(r['subject'] + ' ' + r['body']) for r in rows]
-        df = Counter(t for d in docs for t in set(d))
+        
+        # Build vocabulary from unigrams AND bigrams
+        all_ngrams = []
+        for d in docs:
+            all_ngrams.extend(d)  # unigrams
+            all_ngrams.extend(a + '_' + b for a, b in zip(d, d[1:]))  # bigrams
+        df = Counter(t for t in set(all_ngrams))
         n = len(docs)
 
         if not warm_start:
