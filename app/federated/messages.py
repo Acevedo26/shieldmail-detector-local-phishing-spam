@@ -29,7 +29,21 @@ from app.federated.fedavg import ModelUpdate, Weights, Bias
 
 # Shared salt for deterministic token hashing (in production, distribute securely)
 DEFAULT_HASH_SALT = b'federated-phishing-salt-v1'
-HASH_TRUNCATE = 16  # bytes (128 bits) - collision resistant for vocab sizes < 1M
+HASH_TRUNCATE = 32  # bytes (256 bits) - full SHA256, collision resistant
+
+# Heuristic to detect if a vocab key is already hashed (32-byte hex = 64 chars)
+HASHED_KEY_LENGTH = 64  # 32 bytes * 2 hex chars
+
+
+def _looks_like_hash(key: str) -> bool:
+    """Check if a key looks like a SHA256 hash (64 hex chars)."""
+    return len(key) == HASHED_KEY_LENGTH and all(c in '0123456789abcdef' for c in key.lower())
+
+
+def generate_session_salt() -> bytes:
+    """Generate a random salt for a FL session."""
+    import secrets
+    return secrets.token_bytes(32)
 
 
 def hash_token(token: str, salt: bytes = DEFAULT_HASH_SALT) -> str:
@@ -41,23 +55,28 @@ def hash_token(token: str, salt: bytes = DEFAULT_HASH_SALT) -> str:
         salt: Shared salt (bytes)
 
     Returns:
-        Hex string of truncated SHA256(salt + token)
+        Hex string of SHA256(salt + token) - full 32 bytes
     """
     h = hashlib.sha256(salt + token.encode('utf-8')).digest()
-    return h[:HASH_TRUNCATE].hex()
+    return h.hex()  # full 64-char hex string
 
 
 def hash_vocab(vocab: Dict[str, int], salt: bytes = DEFAULT_HASH_SALT) -> Dict[str, int]:
     """
     Convert raw vocabulary to hashed vocabulary.
 
+    If vocab keys already look like hashes, return as-is (idempotent).
+
     Args:
-        vocab: {token: local_index}
+        vocab: {token: local_index} or {token_hash: local_index}
         salt: Hashing salt
 
     Returns:
         {token_hash: local_index}
     """
+    # Check if already hashed (idempotent)
+    if vocab and _looks_like_hash(next(iter(vocab))):
+        return vocab.copy()
     return {hash_token(token, salt): idx for token, idx in vocab.items()}
 
 
@@ -214,10 +233,13 @@ def map_global_to_local_legacy(
 # --- Model Serialization (Hashed) ---
 
 def model_to_dict_hashed(model: LocalClassifier, salt: bytes = DEFAULT_HASH_SALT) -> Dict[str, Any]:
-    """Serialize LocalClassifier with HASHED vocabulary for privacy."""
+    """Serialize LocalClassifier with HASHED vocabulary for privacy.
+
+    Idempotent: if model.vocab is already hashed, it won't be hashed again.
+    """
     return {
         'hashed_vocab': hash_vocab(model.vocab, salt),
-        'idf': {hash_token(k, salt): v for k, v in model.idf.items()},
+        'idf': {hash_token(k, salt): v for k, v in model.idf.items()} if model.idf and not _looks_like_hash(next(iter(model.idf))) else model.idf,
         'weights': model.weights,
         'bias': model.bias,
         'trained': model.trained,
@@ -241,6 +263,48 @@ def model_to_json_hashed(model: LocalClassifier, salt: bytes = DEFAULT_HASH_SALT
 
 def json_to_model_hashed(json_str: str, salt: bytes = DEFAULT_HASH_SALT) -> LocalClassifier:
     return dict_to_model_hashed(json.loads(json_str), salt)
+
+
+def convert_hashed_model_to_raw(
+    hashed_model: LocalClassifier,
+    client_raw_vocab: Dict[str, int],
+    client_raw_idf: Dict[str, float],
+    salt: bytes = DEFAULT_HASH_SALT,
+) -> LocalClassifier:
+    """
+    Convert a global hashed model to a client's raw vocabulary space for production prediction.
+
+    The global model has hashed vocab/IDF keys. We map weights back to the client's raw vocab
+    using the hash function, so the resulting model can predict on raw text.
+
+    Args:
+        hashed_model: Global model with hashed vocabulary
+        client_raw_vocab: Client's raw vocabulary {token: local_index}
+        client_raw_idf: Client's raw IDF {token: float}
+        salt: Hashing salt (must match the one used for hashing)
+
+    Returns:
+        LocalClassifier with raw vocabulary ready for prediction
+    """
+    # Build client's hashed vocab for mapping
+    client_hashed_vocab = hash_vocab(client_raw_vocab, salt)
+
+    # Map global hashed weights to client's hashed vocab space
+    local_weights, local_bias = map_global_to_local(
+        global_weights=hashed_model.weights,
+        global_bias=hashed_model.bias,
+        global_hashed_vocab=hashed_model.vocab,
+        local_hashed_vocab=client_hashed_vocab,
+    )
+
+    # Create model with client's RAW vocab for prediction
+    model = LocalClassifier()
+    model.vocab = client_raw_vocab.copy()
+    model.idf = client_raw_idf.copy()
+    model.weights = local_weights
+    model.bias = local_bias
+    model.trained = True
+    return model
 
 
 # --- Legacy Model Serialization (raw vocab) ---

@@ -30,9 +30,12 @@ from app.federated.messages import (
     hash_vocab,
     hash_token,
     DEFAULT_HASH_SALT,
+    generate_session_salt,
     model_to_dict,
     dict_to_model,
     create_global_model_message,
+    model_to_json_hashed,
+    convert_hashed_model_to_raw,
 )
 from app.federated.client import FLClient
 
@@ -49,18 +52,23 @@ class FLServer:
         clients: List[FLClient],
         clients_per_round: int = 2,
         seed: int = 42,
+        session_salt: bytes | None = None,
     ) -> None:
         """
         Args:
             clients: List of registered FLClient instances
             clients_per_round: Number of clients to select per round (K)
             seed: Random seed for client selection
+            session_salt: Optional salt for this FL session. If None, generates a new random salt.
         """
         self.clients = {c.client_id: c for c in clients}
         self.clients_per_round = min(clients_per_round, len(clients))
         self.seed = seed
 
-        # Global state
+        # Session salt for token hashing (privacy)
+        self.session_salt = session_salt or generate_session_salt()
+
+        # Global state (hashed vocabulary)
         self.global_vocab: Dict[str, int] = {}
         self.global_model: Optional[LocalClassifier] = None
         self.global_idf: Dict[str, float] = {}
@@ -73,6 +81,10 @@ class FLServer:
         import random
         self._rng = random.Random(seed)
 
+    def get_session_salt(self) -> bytes:
+        """Return the session salt for this FL round."""
+        return self.session_salt
+
     def build_global_vocab(self) -> Dict[str, int]:
         """Collect vocabularies from all clients and build global union."""
         client_vocabs = [c.get_local_vocab() for c in self.clients.values()]
@@ -82,7 +94,7 @@ class FLServer:
 
     def initialize_global_model(self) -> LocalClassifier:
         """
-        Initialize global model with global HASHED vocabulary.
+        Initialize global model with global HASHED vocabulary using session salt.
 
         Uses the first client's model as template, then expands to global hashed vocab.
         The global model contains ONLY hashed tokens - never raw tokens.
@@ -107,9 +119,8 @@ class FLServer:
         global_model.bias = [0.0] * 4
         global_model.trained = True
 
-        # Map base model's weights to global HASHED vocab
-        # Base model's vocab needs to be hashed first
-        base_hashed_vocab = hash_vocab(base_model.vocab)
+        # Map base model's weights to global HASHED vocab using session salt
+        base_hashed_vocab = hash_vocab(base_model.vocab, self.session_salt)
         global_weights, global_bias = map_weights_to_global(
             base_model.weights,
             base_model.bias,
@@ -119,14 +130,14 @@ class FLServer:
         global_model.weights = global_weights
         global_model.bias = global_bias
 
-        # Compute global IDF with hashed keys (average of client IDFs for shared tokens, 1.0 for new)
+        # Compute global IDF with hashed keys using session salt
         self.global_idf = {}
         for token_hash in self.global_vocab:
             idf_sum = 0.0
             count = 0
             for client in self.clients.values():
-                # Client's IDF has raw token keys, need to hash them
-                client_hashed_idf = {hash_token(k): v for k, v in client.local_model.idf.items()}
+                # Client's IDF has raw token keys, need to hash them with session salt
+                client_hashed_idf = {hash_token(k, self.session_salt): v for k, v in client.local_model.idf.items()}
                 if token_hash in client_hashed_idf:
                     idf_sum += client_hashed_idf[token_hash]
                     count += 1
@@ -232,6 +243,14 @@ class FLServer:
         """
         print(f"\nStarting FL simulation: {num_rounds} rounds, {len(self.clients)} clients, {self.clients_per_round} per round")
 
+        # Initialize clients with session salt if not already initialized
+        for client in self.clients.values():
+            if client.local_model is None:
+                client.initialize_local_model(self.session_salt)
+            elif not hasattr(client, '_hash_salt') or client._hash_salt != self.session_salt:
+                # Re-initialize with correct salt if salt mismatch
+                client.initialize_local_model(self.session_salt)
+
         # Initialize
         self.build_global_vocab()
         self.initialize_global_model()
@@ -249,7 +268,7 @@ class FLServer:
 
         Args:
             path: Output file path
-            hashed: If True (default), saves with HASHED vocabulary for privacy.
+            hashed: If True (default), saves with HASHED vocabulary for privacy using session salt.
                     If False, saves with raw vocabulary (legacy compatible).
         """
         if self.global_model is None:
@@ -257,9 +276,9 @@ class FLServer:
 
         import json
         if hashed:
-            # Privacy-preserving: save with hashed vocabulary
+            # Privacy-preserving: save with hashed vocabulary using session salt
             from app.federated.messages import model_to_json_hashed
-            Path(path).write_text(model_to_json_hashed(self.global_model), encoding='utf8')
+            Path(path).write_text(model_to_json_hashed(self.global_model, self.session_salt), encoding='utf8')
             print(f"[Server] Global model (HASHED) saved to {path}")
         else:
             # Legacy: save with raw vocabulary (requires raw vocab mapping)
@@ -272,6 +291,38 @@ class FLServer:
             }
             Path(path).write_text(json.dumps(save_dict, ensure_ascii=False), encoding='utf8')
             print(f"[Server] Global model (legacy format, hashed tokens) saved to {path}")
+
+    def export_production_model(self, client_id: str, path: str | Path) -> None:
+        """
+        Export a production-ready model for a specific client.
+
+        Converts the global hashed model to the client's raw vocabulary space
+        so it can be used for prediction on raw text.
+
+        Args:
+            client_id: ID of the client whose vocabulary to use
+            path: Output file path
+        """
+        if self.global_model is None:
+            raise RuntimeError("No global model to export")
+
+        client = self.clients.get(client_id)
+        if client is None:
+            raise ValueError(f"Client {client_id} not found")
+
+        # Ensure client has local model initialized
+        if client.local_model is None:
+            client.initialize_local_model()
+
+        from app.federated.messages import convert_hashed_model_to_raw
+        production_model = convert_hashed_model_to_raw(
+            hashed_model=self.global_model,
+            client_raw_vocab=client.local_vocab,
+            client_raw_idf=client.local_model.idf,
+            salt=self.session_salt,
+        )
+        production_model.save(path)
+        print(f"[Server] Production model for {client_id} saved to {path}")
 
     def get_global_model(self) -> LocalClassifier:
         """Return the global model for direct use."""

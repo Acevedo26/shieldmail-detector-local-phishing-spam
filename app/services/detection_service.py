@@ -56,11 +56,22 @@ class DetectionService:
         risk = max(h, round(100 * (1 - probs['safe'])))
 
         # Reglas explícitas de decisión para reforzar señales críticas.
-        if any(s['type'] in ('credentials', 'trie_match') and s['severity'] == 'high' for s in signals) and label == 'safe':
-            label = 'suspicious'
+        # credentials_legit: referencia a credenciales en contexto de confirmación legítima -> safe
+        has_credentials_legit = any(s['type'] == 'credentials_legit' for s in signals)
+        has_high_credentials = any(s['type'] == 'credentials' and s['severity'] == 'high' for s in signals)
+        has_trie_match_high = any(s['type'] == 'trie_match' and s['severity'] == 'high' for s in signals)
+
+        if has_credentials_legit and not has_high_credentials and not has_trie_match_high:
+            # Confirmación legítima de credenciales: forzar safe si el modelo no está muy seguro de phishing
+            if probs.get('phishing', 0) < 0.7:
+                label = 'safe'
+                risk = max(h, 10)  # riesgo bajo
+        elif has_high_credentials or has_trie_match_high:
+            if label == 'safe':
+                label = 'suspicious'
         if label == 'safe' and risk >= 55:
             label = 'suspicious'
-        if label == 'suspicious' and any(s['type'] == 'credentials' for s in signals):
+        if label == 'suspicious' and has_high_credentials:
             label = 'phishing'
         if not signals:
             signals = [{

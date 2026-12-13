@@ -63,18 +63,19 @@ class FLClient:
         with open(self.data_path, newline='', encoding='utf8') as f:
             return list(csv.DictReader(f))
 
-    def initialize_local_model(self) -> LocalClassifier:
+    def initialize_local_model(self, salt: bytes = DEFAULT_HASH_SALT) -> LocalClassifier:
         """
         Create and train a local model from scratch on local data.
 
-        This builds the local vocabulary (raw) and its hashed version.
+        This builds the local vocabulary (raw) and its hashed version using the provided salt.
         Called once at startup.
         """
         rows = self.load_data()
         model = LocalClassifier().fit(rows, epochs=self.local_epochs, lr=self.lr)
         self.local_model = model
-        self.local_vocab = model.vocab.copy()           # raw tokens -> local_index
-        self.local_hashed_vocab = hash_vocab(self.local_vocab)  # token_hash -> local_index
+        self.local_vocab = model.vocab.copy()                    # raw tokens -> local_index
+        self.local_hashed_vocab = hash_vocab(self.local_vocab, salt)  # token_hash -> local_index
+        self._hash_salt = salt
         return model
 
     def receive_global_model(self, global_model: LocalClassifier) -> None:

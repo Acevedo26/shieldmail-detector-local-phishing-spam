@@ -58,11 +58,17 @@ class LocalClassifier:
         docs = [tokenize(r['subject'] + ' ' + r['body']) for r in rows]
         
         # Build vocabulary from unigrams AND bigrams
-        all_ngrams = []
+        # Document frequency: count in how many documents each term appears
+        doc_term_sets = []
         for d in docs:
-            all_ngrams.extend(d)  # unigrams
-            all_ngrams.extend(a + '_' + b for a, b in zip(d, d[1:]))  # bigrams
-        df = Counter(t for t in set(all_ngrams))
+            terms = set(d)
+            terms.update(a + '_' + b for a, b in zip(d, d[1:]))
+            doc_term_sets.append(terms)
+        
+        df = Counter()
+        for terms in doc_term_sets:
+            for t in terms:
+                df[t] += 1
         n = len(docs)
 
         if not warm_start:
