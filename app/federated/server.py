@@ -131,17 +131,16 @@ class FLServer:
         global_model.bias = global_bias
 
         # Compute global IDF with hashed keys using session salt
+        # Hash each client IDF once: doing it inside the per-token loop turned
+        # this into O(V_global * clients * V_client) and hung on real vocabularies.
+        client_hashed_idfs = [
+            {hash_token(k, self.session_salt): v for k, v in client.local_model.idf.items()}
+            for client in self.clients.values()
+        ]
         self.global_idf = {}
         for token_hash in self.global_vocab:
-            idf_sum = 0.0
-            count = 0
-            for client in self.clients.values():
-                # Client's IDF has raw token keys, need to hash them with session salt
-                client_hashed_idf = {hash_token(k, self.session_salt): v for k, v in client.local_model.idf.items()}
-                if token_hash in client_hashed_idf:
-                    idf_sum += client_hashed_idf[token_hash]
-                    count += 1
-            self.global_idf[token_hash] = idf_sum / count if count > 0 else 1.0
+            values = [hashed[token_hash] for hashed in client_hashed_idfs if token_hash in hashed]
+            self.global_idf[token_hash] = sum(values) / len(values) if values else 1.0
         global_model.idf = self.global_idf
 
         self.global_model = global_model
