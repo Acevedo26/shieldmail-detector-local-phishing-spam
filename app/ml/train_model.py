@@ -21,28 +21,77 @@ def create_dataset(path: str | Path) -> List[Dict[str, str]]:
     """
     templates: Dict[str, List[Tuple[str, str]]] = {
         'safe': [
+            # Original templates
             ('Reunión de equipo', 'Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes.'),
             ('Confirmación de cita', 'La cita quedó programada para el próximo martes. Gracias por confirmar.'),
             ('Informe mensual', 'El informe está disponible en la carpeta compartida del equipo.'),
             ('Documento solicitado', 'Te envío el documento solicitado para que puedas revisarlo con calma.'),
+            # Expanded safe templates - conversational, everyday emails
+            ('Almuerzo mañana', '¿Vamos a almorzar mañana? Hay un lugar nuevo cerca de la oficina.'),
+            ('Saludo casual', 'Hola, ¿cómo estás? Espero que tengas un buen día.'),
+            ('Reunión de trabajo', 'La reunión de trabajo será a las 10 de la mañana en la sala de conferencias.'),
+            ('Entrega de proyecto', 'He terminado el proyecto y lo he subido al repositorio. Por favor revisa cuando puedas.'),
+            ('Confirmación de asistencia', 'Confirmo mi asistencia al evento del viernes. Nos vemos allí.'),
+            ('Consulta interna', 'Tengo una duda sobre el proceso nuevo. ¿Podrías ayudarme cuando tengas un momento?'),
+            ('Actualización de estado', 'El estado del ticket cambió a completado. Gracias por tu ayuda.'),
+            ('Invitación a café', '¿Te apetece un café después de la reunión? Tengo algo que contarte.'),
+            ('Recordatorio suave', 'Solo un recordatorio: la entrega es el viernes. Avísame si necesitas más tiempo.'),
+            ('Agradecimiento', 'Muchas gracias por tu ayuda con el informe. Ha quedado muy bien.'),
+            ('Planificación', 'Para la semana que viene, necesitamos organizar el calendario del equipo.'),
+            ('Compartir archivo', 'Te comparto el archivo con los datos actualizados. Está en la carpeta compartida.'),
+            ('Felicitación', '¡Enhorabuena por el logro! Te lo mereces.'),
+            ('Coordinación', '¿Qué día te viene bien para la videollamada? Yo estoy libre el miércoles por la tarde.'),
+            ('Información general', 'El nuevo manual de procedimientos ya está disponible en la intranet.'),
         ],
         'spam': [
+            # Original templates
             ('Oferta especial', 'Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado.'),
             ('Ganaste un premio', 'Participa y recibe regalos gratis. Oferta para nuevos clientes.'),
             ('Promoción de temporada', 'Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta.'),
             ('Publicidad semanal', 'Conoce nuestras novedades y promociones de esta semana.'),
+            # Expanded spam templates
+            ('Descuento exclusivo', 'Descuento del 50% solo por hoy. Compra ahora y ahorra.'),
+            ('Regalo gratis', 'Te has ganado un regalo gratis. Solo haz clic aquí para reclamarlo.'),
+            ('Oferta limitada', 'Últimas unidades con descuento. No te pierdas esta oportunidad única.'),
+            ('Promoción especial', 'Oferta especial para ti. Descuento en todos los productos hasta agotar existencias.'),
+            ('Gana dinero', 'Gana dinero desde casa fácilmente. Solo necesitas registrarte ahora.'),
+            ('Suscripción', 'Suscríbete a nuestra newsletter y recibe un 10% de descuento en tu primera compra.'),
+            ('Liquidación', 'Liquidación total: todo al 70% de descuento. Solo esta semana.'),
+            ('Cupones', 'Tienes cupones de descuento esperando. Canjéalos antes de que expiren.'),
         ],
         'phishing': [
+            # Original templates
             ('Cuenta suspendida', 'Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión.'),
             ('Verificación urgente', 'Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta.'),
             ('Alerta de seguridad', 'Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account.'),
             ('Último aviso', 'La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado.'),
+            # Expanded phishing templates
+            ('Restablecer contraseña', 'Hemos detectado un intento de acceso sospechoso. Restablece tu contraseña aquí: http://phish.site/reset'),
+            ('Verificación de identidad', 'Para proteger tu cuenta, necesitamos verificar tu identidad. Ingresa tus datos en el enlace.'),
+            ('Actividad sospechosa', 'Se detectó actividad sospechosa en tu cuenta. Verifica tu información ahora: http://fake.bank/verify'),
+            ('Problema de pago', 'Tu pago no se pudo procesar. Actualiza tus datos bancarios en: http://payment.fake/update'),
+            ('Entrega fallida', 'No pudimos entregar tu paquete. Confirma tu dirección en el enlace: http://delivery.scam/confirm'),
+            ('Factura pendiente', 'Tienes una factura pendiente. Descarga el adjunto y paga inmediatamente.'),
+            ('Soporte técnico', 'Tu computadora tiene un virus. Llama a este número o descarga el software: http://tech.scam/fix'),
+            ('Premio falso', '¡Felicidades! Has ganado un iPhone. Reclama tu premio aquí: http://prize.fake/claim'),
+            ('Actualización de seguridad', 'Actualización de seguridad requerida. Inicia sesión para continuar: http://security.fake/login'),
+            ('Cierre de cuenta', 'Tu cuenta será cerrada en 48 horas. Confirma tus datos para evitarlo: http://close.fake/confirm'),
         ],
         'suspicious': [
+            # Original templates
             ('Actividad inusual', 'Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento.'),
             ('Solicitud de actualización', 'Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar.'),
             ('Aviso de documento', 'Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces.'),
             ('Notificación importante', 'Se requiere una revisión de seguridad. No compartas información sensible por correo.'),
+            # Expanded suspicious templates
+            ('Cambio de política', 'Se han actualizado nuestros términos de servicio. Revisa los cambios en el enlace adjunto.'),
+            ('Encuesta interna', 'Por favor completa esta encuesta interna. El enlace expira en 24 horas.'),
+            ('Nuevo acceso', 'Se ha iniciado sesión desde un nuevo dispositivo. Si no fuiste tú, contacta a soporte.'),
+            ('Verificación de correo', 'Por favor verifica tu dirección de correo haciendo clic en el siguiente enlace.'),
+            ('Actualización de perfil', 'Tu perfil necesita ser actualizado. Accede al portal para completar la información.'),
+            ('Recordatorio de seguridad', 'Recordatorio: cambia tu contraseña regularmente. Usa el enlace seguro del portal.'),
+            ('Solicitud de aprobación', 'Se requiere tu aprobación para el documento adjunto. Revisa y aprueba.'),
+            ('Notificación de sistema', 'El sistema detectó múltiples intentos de acceso. Revisa la actividad reciente.'),
         ],
     }
 
@@ -54,6 +103,11 @@ def create_dataset(path: str | Path) -> List[Dict[str, str]]:
         ' Este aviso es automático.',
         ' Contacta al equipo si tienes dudas.',
         ' Referencia interna: caso {n}.',
+        ' Saludos cordiales.',
+        ' Quedo a la espera de tu respuesta.',
+        ' Atentamente, el equipo de soporte.',
+        ' Este mensaje es confidencial.',
+        ' No respondas a este correo.',
     ]
 
     for label, items in templates.items():
@@ -86,6 +140,10 @@ def train(data_path: str | Path, model_path: str | Path) -> Tuple[LocalClassifie
     Returns:
         Tupla (modelo_entrenado, métricas_dict).
     """
+    data_path = Path(data_path)
+    if not data_path.exists():
+        create_dataset(data_path)
+    
     with open(data_path, newline='', encoding='utf8') as source:
         rows = list(csv.DictReader(source))
 

@@ -1,641 +1,641 @@
 subject,body,label
-Alerta de seguridad,"Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Por favor, revisa el mensaje.",phishing
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Gracias por tu atención.,suspicious
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Gracias por tu atención.,spam
-Verificación urgente - Notificación,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Contacta al equipo si tienes dudas.,phishing
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Este aviso es automático.,suspicious
+Entrega fallida,"No pudimos entregar tu paquete. Confirma tu dirección en el enlace: http://delivery.scam/confirm Por favor, revisa el mensaje.",phishing
+Verificación de correo,Por favor verifica tu dirección de correo haciendo clic en el siguiente enlace. Gracias por tu atención.,suspicious
+Descuento exclusivo,Descuento del 50% solo por hoy. Compra ahora y ahorra. Quedo a la espera de tu respuesta.,spam
+Cierre de cuenta - Notificación,Tu cuenta será cerrada en 48 horas. Confirma tus datos para evitarlo: http://close.fake/confirm Contacta al equipo si tienes dudas.,phishing
+Solicitud de aprobación,Se requiere tu aprobación para el documento adjunto. Revisa y aprueba. Este aviso es automático.,suspicious
 Último aviso - Notificación,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Contacta al equipo si tienes dudas.,phishing
-Promoción de temporada - Notificación,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Gracias por tu atención.,spam
-Informe mensual - Notificación,El informe está disponible en la carpeta compartida del equipo. Gracias por tu atención.,safe
-Ganaste un premio,"Participa y recibe regalos gratis. Oferta para nuevos clientes. Por favor, revisa el mensaje.",spam
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Este aviso es automático.,safe
+Oferta limitada - Notificación,Últimas unidades con descuento. No te pierdas esta oportunidad única. Quedo a la espera de tu respuesta.,spam
+Reunión de trabajo - Notificación,La reunión de trabajo será a las 10 de la mañana en la sala de conferencias. Quedo a la espera de tu respuesta.,safe
+Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Saludos cordiales.,spam
+Coordinación,¿Qué día te viene bien para la videollamada? Yo estoy libre el miércoles por la tarde. Este aviso es automático.,safe
 Actividad inusual - Notificación,"Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Por favor, revisa el mensaje.",suspicious
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Este aviso es automático.,spam
-Publicidad semanal,"Conoce nuestras novedades y promociones de esta semana. Por favor, revisa el mensaje.",spam
-Oferta especial,"Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Por favor, revisa el mensaje.",spam
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Gracias por tu atención.,safe
-Ganaste un premio - Notificación,Participa y recibe regalos gratis. Oferta para nuevos clientes. Gracias por tu atención.,spam
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Contacta al equipo si tienes dudas.,phishing
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Referencia interna: caso 59.,spam
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Este aviso es automático.,phishing
-Confirmación de cita - Notificación,La cita quedó programada para el próximo martes. Gracias por confirmar. Referencia interna: caso 129.,safe
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Contacta al equipo si tienes dudas.,suspicious
-Solicitud de actualización - Notificación,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Contacta al equipo si tienes dudas.,suspicious
+Ganaste un premio,"Participa y recibe regalos gratis. Oferta para nuevos clientes. Atentamente, el equipo de soporte.",spam
+Cupones,Tienes cupones de descuento esperando. Canjéalos antes de que expiren. Saludos cordiales.,spam
+Descuento exclusivo,"Descuento del 50% solo por hoy. Compra ahora y ahorra. Por favor, revisa el mensaje.",spam
+Informe mensual,El informe está disponible en la carpeta compartida del equipo. Quedo a la espera de tu respuesta.,safe
+Suscripción - Notificación,Suscríbete a nuestra newsletter y recibe un 10% de descuento en tu primera compra. Gracias por tu atención.,spam
+Soporte técnico,Tu computadora tiene un virus. Llama a este número o descarga el software: http://tech.scam/fix Este mensaje es confidencial.,phishing
+Cupones,Tienes cupones de descuento esperando. Canjéalos antes de que expiren. No respondas a este correo.,spam
+Actividad sospechosa,Se detectó actividad sospechosa en tu cuenta. Verifica tu información ahora: http://fake.bank/verify Este aviso es automático.,phishing
+Compartir archivo - Notificación,Te comparto el archivo con los datos actualizados. Está en la carpeta compartida. No respondas a este correo.,safe
+Verificación de correo,Por favor verifica tu dirección de correo haciendo clic en el siguiente enlace. Contacta al equipo si tienes dudas.,suspicious
+Recordatorio de seguridad - Notificación,Recordatorio: cambia tu contraseña regularmente. Usa el enlace seguro del portal. Contacta al equipo si tienes dudas.,suspicious
 Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Referencia interna: caso 14.,spam
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Este aviso es automático.,safe
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Gracias por tu atención.,safe
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Gracias por tu atención.,safe
-Solicitud de actualización - Notificación,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Referencia interna: caso 69.,suspicious
-Actividad inusual,"Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Por favor, revisa el mensaje.",suspicious
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Este aviso es automático.,safe
-Ganaste un premio,"Participa y recibe regalos gratis. Oferta para nuevos clientes. Por favor, revisa el mensaje.",spam
-Alerta de seguridad - Notificación,"Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Por favor, revisa el mensaje.",phishing
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Este aviso es automático.,phishing
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Contacta al equipo si tienes dudas.,suspicious
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Contacta al equipo si tienes dudas.,phishing
-Documento solicitado - Notificación,Te envío el documento solicitado para que puedas revisarlo con calma. Contacta al equipo si tienes dudas.,safe
-Verificación urgente - Notificación,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Referencia interna: caso 129.,phishing
+Planificación,"Para la semana que viene, necesitamos organizar el calendario del equipo. Este aviso es automático.",safe
+Planificación,"Para la semana que viene, necesitamos organizar el calendario del equipo. Gracias por tu atención.",safe
+Actualización de estado,El estado del ticket cambió a completado. Gracias por tu ayuda. Quedo a la espera de tu respuesta.,safe
+Recordatorio de seguridad - Notificación,Recordatorio: cambia tu contraseña regularmente. Usa el enlace seguro del portal. No respondas a este correo.,suspicious
+Actualización de perfil,"Tu perfil necesita ser actualizado. Accede al portal para completar la información. Por favor, revisa el mensaje.",suspicious
+Agradecimiento,"Muchas gracias por tu ayuda con el informe. Ha quedado muy bien. Atentamente, el equipo de soporte.",safe
+Regalo gratis,Te has ganado un regalo gratis. Solo haz clic aquí para reclamarlo. Saludos cordiales.,spam
+Actividad sospechosa - Notificación,"Se detectó actividad sospechosa en tu cuenta. Verifica tu información ahora: http://fake.bank/verify Por favor, revisa el mensaje.",phishing
+Factura pendiente,"Tienes una factura pendiente. Descarga el adjunto y paga inmediatamente. Atentamente, el equipo de soporte.",phishing
+Cambio de política,Se han actualizado nuestros términos de servicio. Revisa los cambios en el enlace adjunto. Este mensaje es confidencial.,suspicious
+Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Este mensaje es confidencial.,phishing
+Consulta interna - Notificación,Tengo una duda sobre el proceso nuevo. ¿Podrías ayudarme cuando tengas un momento? Contacta al equipo si tienes dudas.,safe
+Último aviso - Notificación,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. No respondas a este correo.,phishing
 Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Referencia interna: caso 134.,suspicious
-Oferta especial,"Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Por favor, revisa el mensaje.",spam
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Contacta al equipo si tienes dudas.,safe
-Cuenta suspendida - Notificación,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Gracias por tu atención.,phishing
-Ganaste un premio - Notificación,Participa y recibe regalos gratis. Oferta para nuevos clientes. Este aviso es automático.,spam
-Alerta de seguridad - Notificación,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Referencia interna: caso 54.,phishing
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Este aviso es automático.,phishing
-Último aviso,"La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Por favor, revisa el mensaje.",phishing
-Actividad inusual - Notificación,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Contacta al equipo si tienes dudas.,suspicious
-Documento solicitado,"Te envío el documento solicitado para que puedas revisarlo con calma. Por favor, revisa el mensaje.",safe
-Reunión de equipo - Notificación,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Este aviso es automático.,safe
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Gracias por tu atención.,phishing
-Solicitud de actualización,"Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Por favor, revisa el mensaje.",suspicious
-Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Referencia interna: caso 84.,spam
-Aviso de documento - Notificación,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Este aviso es automático.,suspicious
-Publicidad semanal - Notificación,"Conoce nuestras novedades y promociones de esta semana. Por favor, revisa el mensaje.",spam
-Publicidad semanal,"Conoce nuestras novedades y promociones de esta semana. Por favor, revisa el mensaje.",spam
-Último aviso - Notificación,"La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Por favor, revisa el mensaje.",phishing
-Informe mensual - Notificación,El informe está disponible en la carpeta compartida del equipo. Este aviso es automático.,safe
+Gana dinero,"Gana dinero desde casa fácilmente. Solo necesitas registrarte ahora. Por favor, revisa el mensaje.",spam
+Compartir archivo,Te comparto el archivo con los datos actualizados. Está en la carpeta compartida. Contacta al equipo si tienes dudas.,safe
+Alerta de seguridad - Notificación,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Quedo a la espera de tu respuesta.,phishing
+Suscripción - Notificación,"Suscríbete a nuestra newsletter y recibe un 10% de descuento en tu primera compra. Atentamente, el equipo de soporte.",spam
+Actualización de seguridad - Notificación,Actualización de seguridad requerida. Inicia sesión para continuar: http://security.fake/login Referencia interna: caso 54.,phishing
+Soporte técnico,Tu computadora tiene un virus. Llama a este número o descarga el software: http://tech.scam/fix Este aviso es automático.,phishing
+Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Saludos cordiales.,phishing
+Actividad inusual - Notificación,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Este mensaje es confidencial.,suspicious
+Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Saludos cordiales.,safe
+Compartir archivo - Notificación,Te comparto el archivo con los datos actualizados. Está en la carpeta compartida. Este aviso es automático.,safe
 Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Gracias por tu atención.,phishing
-Alerta de seguridad - Notificación,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Gracias por tu atención.,phishing
+Encuesta interna,Por favor completa esta encuesta interna. El enlace expira en 24 horas. Saludos cordiales.,suspicious
+Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Referencia interna: caso 84.,spam
+Nuevo acceso - Notificación,"Se ha iniciado sesión desde un nuevo dispositivo. Si no fuiste tú, contacta a soporte. Este aviso es automático.",suspicious
+Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. Saludos cordiales.,spam
+Cupones,Tienes cupones de descuento esperando. Canjéalos antes de que expiren. Saludos cordiales.,spam
+Verificación de identidad - Notificación,"Para proteger tu cuenta, necesitamos verificar tu identidad. Ingresa tus datos en el enlace. Saludos cordiales.",phishing
+Almuerzo mañana - Notificación,¿Vamos a almorzar mañana? Hay un lugar nuevo cerca de la oficina. Este aviso es automático.,safe
+Cierre de cuenta,Tu cuenta será cerrada en 48 horas. Confirma tus datos para evitarlo: http://close.fake/confirm Gracias por tu atención.,phishing
+Cuenta suspendida - Notificación,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Quedo a la espera de tu respuesta.,phishing
 Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Referencia interna: caso 24.,spam
-Cuenta suspendida - Notificación,"Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Por favor, revisa el mensaje.",phishing
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Gracias por tu atención.,suspicious
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Contacta al equipo si tienes dudas.,phishing
-Notificación importante,"Se requiere una revisión de seguridad. No compartas información sensible por correo. Por favor, revisa el mensaje.",suspicious
-Confirmación de cita,"La cita quedó programada para el próximo martes. Gracias por confirmar. Por favor, revisa el mensaje.",safe
-Cuenta suspendida,"Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Por favor, revisa el mensaje.",phishing
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Referencia interna: caso 4.,spam
+Restablecer contraseña - Notificación,"Hemos detectado un intento de acceso sospechoso. Restablece tu contraseña aquí: http://phish.site/reset Por favor, revisa el mensaje.",phishing
+Cambio de política,Se han actualizado nuestros términos de servicio. Revisa los cambios en el enlace adjunto. Quedo a la espera de tu respuesta.,suspicious
+Premio falso,¡Felicidades! Has ganado un iPhone. Reclama tu premio aquí: http://prize.fake/claim Contacta al equipo si tienes dudas.,phishing
+Notificación de sistema,El sistema detectó múltiples intentos de acceso. Revisa la actividad reciente. Saludos cordiales.,suspicious
+Invitación a café,¿Te apetece un café después de la reunión? Tengo algo que contarte. Saludos cordiales.,safe
+Alerta de seguridad,"Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Por favor, revisa el mensaje.",phishing
+Descuento exclusivo,Descuento del 50% solo por hoy. Compra ahora y ahorra. Referencia interna: caso 4.,spam
 Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. Contacta al equipo si tienes dudas.,spam
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Contacta al equipo si tienes dudas.,phishing
+Actividad sospechosa,Se detectó actividad sospechosa en tu cuenta. Verifica tu información ahora: http://fake.bank/verify Este mensaje es confidencial.,phishing
 Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Este aviso es automático.,suspicious
-Reunión de equipo - Notificación,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Referencia interna: caso 84.,safe
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Contacta al equipo si tienes dudas.,spam
-Solicitud de actualización - Notificación,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Contacta al equipo si tienes dudas.,suspicious
-Documento solicitado - Notificación,Te envío el documento solicitado para que puedas revisarlo con calma. Contacta al equipo si tienes dudas.,safe
-Promoción de temporada - Notificación,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Este aviso es automático.,spam
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Referencia interna: caso 19.,phishing
-Documento solicitado - Notificación,"Te envío el documento solicitado para que puedas revisarlo con calma. Por favor, revisa el mensaje.",safe
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Contacta al equipo si tienes dudas.,suspicious
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Referencia interna: caso 124.,suspicious
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Gracias por tu atención.,spam
+Confirmación de asistencia - Notificación,Confirmo mi asistencia al evento del viernes. Nos vemos allí. Referencia interna: caso 84.,safe
+Descuento exclusivo,Descuento del 50% solo por hoy. Compra ahora y ahorra. Este mensaje es confidencial.,spam
+Recordatorio de seguridad - Notificación,Recordatorio: cambia tu contraseña regularmente. Usa el enlace seguro del portal. Contacta al equipo si tienes dudas.,suspicious
+Reunión de trabajo - Notificación,La reunión de trabajo será a las 10 de la mañana en la sala de conferencias. Contacta al equipo si tienes dudas.,safe
+Oferta limitada - Notificación,Últimas unidades con descuento. No te pierdas esta oportunidad única. Este aviso es automático.,spam
+Verificación de identidad,"Para proteger tu cuenta, necesitamos verificar tu identidad. Ingresa tus datos en el enlace. No respondas a este correo.",phishing
+Compartir archivo - Notificación,Te comparto el archivo con los datos actualizados. Está en la carpeta compartida. Saludos cordiales.,safe
+Actualización de perfil,Tu perfil necesita ser actualizado. Accede al portal para completar la información. Este mensaje es confidencial.,suspicious
+Cambio de política,Se han actualizado nuestros términos de servicio. Revisa los cambios en el enlace adjunto. Referencia interna: caso 124.,suspicious
+Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Quedo a la espera de tu respuesta.,spam
 Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Referencia interna: caso 74.,suspicious
-Ganaste un premio,"Participa y recibe regalos gratis. Oferta para nuevos clientes. Por favor, revisa el mensaje.",spam
-Solicitud de actualización,"Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Por favor, revisa el mensaje.",suspicious
+Regalo gratis,Te has ganado un regalo gratis. Solo haz clic aquí para reclamarlo. Saludos cordiales.,spam
+Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Saludos cordiales.,suspicious
 Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. Gracias por tu atención.,spam
 Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Gracias por tu atención.,phishing
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Gracias por tu atención.,safe
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Gracias por tu atención.,safe
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Gracias por tu atención.,phishing
-Documento solicitado - Notificación,Te envío el documento solicitado para que puedas revisarlo con calma. Referencia interna: caso 159.,safe
-Notificación importante - Notificación,"Se requiere una revisión de seguridad. No compartas información sensible por correo. Por favor, revisa el mensaje.",suspicious
-Ganaste un premio - Notificación,Participa y recibe regalos gratis. Oferta para nuevos clientes. Referencia interna: caso 129.,spam
-Documento solicitado - Notificación,Te envío el documento solicitado para que puedas revisarlo con calma. Este aviso es automático.,safe
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Gracias por tu atención.,phishing
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Este aviso es automático.,phishing
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Contacta al equipo si tienes dudas.,safe
-Último aviso - Notificación,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Referencia interna: caso 39.,phishing
-Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Este aviso es automático.,suspicious
-Promoción de temporada - Notificación,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Contacta al equipo si tienes dudas.,spam
-Ganaste un premio,"Participa y recibe regalos gratis. Oferta para nuevos clientes. Por favor, revisa el mensaje.",spam
-Verificación urgente,"Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Por favor, revisa el mensaje.",phishing
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Gracias por tu atención.,phishing
-Último aviso - Notificación,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Contacta al equipo si tienes dudas.,phishing
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Referencia interna: caso 64.,spam
-Reunión de equipo,"Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Por favor, revisa el mensaje.",safe
-Informe mensual - Notificación,El informe está disponible en la carpeta compartida del equipo. Contacta al equipo si tienes dudas.,safe
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Contacta al equipo si tienes dudas.,suspicious
-Último aviso - Notificación,"La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Por favor, revisa el mensaje.",phishing
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Gracias por tu atención.,suspicious
+Felicitación,¡Enhorabuena por el logro! Te lo mereces. Quedo a la espera de tu respuesta.,safe
+Recordatorio suave,Solo un recordatorio: la entrega es el viernes. Avísame si necesitas más tiempo. Gracias por tu atención.,safe
+Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Quedo a la espera de tu respuesta.,phishing
+Entrega de proyecto - Notificación,He terminado el proyecto y lo he subido al repositorio. Por favor revisa cuando puedas. No respondas a este correo.,safe
+Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. Saludos cordiales.,suspicious
+Suscripción - Notificación,Suscríbete a nuestra newsletter y recibe un 10% de descuento en tu primera compra. No respondas a este correo.,spam
+Confirmación de asistencia - Notificación,"Confirmo mi asistencia al evento del viernes. Nos vemos allí. Atentamente, el equipo de soporte.",safe
+Soporte técnico,Tu computadora tiene un virus. Llama a este número o descarga el software: http://tech.scam/fix Quedo a la espera de tu respuesta.,phishing
+Restablecer contraseña,Hemos detectado un intento de acceso sospechoso. Restablece tu contraseña aquí: http://phish.site/reset Este aviso es automático.,phishing
+Confirmación de asistencia,Confirmo mi asistencia al evento del viernes. Nos vemos allí. Este mensaje es confidencial.,safe
+Premio falso - Notificación,¡Felicidades! Has ganado un iPhone. Reclama tu premio aquí: http://prize.fake/claim No respondas a este correo.,phishing
+Solicitud de actualización,"Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Atentamente, el equipo de soporte.",suspicious
+Oferta limitada - Notificación,Últimas unidades con descuento. No te pierdas esta oportunidad única. Este mensaje es confidencial.,spam
+Regalo gratis,Te has ganado un regalo gratis. Solo haz clic aquí para reclamarlo. Saludos cordiales.,spam
+Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Saludos cordiales.,phishing
+Actualización de seguridad,Actualización de seguridad requerida. Inicia sesión para continuar: http://security.fake/login Quedo a la espera de tu respuesta.,phishing
+Problema de pago - Notificación,Tu pago no se pudo procesar. Actualiza tus datos bancarios en: http://payment.fake/update Contacta al equipo si tienes dudas.,phishing
+Descuento exclusivo,Descuento del 50% solo por hoy. Compra ahora y ahorra. Referencia interna: caso 64.,spam
+Confirmación de cita,"La cita quedó programada para el próximo martes. Gracias por confirmar. Por favor, revisa el mensaje.",safe
+Información general - Notificación,El nuevo manual de procedimientos ya está disponible en la intranet. Este mensaje es confidencial.,safe
+Actualización de perfil,Tu perfil necesita ser actualizado. Accede al portal para completar la información. Este mensaje es confidencial.,suspicious
+Verificación urgente - Notificación,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Saludos cordiales.,phishing
+Actualización de perfil,Tu perfil necesita ser actualizado. Accede al portal para completar la información. Quedo a la espera de tu respuesta.,suspicious
 Documento solicitado - Notificación,Te envío el documento solicitado para que puedas revisarlo con calma. Contacta al equipo si tienes dudas.,safe
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Este aviso es automático.,phishing
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Contacta al equipo si tienes dudas.,spam
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Este aviso es automático.,safe
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Contacta al equipo si tienes dudas.,safe
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Gracias por tu atención.,spam
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Este aviso es automático.,spam
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Contacta al equipo si tienes dudas.,safe
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Gracias por tu atención.,spam
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Gracias por tu atención.,suspicious
-Promoción de temporada - Notificación,"Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Por favor, revisa el mensaje.",spam
-Ganaste un premio - Notificación,Participa y recibe regalos gratis. Oferta para nuevos clientes. Contacta al equipo si tienes dudas.,spam
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Este aviso es automático.,safe
-Reunión de equipo - Notificación,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Contacta al equipo si tienes dudas.,safe
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Gracias por tu atención.,phishing
-Verificación urgente - Notificación,"Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Por favor, revisa el mensaje.",phishing
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Gracias por tu atención.,phishing
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Referencia interna: caso 104.,suspicious
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Contacta al equipo si tienes dudas.,spam
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Gracias por tu atención.,phishing
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Referencia interna: caso 94.,phishing
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Referencia interna: caso 29.,spam
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Contacta al equipo si tienes dudas.,safe
-Documento solicitado - Notificación,"Te envío el documento solicitado para que puedas revisarlo con calma. Por favor, revisa el mensaje.",safe
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Referencia interna: caso 74.,safe
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Gracias por tu atención.,safe
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Gracias por tu atención.,suspicious
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Gracias por tu atención.,phishing
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Referencia interna: caso 34.,spam
-Alerta de seguridad - Notificación,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Contacta al equipo si tienes dudas.,phishing
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Este aviso es automático.,suspicious
-Documento solicitado - Notificación,Te envío el documento solicitado para que puedas revisarlo con calma. Referencia interna: caso 99.,safe
-Reunión de equipo - Notificación,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Gracias por tu atención.,safe
-Promoción de temporada,"Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Por favor, revisa el mensaje.",spam
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Gracias por tu atención.,suspicious
-Ganaste un premio - Notificación,"Participa y recibe regalos gratis. Oferta para nuevos clientes. Por favor, revisa el mensaje.",spam
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Gracias por tu atención.,spam
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Referencia interna: caso 94.,suspicious
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Referencia interna: caso 14.,phishing
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Este aviso es automático.,safe
-Alerta de seguridad - Notificación,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Contacta al equipo si tienes dudas.,phishing
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Gracias por tu atención.,phishing
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Gracias por tu atención.,safe
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Referencia interna: caso 109.,phishing
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Gracias por tu atención.,spam
-Documento solicitado,"Te envío el documento solicitado para que puedas revisarlo con calma. Por favor, revisa el mensaje.",safe
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Gracias por tu atención.,safe
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Referencia interna: caso 154.,suspicious
-Actividad inusual - Notificación,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Gracias por tu atención.,suspicious
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Gracias por tu atención.,spam
-Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. Referencia interna: caso 39.,suspicious
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Contacta al equipo si tienes dudas.,phishing
-Cuenta suspendida - Notificación,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Gracias por tu atención.,phishing
-Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Este aviso es automático.,suspicious
-Confirmación de cita - Notificación,La cita quedó programada para el próximo martes. Gracias por confirmar. Gracias por tu atención.,safe
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Referencia interna: caso 44.,safe
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Contacta al equipo si tienes dudas.,phishing
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Referencia interna: caso 104.,safe
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Este aviso es automático.,phishing
-Notificación importante,"Se requiere una revisión de seguridad. No compartas información sensible por correo. Por favor, revisa el mensaje.",suspicious
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Gracias por tu atención.,safe
-Solicitud de actualización,"Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Por favor, revisa el mensaje.",suspicious
-Documento solicitado - Notificación,Te envío el documento solicitado para que puedas revisarlo con calma. Referencia interna: caso 39.,safe
-Alerta de seguridad,"Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Por favor, revisa el mensaje.",phishing
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Este aviso es automático.,spam
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Gracias por tu atención.,suspicious
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Referencia interna: caso 14.,suspicious
-Aviso de documento - Notificación,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Contacta al equipo si tienes dudas.,suspicious
-Promoción de temporada - Notificación,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Referencia interna: caso 114.,spam
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Contacta al equipo si tienes dudas.,phishing
-Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. Referencia interna: caso 159.,suspicious
-Aviso de documento - Notificación,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Referencia interna: caso 54.,suspicious
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Este aviso es automático.,suspicious
-Promoción de temporada,"Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Por favor, revisa el mensaje.",spam
-Confirmación de cita - Notificación,La cita quedó programada para el próximo martes. Gracias por confirmar. Este aviso es automático.,safe
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Gracias por tu atención.,phishing
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Gracias por tu atención.,phishing
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Referencia interna: caso 89.,phishing
-Último aviso,"La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Por favor, revisa el mensaje.",phishing
-Alerta de seguridad - Notificación,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Este aviso es automático.,phishing
-Verificación urgente - Notificación,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Gracias por tu atención.,phishing
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Referencia interna: caso 59.,safe
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Este aviso es automático.,suspicious
-Cuenta suspendida - Notificación,"Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Por favor, revisa el mensaje.",phishing
-Informe mensual - Notificación,El informe está disponible en la carpeta compartida del equipo. Este aviso es automático.,safe
-Último aviso,"La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Por favor, revisa el mensaje.",phishing
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Contacta al equipo si tienes dudas.,safe
-Informe mensual,"El informe está disponible en la carpeta compartida del equipo. Por favor, revisa el mensaje.",safe
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Contacta al equipo si tienes dudas.,spam
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Referencia interna: caso 49.,phishing
-Promoción de temporada - Notificación,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Este aviso es automático.,spam
-Cuenta suspendida - Notificación,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Contacta al equipo si tienes dudas.,phishing
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Contacta al equipo si tienes dudas.,spam
-Oferta especial - Notificación,"Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Por favor, revisa el mensaje.",spam
-Cuenta suspendida,"Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Por favor, revisa el mensaje.",phishing
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Contacta al equipo si tienes dudas.,spam
-Solicitud de actualización - Notificación,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Gracias por tu atención.,suspicious
-Alerta de seguridad - Notificación,"Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Por favor, revisa el mensaje.",phishing
-Promoción de temporada - Notificación,"Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Por favor, revisa el mensaje.",spam
-Ganaste un premio - Notificación,Participa y recibe regalos gratis. Oferta para nuevos clientes. Contacta al equipo si tienes dudas.,spam
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Este aviso es automático.,spam
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Este aviso es automático.,spam
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Contacta al equipo si tienes dudas.,suspicious
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Referencia interna: caso 119.,suspicious
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Referencia interna: caso 49.,spam
-Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. Este aviso es automático.,spam
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Contacta al equipo si tienes dudas.,spam
-Último aviso - Notificación,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Gracias por tu atención.,phishing
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Gracias por tu atención.,suspicious
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Contacta al equipo si tienes dudas.,spam
-Confirmación de cita - Notificación,"La cita quedó programada para el próximo martes. Gracias por confirmar. Por favor, revisa el mensaje.",safe
-Promoción de temporada - Notificación,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Referencia interna: caso 54.,spam
-Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. Este aviso es automático.,suspicious
+Factura pendiente,"Tienes una factura pendiente. Descarga el adjunto y paga inmediatamente. Atentamente, el equipo de soporte.",phishing
+Descuento exclusivo,Descuento del 50% solo por hoy. Compra ahora y ahorra. Este mensaje es confidencial.,spam
+Saludo casual,"Hola, ¿cómo estás? Espero que tengas un buen día. Atentamente, el equipo de soporte.",safe
+Invitación a café,¿Te apetece un café después de la reunión? Tengo algo que contarte. Este mensaje es confidencial.,safe
+Gana dinero,Gana dinero desde casa fácilmente. Solo necesitas registrarte ahora. Quedo a la espera de tu respuesta.,spam
+Gana dinero,Gana dinero desde casa fácilmente. Solo necesitas registrarte ahora. Este aviso es automático.,spam
+Confirmación de asistencia,Confirmo mi asistencia al evento del viernes. Nos vemos allí. Contacta al equipo si tienes dudas.,safe
+Gana dinero,Gana dinero desde casa fácilmente. Solo necesitas registrarte ahora. Quedo a la espera de tu respuesta.,spam
+Cambio de política,Se han actualizado nuestros términos de servicio. Revisa los cambios en el enlace adjunto. Quedo a la espera de tu respuesta.,suspicious
+Oferta limitada - Notificación,"Últimas unidades con descuento. No te pierdas esta oportunidad única. Por favor, revisa el mensaje.",spam
+Suscripción - Notificación,Suscríbete a nuestra newsletter y recibe un 10% de descuento en tu primera compra. Contacta al equipo si tienes dudas.,spam
+Confirmación de cita,"La cita quedó programada para el próximo martes. Gracias por confirmar. Atentamente, el equipo de soporte.",safe
+Agradecimiento - Notificación,Muchas gracias por tu ayuda con el informe. Ha quedado muy bien. Este mensaje es confidencial.,safe
+Actividad sospechosa,Se detectó actividad sospechosa en tu cuenta. Verifica tu información ahora: http://fake.bank/verify Quedo a la espera de tu respuesta.,phishing
+Problema de pago - Notificación,Tu pago no se pudo procesar. Actualiza tus datos bancarios en: http://payment.fake/update Saludos cordiales.,phishing
+Actividad sospechosa,Se detectó actividad sospechosa en tu cuenta. Verifica tu información ahora: http://fake.bank/verify Quedo a la espera de tu respuesta.,phishing
+Actualización de perfil,Tu perfil necesita ser actualizado. Accede al portal para completar la información. Referencia interna: caso 104.,suspicious
+Cupones,Tienes cupones de descuento esperando. Canjéalos antes de que expiren. Contacta al equipo si tienes dudas.,spam
+Factura pendiente,Tienes una factura pendiente. Descarga el adjunto y paga inmediatamente. Gracias por tu atención.,phishing
+Soporte técnico,Tu computadora tiene un virus. Llama a este número o descarga el software: http://tech.scam/fix Referencia interna: caso 94.,phishing
+Regalo gratis,Te has ganado un regalo gratis. Solo haz clic aquí para reclamarlo. No respondas a este correo.,spam
+Felicitación,¡Enhorabuena por el logro! Te lo mereces. Contacta al equipo si tienes dudas.,safe
+Información general - Notificación,El nuevo manual de procedimientos ya está disponible en la intranet. Saludos cordiales.,safe
+Coordinación,¿Qué día te viene bien para la videollamada? Yo estoy libre el miércoles por la tarde. Referencia interna: caso 74.,safe
 Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Gracias por tu atención.,safe
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Referencia interna: caso 104.,phishing
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Este aviso es automático.,phishing
+Actualización de perfil,Tu perfil necesita ser actualizado. Accede al portal para completar la información. Quedo a la espera de tu respuesta.,suspicious
+Restablecer contraseña,Hemos detectado un intento de acceso sospechoso. Restablece tu contraseña aquí: http://phish.site/reset Quedo a la espera de tu respuesta.,phishing
+Liquidación,Liquidación total: todo al 70% de descuento. Solo esta semana. Referencia interna: caso 34.,spam
+Entrega fallida - Notificación,No pudimos entregar tu paquete. Confirma tu dirección en el enlace: http://delivery.scam/confirm Este mensaje es confidencial.,phishing
+Actualización de perfil,Tu perfil necesita ser actualizado. Accede al portal para completar la información. Este aviso es automático.,suspicious
+Almuerzo mañana - Notificación,¿Vamos a almorzar mañana? Hay un lugar nuevo cerca de la oficina. No respondas a este correo.,safe
+Coordinación - Notificación,¿Qué día te viene bien para la videollamada? Yo estoy libre el miércoles por la tarde. Quedo a la espera de tu respuesta.,safe
+Liquidación,"Liquidación total: todo al 70% de descuento. Solo esta semana. Por favor, revisa el mensaje.",spam
+Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Quedo a la espera de tu respuesta.,suspicious
+Suscripción - Notificación,Suscríbete a nuestra newsletter y recibe un 10% de descuento en tu primera compra. Saludos cordiales.,spam
+Cupones,Tienes cupones de descuento esperando. Canjéalos antes de que expiren. Gracias por tu atención.,spam
+Solicitud de aprobación,Se requiere tu aprobación para el documento adjunto. Revisa y aprueba. Referencia interna: caso 94.,suspicious
+Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Referencia interna: caso 14.,phishing
+Informe mensual,"El informe está disponible en la carpeta compartida del equipo. Atentamente, el equipo de soporte.",safe
+Actualización de seguridad - Notificación,Actualización de seguridad requerida. Inicia sesión para continuar: http://security.fake/login Este mensaje es confidencial.,phishing
+Premio falso,¡Felicidades! Has ganado un iPhone. Reclama tu premio aquí: http://prize.fake/claim Gracias por tu atención.,phishing
+Agradecimiento,Muchas gracias por tu ayuda con el informe. Ha quedado muy bien. Quedo a la espera de tu respuesta.,safe
+Premio falso,¡Felicidades! Has ganado un iPhone. Reclama tu premio aquí: http://prize.fake/claim No respondas a este correo.,phishing
+Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Gracias por tu atención.,spam
+Coordinación,¿Qué día te viene bien para la videollamada? Yo estoy libre el miércoles por la tarde. Saludos cordiales.,safe
+Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Quedo a la espera de tu respuesta.,safe
+Solicitud de aprobación,Se requiere tu aprobación para el documento adjunto. Revisa y aprueba. Referencia interna: caso 154.,suspicious
+Actividad inusual - Notificación,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Quedo a la espera de tu respuesta.,suspicious
+Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Gracias por tu atención.,spam
+Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. No respondas a este correo.,suspicious
+Actualización de seguridad,Actualización de seguridad requerida. Inicia sesión para continuar: http://security.fake/login Este mensaje es confidencial.,phishing
+Actualización de seguridad - Notificación,Actualización de seguridad requerida. Inicia sesión para continuar: http://security.fake/login Quedo a la espera de tu respuesta.,phishing
+Solicitud de actualización,"Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Atentamente, el equipo de soporte.",suspicious
+Informe mensual - Notificación,El informe está disponible en la carpeta compartida del equipo. Gracias por tu atención.,safe
+Reunión de trabajo,La reunión de trabajo será a las 10 de la mañana en la sala de conferencias. Referencia interna: caso 44.,safe
+Cierre de cuenta,Tu cuenta será cerrada en 48 horas. Confirma tus datos para evitarlo: http://close.fake/confirm Contacta al equipo si tienes dudas.,phishing
+Consulta interna,Tengo una duda sobre el proceso nuevo. ¿Podrías ayudarme cuando tengas un momento? Referencia interna: caso 104.,safe
+Último aviso,"La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Atentamente, el equipo de soporte.",phishing
+Verificación de correo,Por favor verifica tu dirección de correo haciendo clic en el siguiente enlace. Saludos cordiales.,suspicious
+Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Gracias por tu atención.,safe
+Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Saludos cordiales.,suspicious
+Confirmación de cita - Notificación,La cita quedó programada para el próximo martes. Gracias por confirmar. No respondas a este correo.,safe
+Restablecer contraseña,"Hemos detectado un intento de acceso sospechoso. Restablece tu contraseña aquí: http://phish.site/reset Por favor, revisa el mensaje.",phishing
+Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Este aviso es automático.,spam
+Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Quedo a la espera de tu respuesta.,suspicious
+Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Referencia interna: caso 14.,suspicious
+Nuevo acceso - Notificación,"Se ha iniciado sesión desde un nuevo dispositivo. Si no fuiste tú, contacta a soporte. Este mensaje es confidencial.",suspicious
+Oferta limitada - Notificación,Últimas unidades con descuento. No te pierdas esta oportunidad única. Referencia interna: caso 114.,spam
+Verificación de identidad,"Para proteger tu cuenta, necesitamos verificar tu identidad. Ingresa tus datos en el enlace. Contacta al equipo si tienes dudas.",phishing
+Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. No respondas a este correo.,suspicious
+Nuevo acceso - Notificación,"Se ha iniciado sesión desde un nuevo dispositivo. Si no fuiste tú, contacta a soporte. Referencia interna: caso 54.",suspicious
+Verificación de correo,"Por favor verifica tu dirección de correo haciendo clic en el siguiente enlace. Atentamente, el equipo de soporte.",suspicious
+Promoción de temporada,"Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Por favor, revisa el mensaje.",spam
+Documento solicitado - Notificación,"Te envío el documento solicitado para que puedas revisarlo con calma. Atentamente, el equipo de soporte.",safe
+Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Quedo a la espera de tu respuesta.,phishing
+Verificación de identidad,"Para proteger tu cuenta, necesitamos verificar tu identidad. Ingresa tus datos en el enlace. Gracias por tu atención.",phishing
+Verificación de identidad,"Para proteger tu cuenta, necesitamos verificar tu identidad. Ingresa tus datos en el enlace. No respondas a este correo.",phishing
+Problema de pago,Tu pago no se pudo procesar. Actualiza tus datos bancarios en: http://payment.fake/update Saludos cordiales.,phishing
+Restablecer contraseña - Notificación,Hemos detectado un intento de acceso sospechoso. Restablece tu contraseña aquí: http://phish.site/reset Este aviso es automático.,phishing
+Problema de pago - Notificación,Tu pago no se pudo procesar. Actualiza tus datos bancarios en: http://payment.fake/update Gracias por tu atención.,phishing
+Informe mensual,El informe está disponible en la carpeta compartida del equipo. No respondas a este correo.,safe
+Cambio de política,Se han actualizado nuestros términos de servicio. Revisa los cambios en el enlace adjunto. Este aviso es automático.,suspicious
+Cuenta suspendida - Notificación,"Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Por favor, revisa el mensaje.",phishing
+Entrega de proyecto - Notificación,He terminado el proyecto y lo he subido al repositorio. Por favor revisa cuando puedas. Este aviso es automático.,safe
+Premio falso,¡Felicidades! Has ganado un iPhone. Reclama tu premio aquí: http://prize.fake/claim Saludos cordiales.,phishing
+Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Este mensaje es confidencial.,safe
+Felicitación,"¡Enhorabuena por el logro! Te lo mereces. Por favor, revisa el mensaje.",safe
+Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Contacta al equipo si tienes dudas.,spam
+Problema de pago,Tu pago no se pudo procesar. Actualiza tus datos bancarios en: http://payment.fake/update No respondas a este correo.,phishing
+Oferta limitada - Notificación,Últimas unidades con descuento. No te pierdas esta oportunidad única. Este aviso es automático.,spam
+Soporte técnico - Notificación,Tu computadora tiene un virus. Llama a este número o descarga el software: http://tech.scam/fix Este mensaje es confidencial.,phishing
+Promoción especial,Oferta especial para ti. Descuento en todos los productos hasta agotar existencias. Contacta al equipo si tienes dudas.,spam
+Oferta especial - Notificación,"Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Por favor, revisa el mensaje.",spam
+Actualización de seguridad,"Actualización de seguridad requerida. Inicia sesión para continuar: http://security.fake/login Por favor, revisa el mensaje.",phishing
+Gana dinero,Gana dinero desde casa fácilmente. Solo necesitas registrarte ahora. Este mensaje es confidencial.,spam
+Recordatorio de seguridad - Notificación,Recordatorio: cambia tu contraseña regularmente. Usa el enlace seguro del portal. Gracias por tu atención.,suspicious
+Soporte técnico - Notificación,"Tu computadora tiene un virus. Llama a este número o descarga el software: http://tech.scam/fix Por favor, revisa el mensaje.",phishing
+Oferta limitada - Notificación,"Últimas unidades con descuento. No te pierdas esta oportunidad única. Por favor, revisa el mensaje.",spam
+Suscripción - Notificación,Suscríbete a nuestra newsletter y recibe un 10% de descuento en tu primera compra. Contacta al equipo si tienes dudas.,spam
+Gana dinero,Gana dinero desde casa fácilmente. Solo necesitas registrarte ahora. Este aviso es automático.,spam
+Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Este aviso es automático.,spam
+Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Este mensaje es confidencial.,suspicious
+Notificación de sistema,El sistema detectó múltiples intentos de acceso. Revisa la actividad reciente. No respondas a este correo.,suspicious
+Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. No respondas a este correo.,spam
+Publicidad semanal - Notificación,"Conoce nuestras novedades y promociones de esta semana. Atentamente, el equipo de soporte.",spam
+Descuento exclusivo,Descuento del 50% solo por hoy. Compra ahora y ahorra. Este mensaje es confidencial.,spam
+Factura pendiente - Notificación,Tienes una factura pendiente. Descarga el adjunto y paga inmediatamente. Gracias por tu atención.,phishing
+Notificación de sistema,El sistema detectó múltiples intentos de acceso. Revisa la actividad reciente. Gracias por tu atención.,suspicious
+Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Este mensaje es confidencial.,spam
+Entrega de proyecto - Notificación,He terminado el proyecto y lo he subido al repositorio. Por favor revisa cuando puedas. Saludos cordiales.,safe
+Oferta limitada - Notificación,Últimas unidades con descuento. No te pierdas esta oportunidad única. Referencia interna: caso 54.,spam
+Notificación importante - Notificación,"Se requiere una revisión de seguridad. No compartas información sensible por correo. Atentamente, el equipo de soporte.",suspicious
+Información general,El nuevo manual de procedimientos ya está disponible en la intranet. Gracias por tu atención.,safe
+Actividad sospechosa,Se detectó actividad sospechosa en tu cuenta. Verifica tu información ahora: http://fake.bank/verify Referencia interna: caso 104.,phishing
+Cierre de cuenta,"Tu cuenta será cerrada en 48 horas. Confirma tus datos para evitarlo: http://close.fake/confirm Atentamente, el equipo de soporte.",phishing
 Actividad inusual - Notificación,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Referencia interna: caso 24.,suspicious
-Cuenta suspendida - Notificación,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Este aviso es automático.,phishing
-Ganaste un premio - Notificación,Participa y recibe regalos gratis. Oferta para nuevos clientes. Contacta al equipo si tienes dudas.,spam
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Este aviso es automático.,safe
+Actualización de seguridad - Notificación,Actualización de seguridad requerida. Inicia sesión para continuar: http://security.fake/login Este aviso es automático.,phishing
+Suscripción - Notificación,Suscríbete a nuestra newsletter y recibe un 10% de descuento en tu primera compra. Contacta al equipo si tienes dudas.,spam
+Confirmación de asistencia,Confirmo mi asistencia al evento del viernes. Nos vemos allí. Este aviso es automático.,safe
 Alerta de seguridad - Notificación,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Referencia interna: caso 114.,phishing
 Actividad inusual - Notificación,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Este aviso es automático.,suspicious
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Referencia interna: caso 4.,safe
-Confirmación de cita,"La cita quedó programada para el próximo martes. Gracias por confirmar. Por favor, revisa el mensaje.",safe
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Contacta al equipo si tienes dudas.,safe
-Cuenta suspendida - Notificación,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Este aviso es automático.,phishing
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Gracias por tu atención.,spam
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Contacta al equipo si tienes dudas.,suspicious
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Gracias por tu atención.,suspicious
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Este aviso es automático.,spam
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Este aviso es automático.,safe
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Gracias por tu atención.,suspicious
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Este aviso es automático.,suspicious
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Contacta al equipo si tienes dudas.,spam
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Este aviso es automático.,phishing
-Ganaste un premio,"Participa y recibe regalos gratis. Oferta para nuevos clientes. Por favor, revisa el mensaje.",spam
-Informe mensual - Notificación,El informe está disponible en la carpeta compartida del equipo. Contacta al equipo si tienes dudas.,safe
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Gracias por tu atención.,safe
-Promoción de temporada - Notificación,"Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Por favor, revisa el mensaje.",spam
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Referencia interna: caso 89.,spam
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Este aviso es automático.,suspicious
-Verificación urgente,"Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Por favor, revisa el mensaje.",phishing
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Este aviso es automático.,safe
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Contacta al equipo si tienes dudas.,spam
-Promoción de temporada - Notificación,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Gracias por tu atención.,spam
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Contacta al equipo si tienes dudas.,phishing
-Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Gracias por tu atención.,suspicious
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Gracias por tu atención.,safe
-Aviso de documento - Notificación,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Gracias por tu atención.,suspicious
-Oferta especial,"Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Por favor, revisa el mensaje.",spam
-Aviso de documento - Notificación,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Gracias por tu atención.,suspicious
-Actividad inusual - Notificación,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Gracias por tu atención.,suspicious
+Almuerzo mañana,¿Vamos a almorzar mañana? Hay un lugar nuevo cerca de la oficina. Referencia interna: caso 4.,safe
+Saludo casual,"Hola, ¿cómo estás? Espero que tengas un buen día. Saludos cordiales.",safe
+Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Este mensaje es confidencial.,safe
+Actividad sospechosa - Notificación,Se detectó actividad sospechosa en tu cuenta. Verifica tu información ahora: http://fake.bank/verify Este aviso es automático.,phishing
+Regalo gratis,Te has ganado un regalo gratis. Solo haz clic aquí para reclamarlo. Gracias por tu atención.,spam
+Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Este mensaje es confidencial.,suspicious
+Solicitud de aprobación,Se requiere tu aprobación para el documento adjunto. Revisa y aprueba. Quedo a la espera de tu respuesta.,suspicious
+Cupones,"Tienes cupones de descuento esperando. Canjéalos antes de que expiren. Atentamente, el equipo de soporte.",spam
+Consulta interna,Tengo una duda sobre el proceso nuevo. ¿Podrías ayudarme cuando tengas un momento? Este aviso es automático.,safe
+Notificación de sistema,El sistema detectó múltiples intentos de acceso. Revisa la actividad reciente. Gracias por tu atención.,suspicious
+Actualización de perfil,Tu perfil necesita ser actualizado. Accede al portal para completar la información. Este aviso es automático.,suspicious
+Cupones,Tienes cupones de descuento esperando. Canjéalos antes de que expiren. Contacta al equipo si tienes dudas.,spam
+Actualización de seguridad,Actualización de seguridad requerida. Inicia sesión para continuar: http://security.fake/login Este aviso es automático.,phishing
+Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Saludos cordiales.,spam
+Saludo casual - Notificación,"Hola, ¿cómo estás? Espero que tengas un buen día. Este mensaje es confidencial.",safe
+Confirmación de asistencia,Confirmo mi asistencia al evento del viernes. Nos vemos allí. Quedo a la espera de tu respuesta.,safe
+Oferta limitada - Notificación,"Últimas unidades con descuento. No te pierdas esta oportunidad única. Por favor, revisa el mensaje.",spam
+Regalo gratis,Te has ganado un regalo gratis. Solo haz clic aquí para reclamarlo. No respondas a este correo.,spam
+Verificación de correo,"Por favor verifica tu dirección de correo haciendo clic en el siguiente enlace. Atentamente, el equipo de soporte.",suspicious
+Premio falso,¡Felicidades! Has ganado un iPhone. Reclama tu premio aquí: http://prize.fake/claim Saludos cordiales.,phishing
+Recordatorio suave,"Solo un recordatorio: la entrega es el viernes. Avísame si necesitas más tiempo. Atentamente, el equipo de soporte.",safe
+Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Este mensaje es confidencial.,spam
+Oferta limitada - Notificación,Últimas unidades con descuento. No te pierdas esta oportunidad única. Quedo a la espera de tu respuesta.,spam
+Cierre de cuenta,Tu cuenta será cerrada en 48 horas. Confirma tus datos para evitarlo: http://close.fake/confirm Contacta al equipo si tienes dudas.,phishing
+Encuesta interna,Por favor completa esta encuesta interna. El enlace expira en 24 horas. Gracias por tu atención.,suspicious
+Invitación a café,¿Te apetece un café después de la reunión? Tengo algo que contarte. Quedo a la espera de tu respuesta.,safe
+Nuevo acceso - Notificación,"Se ha iniciado sesión desde un nuevo dispositivo. Si no fuiste tú, contacta a soporte. Quedo a la espera de tu respuesta.",suspicious
+Descuento exclusivo,"Descuento del 50% solo por hoy. Compra ahora y ahorra. Por favor, revisa el mensaje.",spam
+Nuevo acceso - Notificación,"Se ha iniciado sesión desde un nuevo dispositivo. Si no fuiste tú, contacta a soporte. Quedo a la espera de tu respuesta.",suspicious
+Actividad inusual - Notificación,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Quedo a la espera de tu respuesta.,suspicious
 Informe mensual,El informe está disponible en la carpeta compartida del equipo. Referencia interna: caso 154.,safe
-Ganaste un premio - Notificación,Participa y recibe regalos gratis. Oferta para nuevos clientes. Gracias por tu atención.,spam
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Referencia interna: caso 64.,safe
+Suscripción - Notificación,Suscríbete a nuestra newsletter y recibe un 10% de descuento en tu primera compra. Gracias por tu atención.,spam
+Entrega de proyecto,He terminado el proyecto y lo he subido al repositorio. Por favor revisa cuando puedas. Referencia interna: caso 64.,safe
 Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Contacta al equipo si tienes dudas.,phishing
-Reunión de equipo - Notificación,"Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Por favor, revisa el mensaje.",safe
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Contacta al equipo si tienes dudas.,spam
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Contacta al equipo si tienes dudas.,safe
-Confirmación de cita - Notificación,La cita quedó programada para el próximo martes. Gracias por confirmar. Este aviso es automático.,safe
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Contacta al equipo si tienes dudas.,safe
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Gracias por tu atención.,safe
-Publicidad semanal - Notificación,"Conoce nuestras novedades y promociones de esta semana. Por favor, revisa el mensaje.",spam
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Referencia interna: caso 79.,phishing
+Documento solicitado - Notificación,"Te envío el documento solicitado para que puedas revisarlo con calma. Por favor, revisa el mensaje.",safe
+Regalo gratis,Te has ganado un regalo gratis. Solo haz clic aquí para reclamarlo. Contacta al equipo si tienes dudas.,spam
+Entrega de proyecto,He terminado el proyecto y lo he subido al repositorio. Por favor revisa cuando puedas. Contacta al equipo si tienes dudas.,safe
+Reunión de equipo - Notificación,"Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Atentamente, el equipo de soporte.",safe
+Consulta interna,Tengo una duda sobre el proceso nuevo. ¿Podrías ayudarme cuando tengas un momento? Este mensaje es confidencial.,safe
+Reunión de trabajo,La reunión de trabajo será a las 10 de la mañana en la sala de conferencias. Gracias por tu atención.,safe
+Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. Saludos cordiales.,spam
+Factura pendiente,Tienes una factura pendiente. Descarga el adjunto y paga inmediatamente. No respondas a este correo.,phishing
 Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. Contacta al equipo si tienes dudas.,spam
-Aviso de documento - Notificación,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Referencia interna: caso 114.,suspicious
+Nuevo acceso - Notificación,"Se ha iniciado sesión desde un nuevo dispositivo. Si no fuiste tú, contacta a soporte. Referencia interna: caso 114.",suspicious
 Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Este aviso es automático.,safe
 Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. Contacta al equipo si tienes dudas.,suspicious
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Gracias por tu atención.,suspicious
+Notificación de sistema,El sistema detectó múltiples intentos de acceso. Revisa la actividad reciente. Gracias por tu atención.,suspicious
 Actividad inusual - Notificación,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Este aviso es automático.,suspicious
-Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. Este aviso es automático.,suspicious
-Reunión de equipo - Notificación,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Este aviso es automático.,safe
+Notificación importante - Notificación,"Se requiere una revisión de seguridad. No compartas información sensible por correo. Atentamente, el equipo de soporte.",suspicious
+Recordatorio suave - Notificación,Solo un recordatorio: la entrega es el viernes. Avísame si necesitas más tiempo. Este aviso es automático.,safe
 Cuenta suspendida - Notificación,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Referencia interna: caso 84.,phishing
 Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Referencia interna: caso 144.,spam
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Este aviso es automático.,suspicious
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Referencia interna: caso 79.,suspicious
-Verificación urgente - Notificación,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Referencia interna: caso 69.,phishing
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Contacta al equipo si tienes dudas.,safe
-Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Gracias por tu atención.,spam
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Gracias por tu atención.,spam
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Este aviso es automático.,phishing
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Contacta al equipo si tienes dudas.,spam
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Gracias por tu atención.,spam
-Cuenta suspendida - Notificación,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Referencia interna: caso 24.,phishing
+Verificación de correo,"Por favor verifica tu dirección de correo haciendo clic en el siguiente enlace. Atentamente, el equipo de soporte.",suspicious
+Verificación de correo,Por favor verifica tu dirección de correo haciendo clic en el siguiente enlace. No respondas a este correo.,suspicious
+Cierre de cuenta - Notificación,Tu cuenta será cerrada en 48 horas. Confirma tus datos para evitarlo: http://close.fake/confirm No respondas a este correo.,phishing
+Planificación,"Para la semana que viene, necesitamos organizar el calendario del equipo. Este mensaje es confidencial.",safe
+Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Quedo a la espera de tu respuesta.,spam
+Promoción especial,Oferta especial para ti. Descuento en todos los productos hasta agotar existencias. Gracias por tu atención.,spam
+Verificación de identidad,"Para proteger tu cuenta, necesitamos verificar tu identidad. Ingresa tus datos en el enlace. Atentamente, el equipo de soporte.",phishing
+Liquidación,Liquidación total: todo al 70% de descuento. Solo esta semana. Este mensaje es confidencial.,spam
+Descuento exclusivo,Descuento del 50% solo por hoy. Compra ahora y ahorra. Quedo a la espera de tu respuesta.,spam
+Soporte técnico - Notificación,Tu computadora tiene un virus. Llama a este número o descarga el software: http://tech.scam/fix Referencia interna: caso 24.,phishing
 Aviso de documento,"Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Por favor, revisa el mensaje.",suspicious
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Gracias por tu atención.,spam
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Referencia interna: caso 19.,safe
+Liquidación,Liquidación total: todo al 70% de descuento. Solo esta semana. Quedo a la espera de tu respuesta.,spam
+Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. No respondas a este correo.,safe
 Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Contacta al equipo si tienes dudas.,spam
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Referencia interna: caso 154.,spam
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Referencia interna: caso 19.,spam
-Publicidad semanal - Notificación,"Conoce nuestras novedades y promociones de esta semana. Por favor, revisa el mensaje.",spam
+Liquidación,Liquidación total: todo al 70% de descuento. Solo esta semana. Referencia interna: caso 154.,spam
+Promoción especial,Oferta especial para ti. Descuento en todos los productos hasta agotar existencias. No respondas a este correo.,spam
+Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. Saludos cordiales.,spam
 Actividad inusual - Notificación,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Referencia interna: caso 84.,suspicious
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Contacta al equipo si tienes dudas.,phishing
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Gracias por tu atención.,phishing
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Contacta al equipo si tienes dudas.,safe
-Aviso de documento - Notificación,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Contacta al equipo si tienes dudas.,suspicious
-Reunión de equipo - Notificación,"Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Por favor, revisa el mensaje.",safe
-Verificación urgente - Notificación,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Referencia interna: caso 9.,phishing
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Referencia interna: caso 29.,safe
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Referencia interna: caso 149.,spam
-Último aviso,"La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Por favor, revisa el mensaje.",phishing
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Gracias por tu atención.,spam
-Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Referencia interna: caso 49.,suspicious
-Último aviso - Notificación,"La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Por favor, revisa el mensaje.",phishing
-Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Contacta al equipo si tienes dudas.,suspicious
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Gracias por tu atención.,safe
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Contacta al equipo si tienes dudas.,safe
-Cuenta suspendida - Notificación,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Este aviso es automático.,phishing
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Gracias por tu atención.,spam
-Aviso de documento - Notificación,"Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Por favor, revisa el mensaje.",suspicious
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Este aviso es automático.,safe
-Solicitud de actualización,"Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Por favor, revisa el mensaje.",suspicious
-Confirmación de cita - Notificación,La cita quedó programada para el próximo martes. Gracias por confirmar. Gracias por tu atención.,safe
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Gracias por tu atención.,suspicious
-Cuenta suspendida - Notificación,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Referencia interna: caso 144.,phishing
-Alerta de seguridad - Notificación,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Gracias por tu atención.,phishing
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Este aviso es automático.,phishing
-Notificación importante,"Se requiere una revisión de seguridad. No compartas información sensible por correo. Por favor, revisa el mensaje.",suspicious
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Referencia interna: caso 19.,suspicious
-Informe mensual - Notificación,"El informe está disponible en la carpeta compartida del equipo. Por favor, revisa el mensaje.",safe
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Referencia interna: caso 134.,phishing
-Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Gracias por tu atención.,suspicious
-Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. Contacta al equipo si tienes dudas.,spam
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Referencia interna: caso 49.,safe
-Documento solicitado - Notificación,"Te envío el documento solicitado para que puedas revisarlo con calma. Por favor, revisa el mensaje.",safe
-Documento solicitado - Notificación,Te envío el documento solicitado para que puedas revisarlo con calma. Gracias por tu atención.,safe
-Último aviso - Notificación,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Referencia interna: caso 159.,phishing
-Notificación importante - Notificación,"Se requiere una revisión de seguridad. No compartas información sensible por correo. Por favor, revisa el mensaje.",suspicious
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Contacta al equipo si tienes dudas.,suspicious
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Contacta al equipo si tienes dudas.,spam
-Informe mensual - Notificación,"El informe está disponible en la carpeta compartida del equipo. Por favor, revisa el mensaje.",safe
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Gracias por tu atención.,spam
+Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Este mensaje es confidencial.,phishing
+Restablecer contraseña,Hemos detectado un intento de acceso sospechoso. Restablece tu contraseña aquí: http://phish.site/reset Quedo a la espera de tu respuesta.,phishing
+Reunión de trabajo,La reunión de trabajo será a las 10 de la mañana en la sala de conferencias. Este mensaje es confidencial.,safe
+Nuevo acceso - Notificación,"Se ha iniciado sesión desde un nuevo dispositivo. Si no fuiste tú, contacta a soporte. Este mensaje es confidencial.",suspicious
+Reunión de trabajo - Notificación,"La reunión de trabajo será a las 10 de la mañana en la sala de conferencias. Por favor, revisa el mensaje.",safe
+Factura pendiente - Notificación,Tienes una factura pendiente. Descarga el adjunto y paga inmediatamente. No respondas a este correo.,phishing
+Actualización de estado,El estado del ticket cambió a completado. Gracias por tu ayuda. No respondas a este correo.,safe
+Regalo gratis,Te has ganado un regalo gratis. Solo haz clic aquí para reclamarlo. No respondas a este correo.,spam
+Cierre de cuenta,Tu cuenta será cerrada en 48 horas. Confirma tus datos para evitarlo: http://close.fake/confirm Saludos cordiales.,phishing
+Promoción especial,Oferta especial para ti. Descuento en todos los productos hasta agotar existencias. Gracias por tu atención.,spam
+Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. No respondas a este correo.,suspicious
+Factura pendiente - Notificación,Tienes una factura pendiente. Descarga el adjunto y paga inmediatamente. Saludos cordiales.,phishing
+Encuesta interna,Por favor completa esta encuesta interna. El enlace expira en 24 horas. Contacta al equipo si tienes dudas.,suspicious
+Coordinación,¿Qué día te viene bien para la videollamada? Yo estoy libre el miércoles por la tarde. Gracias por tu atención.,safe
+Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Contacta al equipo si tienes dudas.,safe
 Alerta de seguridad - Notificación,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Este aviso es automático.,phishing
-Promoción de temporada,"Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Por favor, revisa el mensaje.",spam
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Referencia interna: caso 124.,spam
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Contacta al equipo si tienes dudas.,safe
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Contacta al equipo si tienes dudas.,suspicious
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Gracias por tu atención.,safe
-Informe mensual,"El informe está disponible en la carpeta compartida del equipo. Por favor, revisa el mensaje.",safe
+Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Gracias por tu atención.,spam
+Nuevo acceso - Notificación,"Se ha iniciado sesión desde un nuevo dispositivo. Si no fuiste tú, contacta a soporte. Por favor, revisa el mensaje.",suspicious
+Agradecimiento,Muchas gracias por tu ayuda con el informe. Ha quedado muy bien. Este aviso es automático.,safe
+Encuesta interna,Por favor completa esta encuesta interna. El enlace expira en 24 horas. Saludos cordiales.,suspicious
+Confirmación de asistencia - Notificación,Confirmo mi asistencia al evento del viernes. Nos vemos allí. Gracias por tu atención.,safe
+Cambio de política,Se han actualizado nuestros términos de servicio. Revisa los cambios en el enlace adjunto. Quedo a la espera de tu respuesta.,suspicious
+Restablecer contraseña - Notificación,Hemos detectado un intento de acceso sospechoso. Restablece tu contraseña aquí: http://phish.site/reset Referencia interna: caso 144.,phishing
+Actividad sospechosa - Notificación,Se detectó actividad sospechosa en tu cuenta. Verifica tu información ahora: http://fake.bank/verify Quedo a la espera de tu respuesta.,phishing
+Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Este aviso es automático.,phishing
+Notificación de sistema,El sistema detectó múltiples intentos de acceso. Revisa la actividad reciente. Saludos cordiales.,suspicious
+Verificación de correo,Por favor verifica tu dirección de correo haciendo clic en el siguiente enlace. No respondas a este correo.,suspicious
+Invitación a café - Notificación,"¿Te apetece un café después de la reunión? Tengo algo que contarte. Por favor, revisa el mensaje.",safe
+Entrega fallida,No pudimos entregar tu paquete. Confirma tu dirección en el enlace: http://delivery.scam/confirm Referencia interna: caso 134.,phishing
+Encuesta interna,Por favor completa esta encuesta interna. El enlace expira en 24 horas. Gracias por tu atención.,suspicious
+Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. Contacta al equipo si tienes dudas.,spam
+Invitación a café,¿Te apetece un café después de la reunión? Tengo algo que contarte. No respondas a este correo.,safe
+Informe mensual - Notificación,El informe está disponible en la carpeta compartida del equipo. Saludos cordiales.,safe
+Agradecimiento - Notificación,Muchas gracias por tu ayuda con el informe. Ha quedado muy bien. Gracias por tu atención.,safe
+Verificación de identidad - Notificación,"Para proteger tu cuenta, necesitamos verificar tu identidad. Ingresa tus datos en el enlace. No respondas a este correo.",phishing
+Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. Saludos cordiales.,suspicious
+Notificación de sistema,El sistema detectó múltiples intentos de acceso. Revisa la actividad reciente. Contacta al equipo si tienes dudas.,suspicious
+Gana dinero,Gana dinero desde casa fácilmente. Solo necesitas registrarte ahora. Este mensaje es confidencial.,spam
+Coordinación - Notificación,"¿Qué día te viene bien para la videollamada? Yo estoy libre el miércoles por la tarde. Por favor, revisa el mensaje.",safe
+Cupones,Tienes cupones de descuento esperando. Canjéalos antes de que expiren. Gracias por tu atención.,spam
+Cuenta suspendida - Notificación,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Este aviso es automático.,phishing
+Liquidación,"Liquidación total: todo al 70% de descuento. Solo esta semana. Por favor, revisa el mensaje.",spam
+Descuento exclusivo,Descuento del 50% solo por hoy. Compra ahora y ahorra. Referencia interna: caso 124.,spam
+Actualización de estado,El estado del ticket cambió a completado. Gracias por tu ayuda. Contacta al equipo si tienes dudas.,safe
+Cambio de política,Se han actualizado nuestros términos de servicio. Revisa los cambios en el enlace adjunto. Este mensaje es confidencial.,suspicious
+Información general,El nuevo manual de procedimientos ya está disponible en la intranet. Quedo a la espera de tu respuesta.,safe
+Compartir archivo,"Te comparto el archivo con los datos actualizados. Está en la carpeta compartida. Por favor, revisa el mensaje.",safe
 Actividad inusual - Notificación,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Este aviso es automático.,suspicious
 Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Contacta al equipo si tienes dudas.,spam
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Este aviso es automático.,spam
+Promoción especial,"Oferta especial para ti. Descuento en todos los productos hasta agotar existencias. Atentamente, el equipo de soporte.",spam
 Alerta de seguridad - Notificación,"Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Por favor, revisa el mensaje.",phishing
-Reunión de equipo,"Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Por favor, revisa el mensaje.",safe
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Este aviso es automático.,phishing
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Contacta al equipo si tienes dudas.,suspicious
-Confirmación de cita - Notificación,La cita quedó programada para el próximo martes. Gracias por confirmar. Contacta al equipo si tienes dudas.,safe
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Contacta al equipo si tienes dudas.,phishing
+Almuerzo mañana,"¿Vamos a almorzar mañana? Hay un lugar nuevo cerca de la oficina. Por favor, revisa el mensaje.",safe
+Verificación urgente,"Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Atentamente, el equipo de soporte.",phishing
+Solicitud de aprobación,Se requiere tu aprobación para el documento adjunto. Revisa y aprueba. Este mensaje es confidencial.,suspicious
+Coordinación - Notificación,¿Qué día te viene bien para la videollamada? Yo estoy libre el miércoles por la tarde. Contacta al equipo si tienes dudas.,safe
+Factura pendiente,Tienes una factura pendiente. Descarga el adjunto y paga inmediatamente. Contacta al equipo si tienes dudas.,phishing
 Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. Contacta al equipo si tienes dudas.,suspicious
-Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Contacta al equipo si tienes dudas.,spam
-Ganaste un premio - Notificación,Participa y recibe regalos gratis. Oferta para nuevos clientes. Referencia interna: caso 9.,spam
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Este aviso es automático.,phishing
+Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Este mensaje es confidencial.,spam
+Suscripción - Notificación,Suscríbete a nuestra newsletter y recibe un 10% de descuento en tu primera compra. No respondas a este correo.,spam
+Problema de pago,"Tu pago no se pudo procesar. Actualiza tus datos bancarios en: http://payment.fake/update Atentamente, el equipo de soporte.",phishing
 Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Este aviso es automático.,spam
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Este aviso es automático.,safe
+Consulta interna,"Tengo una duda sobre el proceso nuevo. ¿Podrías ayudarme cuando tengas un momento? Atentamente, el equipo de soporte.",safe
 Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Este aviso es automático.,suspicious
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Contacta al equipo si tienes dudas.,safe
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Referencia interna: caso 109.,safe
-Reunión de equipo - Notificación,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Contacta al equipo si tienes dudas.,safe
-Reunión de equipo,"Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Por favor, revisa el mensaje.",safe
-Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Contacta al equipo si tienes dudas.,spam
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Referencia interna: caso 109.,spam
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Referencia interna: caso 59.,suspicious
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Este aviso es automático.,spam
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Gracias por tu atención.,spam
-Actividad inusual,"Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Por favor, revisa el mensaje.",suspicious
-Verificación urgente - Notificación,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Este aviso es automático.,phishing
-Informe mensual - Notificación,"El informe está disponible en la carpeta compartida del equipo. Por favor, revisa el mensaje.",safe
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Referencia interna: caso 79.,spam
-Documento solicitado - Notificación,Te envío el documento solicitado para que puedas revisarlo con calma. Este aviso es automático.,safe
-Aviso de documento,"Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Por favor, revisa el mensaje.",suspicious
+Almuerzo mañana,¿Vamos a almorzar mañana? Hay un lugar nuevo cerca de la oficina. Este mensaje es confidencial.,safe
+Planificación,"Para la semana que viene, necesitamos organizar el calendario del equipo. No respondas a este correo.",safe
+Actualización de estado - Notificación,El estado del ticket cambió a completado. Gracias por tu ayuda. Este mensaje es confidencial.,safe
+Entrega de proyecto,"He terminado el proyecto y lo he subido al repositorio. Por favor revisa cuando puedas. Por favor, revisa el mensaje.",safe
+Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Este mensaje es confidencial.,spam
+Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. No respondas a este correo.,spam
+Notificación de sistema,El sistema detectó múltiples intentos de acceso. Revisa la actividad reciente. No respondas a este correo.,suspicious
+Promoción especial,"Oferta especial para ti. Descuento en todos los productos hasta agotar existencias. Atentamente, el equipo de soporte.",spam
+Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Quedo a la espera de tu respuesta.,spam
+Cambio de política,"Se han actualizado nuestros términos de servicio. Revisa los cambios en el enlace adjunto. Por favor, revisa el mensaje.",suspicious
+Verificación de identidad - Notificación,"Para proteger tu cuenta, necesitamos verificar tu identidad. Ingresa tus datos en el enlace. Atentamente, el equipo de soporte.",phishing
+Planificación - Notificación,"Para la semana que viene, necesitamos organizar el calendario del equipo. Por favor, revisa el mensaje.",safe
+Promoción especial,Oferta especial para ti. Descuento en todos los productos hasta agotar existencias. No respondas a este correo.,spam
+Planificación - Notificación,"Para la semana que viene, necesitamos organizar el calendario del equipo. Atentamente, el equipo de soporte.",safe
+Solicitud de aprobación,"Se requiere tu aprobación para el documento adjunto. Revisa y aprueba. Por favor, revisa el mensaje.",suspicious
 Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. Gracias por tu atención.,suspicious
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Este aviso es automático.,spam
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Referencia interna: caso 134.,safe
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Referencia interna: caso 89.,safe
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Gracias por tu atención.,spam
-Alerta de seguridad,"Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Por favor, revisa el mensaje.",phishing
-Verificación urgente,"Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Por favor, revisa el mensaje.",phishing
-Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Gracias por tu atención.,spam
-Reunión de equipo,"Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Por favor, revisa el mensaje.",safe
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Este aviso es automático.,spam
-Actividad inusual - Notificación,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Gracias por tu atención.,suspicious
-Ganaste un premio - Notificación,Participa y recibe regalos gratis. Oferta para nuevos clientes. Este aviso es automático.,spam
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Referencia interna: caso 139.,safe
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Contacta al equipo si tienes dudas.,phishing
-Documento solicitado,"Te envío el documento solicitado para que puedas revisarlo con calma. Por favor, revisa el mensaje.",safe
-Alerta de seguridad - Notificación,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Contacta al equipo si tienes dudas.,phishing
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Contacta al equipo si tienes dudas.,suspicious
+Regalo gratis,"Te has ganado un regalo gratis. Solo haz clic aquí para reclamarlo. Atentamente, el equipo de soporte.",spam
+Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Referencia interna: caso 134.,safe
+Agradecimiento,Muchas gracias por tu ayuda con el informe. Ha quedado muy bien. No respondas a este correo.,safe
+Descuento exclusivo,Descuento del 50% solo por hoy. Compra ahora y ahorra. Quedo a la espera de tu respuesta.,spam
+Cuenta suspendida,"Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Por favor, revisa el mensaje.",phishing
+Verificación de identidad,"Para proteger tu cuenta, necesitamos verificar tu identidad. Ingresa tus datos en el enlace. Saludos cordiales.",phishing
+Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Quedo a la espera de tu respuesta.,spam
 Informe mensual,"El informe está disponible en la carpeta compartida del equipo. Por favor, revisa el mensaje.",safe
-Aviso de documento - Notificación,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Este aviso es automático.,suspicious
-Documento solicitado - Notificación,Te envío el documento solicitado para que puedas revisarlo con calma. Gracias por tu atención.,safe
+Descuento exclusivo,Descuento del 50% solo por hoy. Compra ahora y ahorra. Este aviso es automático.,spam
+Actividad inusual - Notificación,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Quedo a la espera de tu respuesta.,suspicious
+Suscripción - Notificación,"Suscríbete a nuestra newsletter y recibe un 10% de descuento en tu primera compra. Atentamente, el equipo de soporte.",spam
+Reunión de trabajo,La reunión de trabajo será a las 10 de la mañana en la sala de conferencias. No respondas a este correo.,safe
+Problema de pago,Tu pago no se pudo procesar. Actualiza tus datos bancarios en: http://payment.fake/update Contacta al equipo si tienes dudas.,phishing
+Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Saludos cordiales.,safe
+Restablecer contraseña - Notificación,Hemos detectado un intento de acceso sospechoso. Restablece tu contraseña aquí: http://phish.site/reset Este mensaje es confidencial.,phishing
+Notificación de sistema,El sistema detectó múltiples intentos de acceso. Revisa la actividad reciente. Contacta al equipo si tienes dudas.,suspicious
+Agradecimiento,"Muchas gracias por tu ayuda con el informe. Ha quedado muy bien. Por favor, revisa el mensaje.",safe
+Nuevo acceso - Notificación,"Se ha iniciado sesión desde un nuevo dispositivo. Si no fuiste tú, contacta a soporte. Este aviso es automático.",suspicious
+Felicitación - Notificación,¡Enhorabuena por el logro! Te lo mereces. Gracias por tu atención.,safe
 Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. Gracias por tu atención.,spam
 Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Gracias por tu atención.,suspicious
-Informe mensual - Notificación,El informe está disponible en la carpeta compartida del equipo. Gracias por tu atención.,safe
-Informe mensual,"El informe está disponible en la carpeta compartida del equipo. Por favor, revisa el mensaje.",safe
-Último aviso - Notificación,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Referencia interna: caso 99.,phishing
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Referencia interna: caso 44.,phishing
-Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. Este aviso es automático.,spam
-Reunión de equipo - Notificación,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Gracias por tu atención.,safe
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Contacta al equipo si tienes dudas.,phishing
-Alerta de seguridad - Notificación,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Gracias por tu atención.,phishing
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Gracias por tu atención.,spam
-Reunión de equipo - Notificación,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Referencia interna: caso 24.,safe
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Contacta al equipo si tienes dudas.,spam
-Último aviso - Notificación,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Gracias por tu atención.,phishing
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Contacta al equipo si tienes dudas.,safe
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Contacta al equipo si tienes dudas.,safe
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Gracias por tu atención.,phishing
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Este aviso es automático.,phishing
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Este aviso es automático.,safe
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Referencia interna: caso 64.,suspicious
+Consulta interna - Notificación,Tengo una duda sobre el proceso nuevo. ¿Podrías ayudarme cuando tengas un momento? Quedo a la espera de tu respuesta.,safe
+Actualización de estado,"El estado del ticket cambió a completado. Gracias por tu ayuda. Por favor, revisa el mensaje.",safe
+Verificación urgente - Notificación,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. No respondas a este correo.,phishing
+Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Referencia interna: caso 44.,phishing
+Publicidad semanal - Notificación,"Conoce nuestras novedades y promociones de esta semana. Atentamente, el equipo de soporte.",spam
+Confirmación de cita - Notificación,La cita quedó programada para el próximo martes. Gracias por confirmar. Quedo a la espera de tu respuesta.,safe
+Entrega fallida,No pudimos entregar tu paquete. Confirma tu dirección en el enlace: http://delivery.scam/confirm Este mensaje es confidencial.,phishing
+Soporte técnico - Notificación,Tu computadora tiene un virus. Llama a este número o descarga el software: http://tech.scam/fix Quedo a la espera de tu respuesta.,phishing
+Cupones,Tienes cupones de descuento esperando. Canjéalos antes de que expiren. Gracias por tu atención.,spam
+Saludo casual - Notificación,"Hola, ¿cómo estás? Espero que tengas un buen día. Referencia interna: caso 24.",safe
+Liquidación,Liquidación total: todo al 70% de descuento. Solo esta semana. Este mensaje es confidencial.,spam
+Cierre de cuenta - Notificación,Tu cuenta será cerrada en 48 horas. Confirma tus datos para evitarlo: http://close.fake/confirm Gracias por tu atención.,phishing
+Almuerzo mañana,¿Vamos a almorzar mañana? Hay un lugar nuevo cerca de la oficina. Contacta al equipo si tienes dudas.,safe
+Recordatorio suave,Solo un recordatorio: la entrega es el viernes. Avísame si necesitas más tiempo. Este mensaje es confidencial.,safe
+Premio falso,¡Felicidades! Has ganado un iPhone. Reclama tu premio aquí: http://prize.fake/claim Gracias por tu atención.,phishing
+Premio falso,"¡Felicidades! Has ganado un iPhone. Reclama tu premio aquí: http://prize.fake/claim Atentamente, el equipo de soporte.",phishing
+Coordinación,"¿Qué día te viene bien para la videollamada? Yo estoy libre el miércoles por la tarde. Atentamente, el equipo de soporte.",safe
+Cambio de política,Se han actualizado nuestros términos de servicio. Revisa los cambios en el enlace adjunto. Referencia interna: caso 64.,suspicious
 Oferta especial - Notificación,"Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Por favor, revisa el mensaje.",spam
-Documento solicitado,"Te envío el documento solicitado para que puedas revisarlo con calma. Por favor, revisa el mensaje.",safe
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Contacta al equipo si tienes dudas.,phishing
-Último aviso - Notificación,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Este aviso es automático.,phishing
-Actividad inusual - Notificación,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Contacta al equipo si tienes dudas.,suspicious
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Contacta al equipo si tienes dudas.,phishing
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Gracias por tu atención.,suspicious
+Felicitación,¡Enhorabuena por el logro! Te lo mereces. Saludos cordiales.,safe
+Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Contacta al equipo si tienes dudas.,phishing
+Cierre de cuenta - Notificación,"Tu cuenta será cerrada en 48 horas. Confirma tus datos para evitarlo: http://close.fake/confirm Atentamente, el equipo de soporte.",phishing
+Actividad inusual - Notificación,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Este mensaje es confidencial.,suspicious
+Restablecer contraseña,Hemos detectado un intento de acceso sospechoso. Restablece tu contraseña aquí: http://phish.site/reset Este mensaje es confidencial.,phishing
+Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Quedo a la espera de tu respuesta.,suspicious
 Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Este aviso es automático.,spam
-Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. Referencia interna: caso 159.,spam
+Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. No respondas a este correo.,spam
 Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Este aviso es automático.,spam
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Gracias por tu atención.,suspicious
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Referencia interna: caso 139.,phishing
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Este aviso es automático.,spam
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Contacta al equipo si tienes dudas.,suspicious
-Documento solicitado - Notificación,Te envío el documento solicitado para que puedas revisarlo con calma. Este aviso es automático.,safe
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Este aviso es automático.,phishing
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Contacta al equipo si tienes dudas.,suspicious
+Verificación de correo,Por favor verifica tu dirección de correo haciendo clic en el siguiente enlace. Gracias por tu atención.,suspicious
+Cierre de cuenta,Tu cuenta será cerrada en 48 horas. Confirma tus datos para evitarlo: http://close.fake/confirm No respondas a este correo.,phishing
+Liquidación,Liquidación total: todo al 70% de descuento. Solo esta semana. Este aviso es automático.,spam
+Actualización de perfil,Tu perfil necesita ser actualizado. Accede al portal para completar la información. Este mensaje es confidencial.,suspicious
+Invitación a café - Notificación,"¿Te apetece un café después de la reunión? Tengo algo que contarte. Atentamente, el equipo de soporte.",safe
+Entrega fallida,No pudimos entregar tu paquete. Confirma tu dirección en el enlace: http://delivery.scam/confirm Este aviso es automático.,phishing
+Solicitud de aprobación,Se requiere tu aprobación para el documento adjunto. Revisa y aprueba. Este mensaje es confidencial.,suspicious
 Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Este aviso es automático.,spam
-Promoción de temporada - Notificación,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Contacta al equipo si tienes dudas.,spam
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Referencia interna: caso 94.,spam
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Este aviso es automático.,safe
-Promoción de temporada - Notificación,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Gracias por tu atención.,spam
-Promoción de temporada,"Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Por favor, revisa el mensaje.",spam
-Documento solicitado,"Te envío el documento solicitado para que puedas revisarlo con calma. Por favor, revisa el mensaje.",safe
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Referencia interna: caso 29.,phishing
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Este aviso es automático.,spam
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Contacta al equipo si tienes dudas.,spam
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Gracias por tu atención.,spam
-Verificación urgente,"Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Por favor, revisa el mensaje.",phishing
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Contacta al equipo si tienes dudas.,safe
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Referencia interna: caso 74.,phishing
-Oferta especial,"Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Por favor, revisa el mensaje.",spam
-Alerta de seguridad,"Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Por favor, revisa el mensaje.",phishing
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Este aviso es automático.,spam
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Gracias por tu atención.,phishing
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Gracias por tu atención.,safe
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Este aviso es automático.,safe
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Este aviso es automático.,suspicious
-Informe mensual - Notificación,El informe está disponible en la carpeta compartida del equipo. Referencia interna: caso 54.,safe
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Este aviso es automático.,safe
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Este aviso es automático.,spam
-Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Contacta al equipo si tienes dudas.,suspicious
+Oferta limitada - Notificación,Últimas unidades con descuento. No te pierdas esta oportunidad única. Este mensaje es confidencial.,spam
+Liquidación,Liquidación total: todo al 70% de descuento. Solo esta semana. Referencia interna: caso 94.,spam
+Saludo casual,"Hola, ¿cómo estás? Espero que tengas un buen día. Este aviso es automático.",safe
+Oferta limitada - Notificación,Últimas unidades con descuento. No te pierdas esta oportunidad única. Quedo a la espera de tu respuesta.,spam
+Liquidación,"Liquidación total: todo al 70% de descuento. Solo esta semana. Por favor, revisa el mensaje.",spam
+Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Saludos cordiales.,safe
+Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. No respondas a este correo.,phishing
+Promoción especial,"Oferta especial para ti. Descuento en todos los productos hasta agotar existencias. Atentamente, el equipo de soporte.",spam
+Cupones,Tienes cupones de descuento esperando. Canjéalos antes de que expiren. Contacta al equipo si tienes dudas.,spam
+Regalo gratis,Te has ganado un regalo gratis. Solo haz clic aquí para reclamarlo. Gracias por tu atención.,spam
+Cierre de cuenta,Tu cuenta será cerrada en 48 horas. Confirma tus datos para evitarlo: http://close.fake/confirm Saludos cordiales.,phishing
+Agradecimiento,Muchas gracias por tu ayuda con el informe. Ha quedado muy bien. Contacta al equipo si tienes dudas.,safe
+Restablecer contraseña,Hemos detectado un intento de acceso sospechoso. Restablece tu contraseña aquí: http://phish.site/reset Referencia interna: caso 74.,phishing
+Gana dinero,"Gana dinero desde casa fácilmente. Solo necesitas registrarte ahora. Por favor, revisa el mensaje.",spam
+Soporte técnico,"Tu computadora tiene un virus. Llama a este número o descarga el software: http://tech.scam/fix Por favor, revisa el mensaje.",phishing
+Regalo gratis,"Te has ganado un regalo gratis. Solo haz clic aquí para reclamarlo. Atentamente, el equipo de soporte.",spam
+Entrega fallida,No pudimos entregar tu paquete. Confirma tu dirección en el enlace: http://delivery.scam/confirm Quedo a la espera de tu respuesta.,phishing
+Entrega de proyecto,He terminado el proyecto y lo he subido al repositorio. Por favor revisa cuando puedas. Quedo a la espera de tu respuesta.,safe
+Información general,"El nuevo manual de procedimientos ya está disponible en la intranet. Atentamente, el equipo de soporte.",safe
+Solicitud de aprobación,Se requiere tu aprobación para el documento adjunto. Revisa y aprueba. Este aviso es automático.,suspicious
+Felicitación - Notificación,¡Enhorabuena por el logro! Te lo mereces. Referencia interna: caso 54.,safe
+Entrega de proyecto,"He terminado el proyecto y lo he subido al repositorio. Por favor revisa cuando puedas. Atentamente, el equipo de soporte.",safe
+Gana dinero,Gana dinero desde casa fácilmente. Solo necesitas registrarte ahora. Este aviso es automático.,spam
+Encuesta interna,Por favor completa esta encuesta interna. El enlace expira en 24 horas. Contacta al equipo si tienes dudas.,suspicious
 Verificación urgente - Notificación,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Gracias por tu atención.,phishing
 Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. Contacta al equipo si tienes dudas.,suspicious
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Gracias por tu atención.,safe
-Verificación urgente - Notificación,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Contacta al equipo si tienes dudas.,phishing
-Actividad inusual,"Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Por favor, revisa el mensaje.",suspicious
+Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Quedo a la espera de tu respuesta.,safe
+Factura pendiente - Notificación,Tienes una factura pendiente. Descarga el adjunto y paga inmediatamente. Contacta al equipo si tienes dudas.,phishing
+Cambio de política,"Se han actualizado nuestros términos de servicio. Revisa los cambios en el enlace adjunto. Por favor, revisa el mensaje.",suspicious
 Promoción de temporada,"Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Por favor, revisa el mensaje.",spam
-Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. Referencia interna: caso 99.,spam
-Reunión de equipo - Notificación,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Gracias por tu atención.,safe
-Oferta especial,"Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Por favor, revisa el mensaje.",spam
-Cuenta suspendida,"Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Por favor, revisa el mensaje.",phishing
-Verificación urgente - Notificación,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Gracias por tu atención.,phishing
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Referencia interna: caso 4.,suspicious
-Confirmación de cita - Notificación,La cita quedó programada para el próximo martes. Gracias por confirmar. Gracias por tu atención.,safe
-Solicitud de actualización - Notificación,"Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Por favor, revisa el mensaje.",suspicious
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Contacta al equipo si tienes dudas.,spam
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Contacta al equipo si tienes dudas.,safe
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Contacta al equipo si tienes dudas.,safe
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Contacta al equipo si tienes dudas.,spam
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Referencia interna: caso 34.,phishing
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Este aviso es automático.,suspicious
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Gracias por tu atención.,spam
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Este aviso es automático.,safe
+Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. No respondas a este correo.,spam
+Almuerzo mañana - Notificación,¿Vamos a almorzar mañana? Hay un lugar nuevo cerca de la oficina. Quedo a la espera de tu respuesta.,safe
+Gana dinero,"Gana dinero desde casa fácilmente. Solo necesitas registrarte ahora. Por favor, revisa el mensaje.",spam
+Soporte técnico,"Tu computadora tiene un virus. Llama a este número o descarga el software: http://tech.scam/fix Por favor, revisa el mensaje.",phishing
+Premio falso - Notificación,¡Felicidades! Has ganado un iPhone. Reclama tu premio aquí: http://prize.fake/claim Gracias por tu atención.,phishing
+Cambio de política,Se han actualizado nuestros términos de servicio. Revisa los cambios en el enlace adjunto. Referencia interna: caso 4.,suspicious
+Saludo casual - Notificación,"Hola, ¿cómo estás? Espero que tengas un buen día. Gracias por tu atención.",safe
+Recordatorio de seguridad - Notificación,Recordatorio: cambia tu contraseña regularmente. Usa el enlace seguro del portal. Saludos cordiales.,suspicious
+Regalo gratis,Te has ganado un regalo gratis. Solo haz clic aquí para reclamarlo. Contacta al equipo si tienes dudas.,spam
+Saludo casual,"Hola, ¿cómo estás? Espero que tengas un buen día. Contacta al equipo si tienes dudas.",safe
+Compartir archivo,Te comparto el archivo con los datos actualizados. Está en la carpeta compartida. Este mensaje es confidencial.,safe
+Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Este mensaje es confidencial.,spam
+Actividad sospechosa,Se detectó actividad sospechosa en tu cuenta. Verifica tu información ahora: http://fake.bank/verify Referencia interna: caso 34.,phishing
+Cambio de política,Se han actualizado nuestros términos de servicio. Revisa los cambios en el enlace adjunto. Este aviso es automático.,suspicious
+Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Quedo a la espera de tu respuesta.,spam
+Actualización de estado,"El estado del ticket cambió a completado. Gracias por tu ayuda. Atentamente, el equipo de soporte.",safe
 Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Contacta al equipo si tienes dudas.,suspicious
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Este aviso es automático.,spam
-Informe mensual - Notificación,El informe está disponible en la carpeta compartida del equipo. Referencia interna: caso 114.,safe
-Solicitud de actualización,"Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Por favor, revisa el mensaje.",suspicious
-Confirmación de cita - Notificación,La cita quedó programada para el próximo martes. Gracias por confirmar. Referencia interna: caso 69.,safe
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Contacta al equipo si tienes dudas.,suspicious
-Solicitud de actualización,"Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Por favor, revisa el mensaje.",suspicious
-Verificación urgente - Notificación,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Contacta al equipo si tienes dudas.,phishing
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Gracias por tu atención.,spam
-Cuenta suspendida - Notificación,"Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Por favor, revisa el mensaje.",phishing
-Aviso de documento - Notificación,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Gracias por tu atención.,suspicious
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Referencia interna: caso 154.,phishing
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Contacta al equipo si tienes dudas.,phishing
+Liquidación,Liquidación total: todo al 70% de descuento. Solo esta semana. Este aviso es automático.,spam
+Reunión de equipo - Notificación,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Referencia interna: caso 114.,safe
+Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Saludos cordiales.,suspicious
+Recordatorio suave - Notificación,Solo un recordatorio: la entrega es el viernes. Avísame si necesitas más tiempo. No respondas a este correo.,safe
+Notificación de sistema,El sistema detectó múltiples intentos de acceso. Revisa la actividad reciente. Contacta al equipo si tienes dudas.,suspicious
+Encuesta interna,Por favor completa esta encuesta interna. El enlace expira en 24 horas. Saludos cordiales.,suspicious
+Verificación de identidad - Notificación,"Para proteger tu cuenta, necesitamos verificar tu identidad. Ingresa tus datos en el enlace. Contacta al equipo si tienes dudas.",phishing
+Promoción especial,Oferta especial para ti. Descuento en todos los productos hasta agotar existencias. Gracias por tu atención.,spam
+Entrega fallida - Notificación,"No pudimos entregar tu paquete. Confirma tu dirección en el enlace: http://delivery.scam/confirm Por favor, revisa el mensaje.",phishing
+Nuevo acceso - Notificación,"Se ha iniciado sesión desde un nuevo dispositivo. Si no fuiste tú, contacta a soporte. Quedo a la espera de tu respuesta.",suspicious
+Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Referencia interna: caso 154.,phishing
+Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Contacta al equipo si tienes dudas.,phishing
 Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Este aviso es automático.,suspicious
-Promoción de temporada - Notificación,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Contacta al equipo si tienes dudas.,spam
-Cuenta suspendida,"Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Por favor, revisa el mensaje.",phishing
+Oferta limitada - Notificación,Últimas unidades con descuento. No te pierdas esta oportunidad única. Este mensaje es confidencial.,spam
+Actividad sospechosa,"Se detectó actividad sospechosa en tu cuenta. Verifica tu información ahora: http://fake.bank/verify Por favor, revisa el mensaje.",phishing
 Oferta especial - Notificación,"Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Por favor, revisa el mensaje.",spam
 Actividad inusual - Notificación,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Referencia interna: caso 144.,suspicious
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Referencia interna: caso 79.,safe
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Este aviso es automático.,spam
-Verificación urgente,"Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Por favor, revisa el mensaje.",phishing
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Este aviso es automático.,phishing
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Este aviso es automático.,phishing
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Este aviso es automático.,safe
-Solicitud de actualización - Notificación,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Referencia interna: caso 9.,suspicious
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Referencia interna: caso 119.,spam
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Referencia interna: caso 64.,phishing
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Este aviso es automático.,safe
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Este aviso es automático.,spam
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Gracias por tu atención.,safe
-Informe mensual - Notificación,El informe está disponible en la carpeta compartida del equipo. Gracias por tu atención.,safe
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Contacta al equipo si tienes dudas.,spam
-Confirmación de cita,"La cita quedó programada para el próximo martes. Gracias por confirmar. Por favor, revisa el mensaje.",safe
+Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. No respondas a este correo.,safe
+Liquidación,Liquidación total: todo al 70% de descuento. Solo esta semana. Este aviso es automático.,spam
+Verificación de identidad,"Para proteger tu cuenta, necesitamos verificar tu identidad. Ingresa tus datos en el enlace. Saludos cordiales.",phishing
+Premio falso,"¡Felicidades! Has ganado un iPhone. Reclama tu premio aquí: http://prize.fake/claim Atentamente, el equipo de soporte.",phishing
+Entrega fallida,No pudimos entregar tu paquete. Confirma tu dirección en el enlace: http://delivery.scam/confirm Este aviso es automático.,phishing
+Almuerzo mañana,"¿Vamos a almorzar mañana? Hay un lugar nuevo cerca de la oficina. Atentamente, el equipo de soporte.",safe
+Recordatorio de seguridad - Notificación,Recordatorio: cambia tu contraseña regularmente. Usa el enlace seguro del portal. No respondas a este correo.,suspicious
+Cupones,Tienes cupones de descuento esperando. Canjéalos antes de que expiren. No respondas a este correo.,spam
+Entrega fallida,No pudimos entregar tu paquete. Confirma tu dirección en el enlace: http://delivery.scam/confirm Referencia interna: caso 64.,phishing
+Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Este aviso es automático.,safe
+Ganaste un premio,"Participa y recibe regalos gratis. Oferta para nuevos clientes. Atentamente, el equipo de soporte.",spam
+Almuerzo mañana,¿Vamos a almorzar mañana? Hay un lugar nuevo cerca de la oficina. Gracias por tu atención.,safe
+Recordatorio suave - Notificación,Solo un recordatorio: la entrega es el viernes. Avísame si necesitas más tiempo. Quedo a la espera de tu respuesta.,safe
+Promoción especial,Oferta especial para ti. Descuento en todos los productos hasta agotar existencias. Contacta al equipo si tienes dudas.,spam
+Consulta interna,Tengo una duda sobre el proceso nuevo. ¿Podrías ayudarme cuando tengas un momento? Saludos cordiales.,safe
 Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Este aviso es automático.,phishing
 Reunión de equipo - Notificación,"Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Por favor, revisa el mensaje.",safe
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Referencia interna: caso 94.,safe
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Referencia interna: caso 14.,safe
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Referencia interna: caso 139.,suspicious
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Referencia interna: caso 149.,safe
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Gracias por tu atención.,phishing
-Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. Referencia interna: caso 39.,spam
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Contacta al equipo si tienes dudas.,safe
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Referencia interna: caso 59.,phishing
-Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Referencia interna: caso 109.,suspicious
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Este aviso es automático.,spam
-Confirmación de cita,"La cita quedó programada para el próximo martes. Gracias por confirmar. Por favor, revisa el mensaje.",safe
-Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Este aviso es automático.,suspicious
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Este aviso es automático.,suspicious
-Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. Este aviso es automático.,spam
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Contacta al equipo si tienes dudas.,phishing
-Ganaste un premio - Notificación,"Participa y recibe regalos gratis. Oferta para nuevos clientes. Por favor, revisa el mensaje.",spam
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Este aviso es automático.,suspicious
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Contacta al equipo si tienes dudas.,phishing
-Actividad inusual,"Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Por favor, revisa el mensaje.",suspicious
-Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Gracias por tu atención.,suspicious
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Referencia interna: caso 4.,phishing
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Este aviso es automático.,spam
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Referencia interna: caso 34.,safe
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Referencia interna: caso 124.,phishing
-Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Referencia interna: caso 29.,suspicious
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Contacta al equipo si tienes dudas.,suspicious
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Este aviso es automático.,phishing
-Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Este aviso es automático.,suspicious
-Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Gracias por tu atención.,spam
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Referencia interna: caso 44.,spam
-Cuenta suspendida - Notificación,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Contacta al equipo si tienes dudas.,phishing
-Solicitud de actualización - Notificación,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Gracias por tu atención.,suspicious
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Este aviso es automático.,suspicious
-Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Referencia interna: caso 149.,phishing
-Confirmación de cita - Notificación,La cita quedó programada para el próximo martes. Gracias por confirmar. Contacta al equipo si tienes dudas.,safe
-Confirmación de cita - Notificación,La cita quedó programada para el próximo martes. Gracias por confirmar. Contacta al equipo si tienes dudas.,safe
-Confirmación de cita - Notificación,La cita quedó programada para el próximo martes. Gracias por confirmar. Referencia interna: caso 9.,safe
-Publicidad semanal,"Conoce nuestras novedades y promociones de esta semana. Por favor, revisa el mensaje.",spam
-Ganaste un premio - Notificación,Participa y recibe regalos gratis. Oferta para nuevos clientes. Gracias por tu atención.,spam
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Este aviso es automático.,spam
-Último aviso - Notificación,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Contacta al equipo si tienes dudas.,phishing
-Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Referencia interna: caso 149.,suspicious
-Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. Referencia interna: caso 99.,suspicious
-Solicitud de actualización - Notificación,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Contacta al equipo si tienes dudas.,suspicious
-Publicidad semanal,"Conoce nuestras novedades y promociones de esta semana. Por favor, revisa el mensaje.",spam
+Información general,El nuevo manual de procedimientos ya está disponible en la intranet. Referencia interna: caso 94.,safe
+Planificación,"Para la semana que viene, necesitamos organizar el calendario del equipo. Referencia interna: caso 14.",safe
+Verificación de correo,Por favor verifica tu dirección de correo haciendo clic en el siguiente enlace. No respondas a este correo.,suspicious
+Felicitación,¡Enhorabuena por el logro! Te lo mereces. No respondas a este correo.,safe
 Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Gracias por tu atención.,phishing
+Publicidad semanal - Notificación,Conoce nuestras novedades y promociones de esta semana. No respondas a este correo.,spam
+Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Este mensaje es confidencial.,safe
+Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. No respondas a este correo.,phishing
+Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. No respondas a este correo.,suspicious
+Descuento exclusivo,Descuento del 50% solo por hoy. Compra ahora y ahorra. Este aviso es automático.,spam
+Confirmación de asistencia,Confirmo mi asistencia al evento del viernes. Nos vemos allí. Saludos cordiales.,safe
+Encuesta interna,"Por favor completa esta encuesta interna. El enlace expira en 24 horas. Atentamente, el equipo de soporte.",suspicious
+Notificación de sistema,"El sistema detectó múltiples intentos de acceso. Revisa la actividad reciente. Atentamente, el equipo de soporte.",suspicious
+Publicidad semanal - Notificación,"Conoce nuestras novedades y promociones de esta semana. Atentamente, el equipo de soporte.",spam
+Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Contacta al equipo si tienes dudas.,phishing
+Suscripción - Notificación,Suscríbete a nuestra newsletter y recibe un 10% de descuento en tu primera compra. Saludos cordiales.,spam
+Notificación de sistema,"El sistema detectó múltiples intentos de acceso. Revisa la actividad reciente. Atentamente, el equipo de soporte.",suspicious
+Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Este mensaje es confidencial.,phishing
+Actualización de perfil,"Tu perfil necesita ser actualizado. Accede al portal para completar la información. Por favor, revisa el mensaje.",suspicious
+Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Gracias por tu atención.,suspicious
+Restablecer contraseña,Hemos detectado un intento de acceso sospechoso. Restablece tu contraseña aquí: http://phish.site/reset Referencia interna: caso 4.,phishing
+Regalo gratis,"Te has ganado un regalo gratis. Solo haz clic aquí para reclamarlo. Atentamente, el equipo de soporte.",spam
+Compartir archivo,Te comparto el archivo con los datos actualizados. Está en la carpeta compartida. Referencia interna: caso 34.,safe
+Actualización de seguridad,Actualización de seguridad requerida. Inicia sesión para continuar: http://security.fake/login Referencia interna: caso 124.,phishing
+Encuesta interna,Por favor completa esta encuesta interna. El enlace expira en 24 horas. No respondas a este correo.,suspicious
+Verificación de correo,Por favor verifica tu dirección de correo haciendo clic en el siguiente enlace. Contacta al equipo si tienes dudas.,suspicious
+Último aviso,"La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Atentamente, el equipo de soporte.",phishing
+Encuesta interna,"Por favor completa esta encuesta interna. El enlace expira en 24 horas. Atentamente, el equipo de soporte.",suspicious
+Liquidación,Liquidación total: todo al 70% de descuento. Solo esta semana. Quedo a la espera de tu respuesta.,spam
+Gana dinero,Gana dinero desde casa fácilmente. Solo necesitas registrarte ahora. Referencia interna: caso 44.,spam
+Actividad sospechosa - Notificación,Se detectó actividad sospechosa en tu cuenta. Verifica tu información ahora: http://fake.bank/verify Este mensaje es confidencial.,phishing
+Recordatorio de seguridad - Notificación,Recordatorio: cambia tu contraseña regularmente. Usa el enlace seguro del portal. Gracias por tu atención.,suspicious
+Actualización de perfil,Tu perfil necesita ser actualizado. Accede al portal para completar la información. Este aviso es automático.,suspicious
+Factura pendiente,Tienes una factura pendiente. Descarga el adjunto y paga inmediatamente. No respondas a este correo.,phishing
+Confirmación de cita - Notificación,La cita quedó programada para el próximo martes. Gracias por confirmar. Contacta al equipo si tienes dudas.,safe
+Planificación - Notificación,"Para la semana que viene, necesitamos organizar el calendario del equipo. Contacta al equipo si tienes dudas.",safe
+Consulta interna - Notificación,Tengo una duda sobre el proceso nuevo. ¿Podrías ayudarme cuando tengas un momento? No respondas a este correo.,safe
+Promoción especial,Oferta especial para ti. Descuento en todos los productos hasta agotar existencias. Saludos cordiales.,spam
+Suscripción - Notificación,Suscríbete a nuestra newsletter y recibe un 10% de descuento en tu primera compra. Gracias por tu atención.,spam
+Cupones,"Tienes cupones de descuento esperando. Canjéalos antes de que expiren. Atentamente, el equipo de soporte.",spam
+Premio falso - Notificación,¡Felicidades! Has ganado un iPhone. Reclama tu premio aquí: http://prize.fake/claim Contacta al equipo si tienes dudas.,phishing
+Encuesta interna,Por favor completa esta encuesta interna. El enlace expira en 24 horas. No respondas a este correo.,suspicious
+Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. No respondas a este correo.,suspicious
+Recordatorio de seguridad - Notificación,Recordatorio: cambia tu contraseña regularmente. Usa el enlace seguro del portal. Contacta al equipo si tienes dudas.,suspicious
+Cupones,Tienes cupones de descuento esperando. Canjéalos antes de que expiren. Saludos cordiales.,spam
+Problema de pago,Tu pago no se pudo procesar. Actualiza tus datos bancarios en: http://payment.fake/update Gracias por tu atención.,phishing
 Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Contacta al equipo si tienes dudas.,suspicious
-Aviso de documento - Notificación,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Contacta al equipo si tienes dudas.,suspicious
+Nuevo acceso - Notificación,"Se ha iniciado sesión desde un nuevo dispositivo. Si no fuiste tú, contacta a soporte. Este mensaje es confidencial.",suspicious
 Actividad inusual - Notificación,"Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Por favor, revisa el mensaje.",suspicious
-Último aviso - Notificación,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Este aviso es automático.,phishing
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Referencia interna: caso 124.,safe
+Problema de pago - Notificación,"Tu pago no se pudo procesar. Actualiza tus datos bancarios en: http://payment.fake/update Atentamente, el equipo de soporte.",phishing
+Actualización de estado,El estado del ticket cambió a completado. Gracias por tu ayuda. Referencia interna: caso 124.,safe
 Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Referencia interna: caso 74.,spam
 Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Contacta al equipo si tienes dudas.,suspicious
-Confirmación de cita,"La cita quedó programada para el próximo martes. Gracias por confirmar. Por favor, revisa el mensaje.",safe
+Recordatorio suave,Solo un recordatorio: la entrega es el viernes. Avísame si necesitas más tiempo. Saludos cordiales.,safe
 Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Gracias por tu atención.,suspicious
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Referencia interna: caso 119.,phishing
-Notificación importante,"Se requiere una revisión de seguridad. No compartas información sensible por correo. Por favor, revisa el mensaje.",suspicious
-Notificación importante,"Se requiere una revisión de seguridad. No compartas información sensible por correo. Por favor, revisa el mensaje.",suspicious
-Informe mensual,"El informe está disponible en la carpeta compartida del equipo. Por favor, revisa el mensaje.",safe
-Reunión de equipo - Notificación,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Este aviso es automático.,safe
-Ganaste un premio - Notificación,Participa y recibe regalos gratis. Oferta para nuevos clientes. Referencia interna: caso 69.,spam
-Solicitud de actualización - Notificación,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Este aviso es automático.,suspicious
+Problema de pago,Tu pago no se pudo procesar. Actualiza tus datos bancarios en: http://payment.fake/update No respondas a este correo.,phishing
+Notificación de sistema,El sistema detectó múltiples intentos de acceso. Revisa la actividad reciente. Saludos cordiales.,suspicious
+Verificación de correo,Por favor verifica tu dirección de correo haciendo clic en el siguiente enlace. Saludos cordiales.,suspicious
+Recordatorio suave,"Solo un recordatorio: la entrega es el viernes. Avísame si necesitas más tiempo. Por favor, revisa el mensaje.",safe
+Información general - Notificación,El nuevo manual de procedimientos ya está disponible en la intranet. Este aviso es automático.,safe
+Suscripción - Notificación,Suscríbete a nuestra newsletter y recibe un 10% de descuento en tu primera compra. No respondas a este correo.,spam
+Recordatorio de seguridad - Notificación,"Recordatorio: cambia tu contraseña regularmente. Usa el enlace seguro del portal. Atentamente, el equipo de soporte.",suspicious
 Aviso de documento,"Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Por favor, revisa el mensaje.",suspicious
-Solicitud de actualización - Notificación,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Referencia interna: caso 129.,suspicious
-Aviso de documento,"Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Por favor, revisa el mensaje.",suspicious
-Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Este aviso es automático.,suspicious
-Notificación importante,Se requiere una revisión de seguridad. No compartas información sensible por correo. Gracias por tu atención.,suspicious
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Referencia interna: caso 104.,spam
-Solicitud de actualización - Notificación,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Este aviso es automático.,suspicious
-Último aviso - Notificación,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Este aviso es automático.,phishing
-Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Este aviso es automático.,suspicious
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Contacta al equipo si tienes dudas.,suspicious
-Último aviso,"La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Por favor, revisa el mensaje.",phishing
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Referencia interna: caso 119.,safe
-Aviso de documento - Notificación,"Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Por favor, revisa el mensaje.",suspicious
-Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. Este aviso es automático.,suspicious
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Contacta al equipo si tienes dudas.,phishing
-Reunión de equipo,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Este aviso es automático.,safe
+Recordatorio de seguridad - Notificación,Recordatorio: cambia tu contraseña regularmente. Usa el enlace seguro del portal. No respondas a este correo.,suspicious
+Solicitud de aprobación,"Se requiere tu aprobación para el documento adjunto. Revisa y aprueba. Por favor, revisa el mensaje.",suspicious
+Solicitud de actualización,"Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Atentamente, el equipo de soporte.",suspicious
+Verificación de correo,Por favor verifica tu dirección de correo haciendo clic en el siguiente enlace. Gracias por tu atención.,suspicious
+Gana dinero,Gana dinero desde casa fácilmente. Solo necesitas registrarte ahora. Referencia interna: caso 104.,spam
+Recordatorio de seguridad - Notificación,"Recordatorio: cambia tu contraseña regularmente. Usa el enlace seguro del portal. Atentamente, el equipo de soporte.",suspicious
+Último aviso - Notificación,"La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Atentamente, el equipo de soporte.",phishing
+Encuesta interna,"Por favor completa esta encuesta interna. El enlace expira en 24 horas. Atentamente, el equipo de soporte.",suspicious
+Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Este mensaje es confidencial.,suspicious
+Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Saludos cordiales.,phishing
+Saludo casual,"Hola, ¿cómo estás? Espero que tengas un buen día. No respondas a este correo.",safe
+Nuevo acceso - Notificación,"Se ha iniciado sesión desde un nuevo dispositivo. Si no fuiste tú, contacta a soporte. Por favor, revisa el mensaje.",suspicious
+Notificación importante - Notificación,"Se requiere una revisión de seguridad. No compartas información sensible por correo. Atentamente, el equipo de soporte.",suspicious
+Restablecer contraseña,Hemos detectado un intento de acceso sospechoso. Restablece tu contraseña aquí: http://phish.site/reset Este mensaje es confidencial.,phishing
+Felicitación,¡Enhorabuena por el logro! Te lo mereces. Este aviso es automático.,safe
 Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Este aviso es automático.,phishing
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Este aviso es automático.,phishing
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Este aviso es automático.,phishing
-Verificación urgente - Notificación,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Este aviso es automático.,phishing
-Confirmación de cita,"La cita quedó programada para el próximo martes. Gracias por confirmar. Por favor, revisa el mensaje.",safe
-Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Gracias por tu atención.,spam
+Actualización de seguridad,Actualización de seguridad requerida. Inicia sesión para continuar: http://security.fake/login Este aviso es automático.,phishing
+Soporte técnico,Tu computadora tiene un virus. Llama a este número o descarga el software: http://tech.scam/fix Este aviso es automático.,phishing
+Verificación urgente - Notificación,"Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Atentamente, el equipo de soporte.",phishing
+Reunión de trabajo,La reunión de trabajo será a las 10 de la mañana en la sala de conferencias. Saludos cordiales.,safe
+Oferta especial - Notificación,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Quedo a la espera de tu respuesta.,spam
 Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. Gracias por tu atención.,suspicious
-Reunión de equipo - Notificación,Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Referencia interna: caso 144.,safe
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Contacta al equipo si tienes dudas.,phishing
-Solicitud de actualización - Notificación,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Gracias por tu atención.,suspicious
-Publicidad semanal,Conoce nuestras novedades y promociones de esta semana. Referencia interna: caso 139.,spam
-Aviso de documento,"Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Por favor, revisa el mensaje.",suspicious
-Aviso de documento - Notificación,"Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Por favor, revisa el mensaje.",suspicious
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Gracias por tu atención.,safe
-Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Contacta al equipo si tienes dudas.,phishing
-Informe mensual - Notificación,El informe está disponible en la carpeta compartida del equipo. Contacta al equipo si tienes dudas.,safe
-Solicitud de actualización - Notificación,"Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Por favor, revisa el mensaje.",suspicious
-Verificación urgente,"Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Por favor, revisa el mensaje.",phishing
-Verificación urgente - Notificación,"Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Por favor, revisa el mensaje.",phishing
-Cuenta suspendida - Notificación,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Gracias por tu atención.,phishing
-Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Este aviso es automático.,spam
-Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Gracias por tu atención.,phishing
-Publicidad semanal,"Conoce nuestras novedades y promociones de esta semana. Por favor, revisa el mensaje.",spam
+Invitación a café - Notificación,¿Te apetece un café después de la reunión? Tengo algo que contarte. Referencia interna: caso 144.,safe
+Entrega fallida,No pudimos entregar tu paquete. Confirma tu dirección en el enlace: http://delivery.scam/confirm Este mensaje es confidencial.,phishing
+Recordatorio de seguridad - Notificación,Recordatorio: cambia tu contraseña regularmente. Usa el enlace seguro del portal. Gracias por tu atención.,suspicious
+Promoción especial,Oferta especial para ti. Descuento en todos los productos hasta agotar existencias. No respondas a este correo.,spam
+Solicitud de aprobación,"Se requiere tu aprobación para el documento adjunto. Revisa y aprueba. Por favor, revisa el mensaje.",suspicious
+Nuevo acceso - Notificación,"Se ha iniciado sesión desde un nuevo dispositivo. Si no fuiste tú, contacta a soporte. Por favor, revisa el mensaje.",suspicious
+Compartir archivo,Te comparto el archivo con los datos actualizados. Está en la carpeta compartida. Gracias por tu atención.,safe
+Cuenta suspendida,Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Este mensaje es confidencial.,phishing
+Informe mensual - Notificación,El informe está disponible en la carpeta compartida del equipo. Este mensaje es confidencial.,safe
+Recordatorio de seguridad - Notificación,Recordatorio: cambia tu contraseña regularmente. Usa el enlace seguro del portal. Saludos cordiales.,suspicious
+Factura pendiente,Tienes una factura pendiente. Descarga el adjunto y paga inmediatamente. Saludos cordiales.,phishing
+Último aviso - Notificación,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Saludos cordiales.,phishing
+Entrega fallida - Notificación,No pudimos entregar tu paquete. Confirma tu dirección en el enlace: http://delivery.scam/confirm Quedo a la espera de tu respuesta.,phishing
+Ganaste un premio,"Participa y recibe regalos gratis. Oferta para nuevos clientes. Atentamente, el equipo de soporte.",spam
+Alerta de seguridad,Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Quedo a la espera de tu respuesta.,phishing
+Promoción especial,Oferta especial para ti. Descuento en todos los productos hasta agotar existencias. Saludos cordiales.,spam
 Verificación urgente,Confirma tus credenciales y datos bancarios ahora para mantener el acceso a tu cuenta. Gracias por tu atención.,phishing
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Contacta al equipo si tienes dudas.,suspicious
-Documento solicitado,Te envío el documento solicitado para que puedas revisarlo con calma. Gracias por tu atención.,safe
+Cambio de política,Se han actualizado nuestros términos de servicio. Revisa los cambios en el enlace adjunto. Este mensaje es confidencial.,suspicious
+Invitación a café,¿Te apetece un café después de la reunión? Tengo algo que contarte. Gracias por tu atención.,safe
 Cuenta suspendida,"Tu cuenta será bloqueada hoy. Verifica tu contraseña inmediatamente en http://bit.ly/secure-login para evitar la suspensión. Por favor, revisa el mensaje.",phishing
-Reunión de equipo,"Adjunto la agenda de la reunión semanal. Revisaremos el proyecto y las tareas pendientes. Por favor, revisa el mensaje.",safe
+Saludo casual,"Hola, ¿cómo estás? Espero que tengas un buen día. Por favor, revisa el mensaje.",safe
 Promoción de temporada,Descuento especial en nuestros productos. Visita nuestra tienda para conocer la oferta. Referencia interna: caso 134.,spam
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Contacta al equipo si tienes dudas.,safe
+Información general,El nuevo manual de procedimientos ya está disponible en la intranet. Contacta al equipo si tienes dudas.,safe
+Reunión de trabajo,La reunión de trabajo será a las 10 de la mañana en la sala de conferencias. Este aviso es automático.,safe
 Informe mensual,El informe está disponible en la carpeta compartida del equipo. Este aviso es automático.,safe
-Informe mensual,El informe está disponible en la carpeta compartida del equipo. Este aviso es automático.,safe
-Ganaste un premio,"Participa y recibe regalos gratis. Oferta para nuevos clientes. Por favor, revisa el mensaje.",spam
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Gracias por tu atención.,phishing
+Ganaste un premio,Participa y recibe regalos gratis. Oferta para nuevos clientes. Saludos cordiales.,spam
+Verificación de identidad,"Para proteger tu cuenta, necesitamos verificar tu identidad. Ingresa tus datos en el enlace. Gracias por tu atención.",phishing
 Actividad inusual - Notificación,"Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Por favor, revisa el mensaje.",suspicious
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Este aviso es automático.,suspicious
-Actividad inusual,"Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Por favor, revisa el mensaje.",suspicious
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Gracias por tu atención.,suspicious
-Alerta de seguridad,"Detectamos un acceso irregular. Inicia sesión y verifica tu contraseña en http://tinyurl.com/account. Por favor, revisa el mensaje.",phishing
-Solicitud de actualización,Necesitamos actualizar algunos datos de contacto. Consulta con el departamento responsable antes de continuar. Referencia interna: caso 89.,suspicious
-Notificación importante - Notificación,"Se requiere una revisión de seguridad. No compartas información sensible por correo. Por favor, revisa el mensaje.",suspicious
-Oferta especial,Aprovecha este descuento exclusivo y compra ahora. Promoción disponible por tiempo limitado. Contacta al equipo si tienes dudas.,spam
-Confirmación de cita - Notificación,"La cita quedó programada para el próximo martes. Gracias por confirmar. Por favor, revisa el mensaje.",safe
-Actividad inusual,Se detectó una actividad inusual en tu perfil. Revisa el aviso y contacta al soporte si no reconoces el movimiento. Referencia interna: caso 44.,suspicious
-Aviso de documento,Hay un documento pendiente de revisión. Comprueba el remitente y el contexto antes de abrir enlaces. Referencia interna: caso 34.,suspicious
-Último aviso,La cuenta será suspendida en 24 horas. Confirma tus datos en el enlace indicado. Este aviso es automático.,phishing
-Confirmación de cita,La cita quedó programada para el próximo martes. Gracias por confirmar. Gracias por tu atención.,safe
+Solicitud de aprobación,Se requiere tu aprobación para el documento adjunto. Revisa y aprueba. Este aviso es automático.,suspicious
+Actualización de perfil,"Tu perfil necesita ser actualizado. Accede al portal para completar la información. Por favor, revisa el mensaje.",suspicious
+Solicitud de aprobación,Se requiere tu aprobación para el documento adjunto. Revisa y aprueba. Quedo a la espera de tu respuesta.,suspicious
+Actualización de seguridad,"Actualización de seguridad requerida. Inicia sesión para continuar: http://security.fake/login Por favor, revisa el mensaje.",phishing
+Encuesta interna,Por favor completa esta encuesta interna. El enlace expira en 24 horas. No respondas a este correo.,suspicious
+Notificación importante - Notificación,Se requiere una revisión de seguridad. No compartas información sensible por correo. Saludos cordiales.,suspicious
+Gana dinero,Gana dinero desde casa fácilmente. Solo necesitas registrarte ahora. Este mensaje es confidencial.,spam
+Actualización de estado - Notificación,El estado del ticket cambió a completado. Gracias por tu ayuda. Saludos cordiales.,safe
+Actualización de perfil,Tu perfil necesita ser actualizado. Accede al portal para completar la información. Referencia interna: caso 44.,suspicious
+Solicitud de aprobación,Se requiere tu aprobación para el documento adjunto. Revisa y aprueba. Referencia interna: caso 34.,suspicious
+Problema de pago,"Tu pago no se pudo procesar. Actualiza tus datos bancarios en: http://payment.fake/update Atentamente, el equipo de soporte.",phishing
+Entrega de proyecto,He terminado el proyecto y lo he subido al repositorio. Por favor revisa cuando puedas. Gracias por tu atención.,safe
