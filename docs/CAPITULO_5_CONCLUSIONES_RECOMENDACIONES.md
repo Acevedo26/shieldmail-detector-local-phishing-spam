@@ -36,8 +36,9 @@ Esta dinámica genera tres tensiones críticas que el proyecto resuelve:
 | Trie | Búsqueda O(L) + patrones | ✅ + Caché en DetectionService + soft-delete |
 | Max-Heap | Priorización lotes .eml | ✅ + Estabilidad (contador) + fix unpacking |
 | Base de datos | SQLite 6 tablas | ✅ + Soft-delete (`active` flag) + reactivación |
-| Tests | 14 pruebas unitarias | ✅ **32 pruebas** (16 núcleo + 16 federadas) |
+| Tests | 14 pruebas unitarias | ✅ **47 pruebas** (16 núcleo + 16 federadas + 15 de evaluación) |
 | Aprendizaje Federado | Trabajo futuro (diferido) | ✅ **Implementado completo** (5 módulos + simulación) |
+| Validación externa | Pendiente (dataset sintético) | ✅ **Corpus reales** (SpamAssassin, Enron, Nazario) con dedup y split por plantilla |
 | Interfaz | Tkinter 4 vistas | ✅ + Panel actividad + Inspección sistema |
 
 ---
@@ -154,7 +155,7 @@ Esta dinámica genera tres tensiones críticas que el proyecto resuelve:
 
 ### 5.2.2 Pruebas Funcionales Automatizadas
 
-**Resultado: 32/32 pruebas PASAN** (100% éxito)
+**Resultado: 47/47 pruebas PASAN** (100% éxito)
 
 ```powershell
 PS C:\Users\josea\Downloads\DetectorPhishingSpam> py -3 -m unittest discover -s tests -v
@@ -200,8 +201,32 @@ MessageTests:
 FederatedIntegrationTests:
   test_aggregate_updates_end_to_end                           ok
 
+# Evaluación con corpus real (15 tests) - test_real_corpus.py
+TestNormalization:
+  test_masks_volatile_parts                                   ok
+  test_masks_email_addresses                                  ok
+TestDeduplication:
+  test_removes_empty_exact_and_template_duplicates            ok
+  test_keeps_distinct_messages                                ok
+TestSplitByGroup:
+  test_groups_never_straddle_train_and_test                   ok
+  test_every_class_appears_on_both_sides                      ok
+  test_is_reproducible_per_seed                               ok
+TestCapPerClass:
+  test_caps_and_keeps_origins                                 ok
+  test_none_keeps_everything                                  ok
+TestMetrics:
+  test_per_class_precision_recall_and_errors                  ok
+  test_unsupported_class_is_excluded_from_macro               ok
+TestClassifierVocabularyCaps:
+  test_defaults_keep_full_vocabulary                          ok
+  test_max_features_caps_vocabulary                           ok
+  test_min_df_filters_rare_terms                              ok
+TestHashedEvaluationPath:
+  test_hashed_model_predicts_like_the_raw_model               ok
+
 ----------------------------------------------------------------------
-Ran 32 tests in 29.950s
+Ran 47 tests in 12.132s
 OK
 ```
 
@@ -284,6 +309,8 @@ FL Simulation Complete
 #### 1. **La descentralización es viable y efectiva para detección de phishing/spam**
 El proyecto demuestra que un clasificador TF-IDF + Regresión Logística multiclase ejecutado **100% local** alcanza **100% de exactitud** en el dataset sintético balanceado (640 muestras, 160 por clase, partición 80/20 estratificada). La latencia de inferencia es de milisegundos, compatible con análisis en tiempo real.
 
+Esa cifra no estima desempeño real. Sobre correo público real, deduplicado y separado por plantilla (42.043 mensajes descargados, 34.853 tras deduplicar; ver 5.9.4), el mismo pipeline obtiene resultados muy distintos: el clasificador centralizado baja a **0,9493** en la partición agrupada y a **0,8079** cuando cambia el dominio. FedAvg alcanza 0,9232 en el primer protocolo y 0,7157 en el segundo, con una desviación entre semillas de 8,2 puntos en el cambio de dominio: **no iguala al centralizado** con datos sesgados. Frente a los modelos locales aislados (0,7052 y 0,5265), en cambio, la federación sí aporta de forma clara. El umbral del 95 % no se alcanza.
+
 #### 2. **Las estructuras de datos dinámicas son críticas para la eficiencia en el endpoint**
 | Estructura | Complejidad | Impacto Medido |
 |------------|-------------|----------------|
@@ -306,7 +333,7 @@ La implementación completa en `app/federated/` (5 módulos, ~1,200 líneas) dem
 - **Feedback humano** se registra como evento separado sin sobrescribir la detección original
 
 #### 5. **La calidad del software supera el estándar académico típico**
-- **32 tests automatizados** (16 núcleo + 16 federados) con cobertura de estructuras, ML, persistencia, FL
+- **47 tests automatizados** (16 núcleo + 16 federados + 15 de evaluación) con cobertura de estructuras, ML, persistencia, FL y del pipeline de evaluación externa
 - **Type hints y docstrings** en todos los módulos core (PEP 484 / PEP 257)
 - **Fixes críticos aplicados**: double-train, batch unpacking, soft-delete, Trie caching, limpieza `__init__.py`
 - **Arquitectura modular** por responsabilidades (app/core, app/ml, app/federated, app/ui, app/database, app/services, app/structures)
@@ -315,8 +342,8 @@ La implementación completa en `app/federated/` (5 módulos, ~1,200 líneas) dem
 
 | Prioridad | Recomendación | Justificación |
 |-----------|---------------|---------------|
-| **Alta** | Validar con corpus reales (Enron, SpamAssassin, Nazario) | El 100% actual es en dataset sintético con plantillas limitadas |
-| **Alta** | Medir falsos positivos/negativos por categoría en datos reales | Crítico para usabilidad empresarial |
+| ~~Alta~~ **Hecho** | Validar con corpus reales (Enron, SpamAssassin, Nazario) | ✅ Implementado en `evaluation/`; resultados en 5.9.4 y `docs/real-corpus-evaluation.md` |
+| ~~Alta~~ **Hecho** | Medir falsos positivos/negativos por categoría en datos reales | ✅ Reporte por clase y matriz de confusión en `evaluation/results/report.md` |
 | **Alta** | Cifrado en reposo (SQLCipher / AES-256) + políticas de retención | Limitación declarada: SQLite almacena texto sin cifrar |
 | **Media** | Integrar verificación SPF/DKIM/DMARC + expansión segura de URLs | Capa heurística de metadatos pendiente (RP-16, RP-17) |
 | **Media** | Captura IMAP/POP3 local (agente de correo en background) | RF-18 diferido; mejora UX para usuario final |
@@ -661,7 +688,7 @@ def feedback(self, did: int, label: str, comments: str = '') -> None:
 | **Tiempo entrenamiento** | ~3 s | 512 train, 180 epochs, SGD LR decay |
 | **Memoria runtime** | < 50 MB | Sin dependencias pesadas (no PyTorch/TensorFlow) |
 
-> **Advertencia**: Estas métricas son **exclusivamente sobre dataset sintético** con 16 plantillas determinísticas balanceadas. **No estiman desempeño en correo real**. Ver Recomendaciones (5.3.2).
+> **Advertencia**: Estas métricas son **exclusivamente sobre dataset sintético** con 16 plantillas determinísticas balanceadas. **No estiman desempeño en correo real**. La validación sobre corpus públicos reales está en **5.9.4**.
 
 ### 5.9.2 Análisis de Complejidad Algorítmica
 
@@ -684,6 +711,73 @@ def feedback(self, did: int, label: str, comments: str = '') -> None:
 | **Disco** | ~2 MB (modelo + DB + dataset) | SQLite embebido; sin logs verbosos por defecto |
 | **Red** | **0 bytes** (fase local) | Privacy by Design nativo |
 | **Batería** | Negligible | Sin GPU; inferencia CPU-only; Max-Heap evita procesar todo el lote si usuario cancela |
+
+### 5.9.4 Validación con Corpus Públicos Reales
+
+La sección anterior mide el pipeline, no su capacidad de generalizar. Para estimar
+generalización se evaluó el mismo clasificador sobre correo público real,
+deduplicado y separado por plantilla: SpamAssassin (ham y spam), Enron (ham y spam
+corporativo) y Nazario (phishing). El código está en `evaluation/` y los datos en
+crudo en `evaluation/results/`; la metodología completa, en
+`docs/real-corpus-evaluation.md`.
+
+**Depuración del corpus.** Se descargaron 42.043 mensajes y se eliminaron 4.174
+duplicados exactos, 1.709 duplicados por plantilla (mismo mensaje con otro número,
+URL o dirección) y 1.307 cuerpos vacíos, quedando **34.853 mensajes únicos** (17 % de
+redundancia). Se muestrearon 500 por clase (`safe`, `spam`, `phishing`). La clase
+`suspicious` no tiene corpus público etiquetado: queda fuera del promedio macro.
+
+**Protocolo A — partición agrupada por plantilla** (75/25; una plantilla entera cae
+en entrenamiento o en prueba):
+
+| Esquema | Accuracy (media ± σ) | Mínimo | Macro-F1 |
+|---------|----------------------|--------|----------|
+| Centralizado | **0,9493** ± 0,0069 | 0,9387 | 0,9494 |
+| FedAvg (3 clientes, Dirichlet 0,5) | **0,9232** ± 0,0211 | 0,8907 | 0,9235 |
+| Modelos locales aislados | **0,7052** ± 0,0116 | 0,5413 | 0,6645 |
+
+La curva de FedAvg sobre datos reservados sube de 0,8245 en la ronda 1 a 0,9232 en la
+ronda 10, sin meseta: más rondas seguirían aportando.
+
+**Protocolo B — cambio de dominio** (entrena con SpamAssassin + dos lotes de Nazario;
+prueba con Enron + el lote restante de Nazario; ningún origen de prueba visto):
+
+| Esquema | Accuracy (media ± σ) | Mínimo | Macro-F1 |
+|---------|----------------------|--------|----------|
+| Centralizado | **0,8079** ± 0,0000 | 0,8079 | 0,8031 |
+| FedAvg (3 clientes, Dirichlet 0,5) | **0,7157** ± 0,0820 | 0,5983 | 0,6861 |
+| Modelos locales aislados | **0,5265** ± 0,0866 | 0,2729 | 0,4191 |
+
+**Errores por categoría (protocolo A, suma de 5 semillas, 625 pruebas por clase):**
+
+| Clase | Esquema | Precisión | Recall | F1 | FP | FN |
+|-------|---------|-----------|--------|----|----|----|
+| safe | Centralizado | 0,9352 | 0,9824 | 0,9580 | 43 | 11 |
+| spam | Centralizado | 0,9293 | 0,9408 | 0,9348 | 45 | 37 |
+| phishing | Centralizado | 0,9882 | 0,9248 | 0,9554 | 7 | 47 |
+| phishing | FedAvg | 0,9851 | 0,9216 | 0,9520 | 9 | 49 |
+
+En el protocolo B el error se concentra en `spam`: con FedAvg su recall cae a 0,4335
+(473 falsos negativos) y el `safe` a `spam` produce 453 falsos positivos. La
+precisión de phishing se mantiene alta en ambos protocolos (0,9882 y 0,9664).
+
+**Lectura honesta de los resultados:**
+
+1. **El umbral del 95 % no se alcanza.** El centralizado queda en 0,9493 en la
+   partición agrupada y en 0,8079 con cambio de dominio. El 1,00 sintético era un
+   artefacto de la partición.
+2. **FedAvg no iguala al centralizado con datos sesgados.** Pierde 2,6 puntos en A y
+   9,2 en B, con una variabilidad entre semillas ocho veces mayor. Converge y supera
+   con holgura a los modelos locales aislados (0,9232 frente a 0,7052; 0,7157 frente a
+   0,5265), pero la heterogeneidad de los clientes tiene costo.
+3. **El fallo peligroso es el spam ambiguo, no el falso positivo de phishing.** Los
+   falsos positivos de phishing son 7 de 625 pruebas; en cambio, el spam legítimo
+   clasificado como seguro y el phishing clasificado como spam son la mayoría de los
+   errores.
+4. **`suspicious` no está validada.** Cero soporte en ambos protocolos.
+
+Estas cifras reemplazan al 1,00 sintético para cualquier afirmación sobre desempeño
+real y son la base de la evaluación honesta declarada en las conclusiones.
 
 ---
 
@@ -735,10 +829,11 @@ def feedback(self, did: int, label: str, comments: str = '') -> None:
 
 | Nivel | Cobertura | Herramienta |
 |-------|-----------|-------------|
-| **Unitario** | Trie, MaxHeap, Preprocessing, Parser, Classifier, Database, FedAvg math, Messages | `unittest` (32 tests) |
-| **Integración** | Detección end-to-end, FL aggregate end-to-end | `unittest` |
-| **Regresión** | Fixes P0/P1 validados: `test_12b` (soft-delete), `test_15` (heap unpack) | `unittest` |
-| **Ejecución** | `py -3 -m unittest discover -s tests -v` | 29.95s, 32/32 OK |
+| **Unitario** | Trie, MaxHeap, Preprocessing, Parser, Classifier, Database, FedAvg math, Messages, dedup/split/métricas | `unittest` (47 tests) |
+| **Integración** | Detección end-to-end, FL aggregate end-to-end, ruta de evaluación hasheada | `unittest` |
+| **Regresión** | Fixes P0/P1 validados: `test_12b` (soft-delete), `test_15` (heap unpack), `test_groups_never_straddle_train_and_test` (fuga de plantilla) | `unittest` |
+| **Ejecución** | `py -3 -m unittest discover -s tests -v` | 12.1s, 47/47 OK |
+| **Evaluación externa** | Corpus reales sin red en las pruebas (fixtures inline) | `tests/test_real_corpus.py` |
 
 ### 5.10.4 Seguridad y Privacidad por Diseño
 
@@ -756,10 +851,10 @@ def feedback(self, did: int, label: str, comments: str = '') -> None:
 
 | Métrica | Valor | Evidencia |
 |---------|-------|-----------|
-| **Módulos** | 20+ archivos Python | Separación clara por responsabilidad |
-| **Líneas código** | ~3,500 LOC (sin tests/docs) | Modular, no monolítico |
-| **Acoplamiento** | Bajo | Inyección de dependencias (`DetectionService(db, model)`) |
-| **Documentación técnica** | 5 archivos `docs/*.md` + ODD task docs | Architecture, DB, Requirements, Tests, Capítulo 5 |
+| **Módulos** | 26 archivos Python (20 aplicación + 6 evaluación) | Separación clara por responsabilidad |
+| **Líneas código** | ~2,700 LOC de aplicación + ~1,000 LOC de evaluación (sin tests) | Modular, no monolítico |
+| **Acoplamiento** | Bajo | Inyección de dependencias (`DetectionService(db, model)`); evaluación en paquete aparte |
+| **Documentación técnica** | 6 archivos `docs/*.md` + ODD task docs | Architecture, DB, Requirements, Tests, Capítulo 5, Evaluación real |
 | **Feature tracking** | `odd/tasks/*.md` con specs, tasks, log | Trazabilidad decisión-código |
 
 ---
@@ -772,8 +867,8 @@ def feedback(self, did: int, label: str, comments: str = '') -> None:
 | **OE1**: Analizar limitaciones centralizados + riesgos privacidad | ✅ | Sección I, III, XI del PDF + arquitectura local |
 | **OE2**: Diseñar Trie O(L) + Max-Heap O(log n) + paradigmas POO/Funcional/Concurrente | ✅ | `app/structures/*`, `app/ui/main_window.py`, tests |
 | **OE3**: Integrar cliente federado + FedAvg sincronización pesos | ✅ | `app/federated/client.py`, `server.py`, `fedavg.py`, `simulation.py` |
-| **Hipótesis**: ≥95% precisión sin PII + cumplimiento ético-legal | ✅ **Parcial** | 100% en sintético; validación real pendiente |
-| **Matriz requerimientos** | 13/20 (65%) en PDF → **32/32 tests + FL completo** | Tabla VIII PDF vs `test_federated.py` 16 tests nuevos |
+| **Hipótesis**: ≥95% precisión sin PII + cumplimiento ético-legal | ❌ **Parcial / no alcanzado** | 100% solo en sintético; en corpus real 0,9493 (agrupada) y 0,8079 (cambio de dominio); sin PII solo en fase local; ver 5.9.4 |
+| **Matriz requerimientos** | 13/20 (65%) en PDF → **47/47 tests + FL completo + evaluación externa** | Tabla VIII PDF vs `test_federated.py` (16) y `test_real_corpus.py` (15) |
 
 ---
 
@@ -801,6 +896,9 @@ def feedback(self, did: int, label: str, comments: str = '') -> None:
 | [18] | ESET Security Report 2025 | 73% empresas LatAm objetivo phishing 2025 |
 | [19] | SQLite Documentation | Motor embebido, FK, CHECK, índices |
 | [20] | Python Stdlib (tkinter, threading, unittest) | Zero dependencias externas |
+| [21] | SpamAssassin Public Corpus (2003) | Corpus real de ham/spam para validación externa (5 archivos) |
+| [22] | Metsis, Androutsopoulos & Paliouras, Spam Filtering with Naive Bayes (2006) — Enron ham/spam | Corpus real corporativo para validación externa |
+| [23] | Nazario, Phishing Corpus (2005-2015) | Corpus real de phishing para validación externa |
 
 ---
 
@@ -808,4 +906,4 @@ def feedback(self, did: int, label: str, comments: str = '') -> None:
 
 ---
 
-*Documento generado automáticamente a partir del análisis del proyecto ShieldMail (DetectorPhishingSpam), integrando el contenido del Segundo Avance (PDF) con la implementación final entregada (32 tests, Aprendizaje Federado completo, fixes críticos).*
+*Documento generado automáticamente a partir del análisis del proyecto ShieldMail (DetectorPhishingSpam), integrando el contenido del Segundo Avance (PDF) con la implementación final entregada (47 tests, Aprendizaje Federado completo, evaluación con corpus reales, fixes críticos).*

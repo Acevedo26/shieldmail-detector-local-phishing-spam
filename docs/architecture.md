@@ -77,6 +77,26 @@ El modelo global entrenado vía FL se guarda como `model.json` estándar (vocab,
 - `MessageTests`: serialización, alineación vocab, round-trip local↔global
 - `FederatedIntegrationTests`: ciclo completo train→split→clients→aggregate→verify
 
+## Evaluación externa — `evaluation/`
+
+Paquete independiente que mide el clasificador sobre correo público real sin tocar el
+flujo de la aplicación.
+
+```text
+corpora.py   descarga + parseo (SpamAssassin, Enron, Nazario) -> Email[]
+dataset.py   normalización, dedup exacto/plantilla, split por grupo, shards Dirichlet
+metrics.py   matriz de confusión, P/R/F1 por clase, FP/FN
+harness.py   esquemas centralizado / FedAvg / local aislado + evaluación hasheada
+real_corpus_eval.py   CLI, agregación de semillas, JSON + reporte Markdown
+```
+
+El modelo global de FedAvg solo conoce tokens hasheados, así que la evaluación hashea
+el texto de prueba con la sal de la sesión (`harness.hashed_vector`) en vez de exponer
+vocabulario crudo al servidor. La ruta está cubierta por
+`test_hashed_model_predicts_like_the_raw_model`.
+
+Metodología y resultados: `docs/real-corpus-evaluation.md`.
+
 ---
 
 La futura etapa federada en producción requeriría clientes independientes, transporte de red (HTTP/gRPC), TLS, autenticación, tolerancia a fallos y evaluación de filtraciones de actualizaciones; no está implementada aquí.

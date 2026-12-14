@@ -1,7 +1,7 @@
 Resultados de pruebas automatizadas
 Entorno de construcción: Python 3.13.5, Linux, Tk 8.6 disponible.
 Comando: py -3 -m unittest discover -s tests -v
-Total: 32 pruebas (16 núcleo + 16 federado)
+Total: 47 pruebas (16 núcleo + 16 federado + 15 evaluación con corpus real)
 
 Desglose núcleo (test_prototype.py):
   test_01_trie_insert_search
@@ -42,5 +42,14 @@ Desglose federado (test_federated.py):
   FederatedIntegrationTests:
     test_aggregate_updates_end_to_end
 
-Estado: TODAS PASAN (32/32)
+Desglose evaluación con corpus real (test_real_corpus.py):
+  TestNormalization:                    2 (máscara de números/URL/correos)
+  TestDeduplication:                    2 (exactos, plantilla, cuerpos vacíos)
+  TestSplitByGroup:                     3 (grupos disjuntos, estratificación, reproducibilidad)
+  TestCapPerClass:                      2 (tope y diversidad de origen)
+  TestMetrics:                          2 (P/R/F1 por clase, FP/FN, clase sin soporte)
+  TestClassifierVocabularyCaps:         3 (min_df, max_features, retrocompatibilidad)
+  TestHashedEvaluationPath:             1 (modelo hasheado predice igual que el crudo)
+
+Estado: TODAS PASAN (47/47)
 Validación en Windows físico: repetir `py -3 -m unittest discover -s tests -v` en el equipo de entrega.

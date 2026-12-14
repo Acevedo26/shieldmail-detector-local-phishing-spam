@@ -39,12 +39,37 @@ py -3 -m app.federated.server
 Desde PowerShell, en esta carpeta:
 
 ```powershell
-# Suite completa (32 tests: 16 núcleo + 16 federado)
+# Suite completa (47 tests: 16 núcleo + 16 federado + 15 evaluación)
 py -3 -m unittest discover -s tests -v
 
 # Solo tests federados
 py -3 -m unittest tests.test_federated -v
+
+# Solo evaluación con corpus reales
+py -3 -m unittest tests.test_real_corpus -v
 ```
+
+## Evaluación con corpus públicos reales
+`evaluation/` implementa la validación externa sobre correo real (SpamAssassin, Enron y
+Nazario), con deduplicación en dos niveles y partición agrupada por plantilla, más un
+protocolo de cambio de dominio. Descarga los corpus (~40 MB) a `data/real_corpus/raw/`;
+no requiere paquetes de terceros.
+
+```powershell
+# Evaluación completa: 5 semillas, centralizado vs FedAvg vs locales aislados
+py -3 -m evaluation.real_corpus_eval
+
+# Reutiliza el corpus cacheado y corre solo la partición agrupada
+py -3 -m evaluation.real_corpus_eval --skip-download --protocols grouped
+```
+
+Salidas en `evaluation/results/` (JSON + reporte Markdown). Metodología y números:
+`docs/real-corpus-evaluation.md`.
+
+Resultado medido (500 mensajes por clase, 5 semillas): en la partición agrupada por
+plantilla el centralizado obtiene 0,9493 y FedAvg 0,9232; con cambio de dominio,
+0,8079 y 0,7157. Los modelos locales aislados quedan en 0,7052 y 0,5265. El umbral
+del 95 % no se alcanza sobre correo real.
 
 ## Demostración
 En la pestaña **Analizar correo** puede pegar texto, importar un `.eml` o procesar varios `.eml` a la vez. `data/samples/` contiene cuatro correos sintéticos. El historial permite registrar retroalimentación y la pestaña **Patrones** administra el diccionario cargado en el Trie (incluye activar/desactivar patrones sin borrarlos).
@@ -55,6 +80,10 @@ En la pestaña **Analizar correo** puede pegar texto, importar un `.eml` o proce
 - No verifica SPF, DKIM, DMARC, DNS ni reputación externa.
 - No inspecciona adjuntos ni abre enlaces.
 - El puntaje de riesgo es una escala heurística, no una probabilidad calibrada.
-- El dataset es sintético; sus métricas no estiman el desempeño con correo real.
+- El modelo distribuido con la aplicación se entrena con el dataset sintético. La
+  validación con corpus reales (`evaluation/`) mide ese mismo pipeline sobre correo
+  real y reporta sus límites; no reemplaza al modelo de demostración.
+- La clase `suspicious` no tiene corpus público etiquetado: queda fuera de la métrica
+  macro de la evaluación externa.
 
 Consulte `docs/` para arquitectura, base de datos y matriz de requerimientos.
