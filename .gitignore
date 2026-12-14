@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 data/database/*.db
 *.log
+
+data/real_corpus/raw/
+evaluation/run.log

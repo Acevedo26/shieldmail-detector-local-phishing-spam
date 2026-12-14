@@ -41,7 +41,8 @@ class LocalClassifier:
         self.trained: bool = False
 
     def fit(self, rows: List[Dict[str, str]], epochs: int = 180, lr: float = 0.18,
-            warm_start: bool = False) -> LocalClassifier:
+            warm_start: bool = False, min_df: int = 1,
+            max_features: int | None = None) -> LocalClassifier:
         """
         Entrena el clasificador.
 
@@ -51,6 +52,10 @@ class LocalClassifier:
             lr: Learning rate inicial.
             warm_start: Si True, continúa entrenando desde pesos/vocab/IDF existentes.
                         Si False (default), reinicializa todo desde cero.
+            min_df: Frecuencia documental mínima para incluir un término (default 1 = todos).
+            max_features: Tope de términos por frecuencia documental; None = sin tope.
+                          Necesario para corpus reales, donde el vocabulario de bigramas
+                          crece sin control.
 
         Returns:
             self (para encadenamiento).
@@ -72,7 +77,13 @@ class LocalClassifier:
         n = len(docs)
 
         if not warm_start:
-            self.vocab = {t: i for i, (t, k) in enumerate(df.items()) if k >= 1}
+            candidates = [(t, k) for t, k in df.items() if k >= min_df]
+            if max_features is not None and len(candidates) > max_features:
+                top = {
+                    t for t, _ in sorted(candidates, key=lambda kv: (-kv[1], kv[0]))[:max_features]
+                }
+                candidates = [(t, k) for t, k in candidates if t in top]
+            self.vocab = {t: i for i, (t, k) in enumerate(candidates)}
             self.idf = {t: math.log((1 + n) / (1 + df[t])) + 1 for t in self.vocab}
 
         # TF-IDF sparse vectors con normalización L2
